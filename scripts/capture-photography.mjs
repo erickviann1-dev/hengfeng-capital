@@ -11,6 +11,7 @@ try {
     await page.setViewportSize({ width, height: 3500 });
     const about = await page.locator('.home-about').boundingBox();
     const principles = await page.locator('.home-principles').boundingBox();
+    await page.screenshot({ path: `design/home-about-${width === 1440 ? 'desktop' : 'mobile'}.png`, clip: { x: 0, y: about.y, width, height: about.height } });
     await page.screenshot({ path: `design/home-photography-${width === 1440 ? 'desktop' : 'mobile'}.png`, clip: { x: 0, y: about.y, width, height: principles.y + principles.height - about.y } });
     console.log(JSON.stringify({ width, aboutHeight: about.height, principlesHeight: principles.height, overflow: await page.evaluate(() => document.documentElement.scrollWidth > innerWidth) }));
   }
