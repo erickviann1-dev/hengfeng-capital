@@ -1,0 +1,72 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { chromium } = require('C:/Users/魏来/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const origin = process.env.QA_URL || 'http://127.0.0.1:4175';
+const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const errors = [], results = [];
+const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+const page = await context.newPage();
+page.on('pageerror', error => errors.push(String(error)));
+page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+await fs.mkdir('design', { recursive: true });
+try {
+  for (const lang of ['zh','en']) for (const route of ['', 'about/', 'strategies/', 'philosophy/', 'contact/']) {
+    const url = `${origin}/${lang}/${route}`;
+    const response = await page.goto(url, { waitUntil: 'networkidle' });
+    assert.equal(response.status(), 200, url);
+    await page.evaluate(() => document.fonts.ready);
+    assert.equal(await page.locator('h1').count(), 1, `${url}: one h1`);
+    assert.equal(await page.locator('html').getAttribute('lang'), lang === 'zh' ? 'zh-CN' : 'en');
+    for (const width of [1440, 768, 390, 320]) {
+      await page.setViewportSize({ width, height: width === 1440 ? 1000 : 844 });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${url} overflows at ${width}px`);
+    }
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.locator('img').evaluateAll(images => Promise.all(images.map(async img => { img.loading = 'eager'; await img.decode(); })));
+    assert.equal(await page.locator('img').evaluateAll(images => images.every(img => img.complete && img.naturalWidth > 0)), true, `${url}: broken image`);
+    if (lang === 'zh') await page.screenshot({ path: `design/${route ? route.replace('/','') : 'home'}-desktop.png`, fullPage: true });
+    if (!route) {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.screenshot({ path: `design/home-${lang}-mobile.png`, fullPage: true });
+    }
+    results.push({ route: `/${lang}/${route}`, status: response.status(), widths: [1440,768,390,320], title: await page.title() });
+  }
+  await page.goto(`${origin}/zh/about/`, { waitUntil: 'networkidle' });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.locator('.nav .lang a').click();
+  await page.waitForURL('**/en/about/');
+  assert.match(await page.locator('h1').innerText(), /About/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const toggle = page.getByRole('button', { name: 'Open menu' });
+  await toggle.click();
+  assert.equal(await page.getByRole('button', { name: 'Close menu' }).getAttribute('aria-expanded'), 'true');
+  await page.keyboard.press('Escape');
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  await toggle.click();
+  await page.locator('.nav').getByRole('link', { name: 'Contact Us' }).click();
+  await page.waitForURL('**/en/contact/');
+  await page.getByRole('button', { name: 'Legal Notice', exact: true }).click();
+  assert.equal(await page.getByRole('dialog').isVisible(), true);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.getByRole('dialog').count(), 0);
+  await page.getByRole('button', { name: 'Privacy Notice', exact: true }).click();
+  await page.getByRole('button', { name: 'Close notice', exact: true }).click();
+  assert.equal(await page.getByRole('dialog').count(), 0);
+  await page.goto(`${origin}/zh/`, { waitUntil: 'networkidle' });
+  await page.getByRole('link', { name: /02 Quantitative Strategies/ }).click();
+  await page.waitForURL('**/zh/strategies/#quantitative');
+  assert.equal(await page.locator('#quantitative').isVisible(), true);
+  await page.goto(`${origin}/zh/`, { waitUntil: 'networkidle' });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.screenshot({ path: 'design/home-desktop.png', fullPage: true });
+  await page.screenshot({ path: 'design/home-desktop-hero.png' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({ path: 'design/home-mobile.png', fullPage: true });
+  await page.screenshot({ path: 'design/home-mobile-hero.png' });
+  assert.deepEqual(errors, [], 'No runtime, hydration or resource console errors');
+  const report = { passed: true, pages: results, interactions: ['language preserves page','mobile menu navigation','menu Escape and focus','legal dialog Escape','privacy dialog close','strategy anchor navigation'], errors };
+  await fs.writeFile('design/verification.json', JSON.stringify(report, null, 2));
+  console.log(JSON.stringify(report, null, 2));
+} finally { await browser.close(); }

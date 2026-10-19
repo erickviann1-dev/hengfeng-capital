@@ -1,0 +1,10 @@
+import React from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import App from './App';
+import { getRoute } from './content';
+import './styles.css';
+const props = getRoute(window.location.pathname);
+document.documentElement.lang = props.locale === 'zh' ? 'zh-CN' : 'en';
+const root = document.getElementById('root');
+if (root.hasChildNodes()) hydrateRoot(root, <App {...props}/>);
+else createRoot(root).render(<App {...props}/>);

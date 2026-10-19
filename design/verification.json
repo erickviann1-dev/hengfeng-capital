@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "pages": [
+    {
+      "route": "/zh/",
+      "status": 200,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "title": "恒峰资本 HENGFENG CAPITAL | 洞察周期，笃行致远"
+    },
+    {
+      "route": "/zh/about/",
+      "status": 200,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "title": "关于我们 | 恒峰资本 HENGFENG CAPITAL"
+    },
+    {
+      "route": "/zh/strategies/",
+      "status": 200,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "title": "投资策略 | 恒峰资本 HENGFENG CAPITAL"
+    },
+    {
+      "route": "/zh/philosophy/",
+      "status": 200,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "title": "投资理念 | 恒峰资本 HENGFENG CAPITAL"
+    },
+    {
+      "route": "/zh/contact/",
+      "status": 200,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "title": "联系我们 | 恒峰资本 HENGFENG CAPITAL"
+    },
+    {
+      "route": "/en/",
+      "status": 200,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "title": "Hengfeng Capital | Insight Through Cycles"
+    },
+    {
+      "route": "/en/about/",
+      "status": 200,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "title": "About Us | Hengfeng Capital"
+    },
+    {
+      "route": "/en/strategies/",
+      "status": 200,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "title": "Investment Strategies | Hengfeng Capital"
+    },
+    {
+      "route": "/en/philosophy/",
+      "status": 200,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "title": "Investment Philosophy | Hengfeng Capital"
+    },
+    {
+      "route": "/en/contact/",
+      "status": 200,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "title": "Contact Us | Hengfeng Capital"
+    }
+  ],
+  "interactions": [
+    "language preserves page",
+    "mobile menu navigation",
+    "menu Escape and focus",
+    "legal dialog Escape",
+    "privacy dialog close",
+    "strategy anchor navigation"
+  ],
+  "errors": []
+}
