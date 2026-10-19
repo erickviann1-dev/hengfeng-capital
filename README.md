@@ -44,6 +44,8 @@ npm.cmd run preview
 - `src/App.jsx`：共享导航、页脚、双语页面与交互。
 - `src/content.js`：双语栏目、研究框架及 SEO 描述。
 - `src/styles.css`：视觉系统与响应式样式。
+- `src/institutional-refinement.css`：统一机构版式、滚动导航和首页策略预览。
+- `design/INSTITUTIONAL-REFINEMENT.md`：黑石官网参考范围与本轮视觉决策。
 - `src/home-editorial.css`：首页两处摄影模块的局部样式。
 - `src/InstitutionalPages.jsx` 与 `src/institutional.css`：机构内页与站内研究目录。
 - `src/ResearchArticle.jsx`、`src/researchContent.js`、`src/research-articles.css`：独立研究内容页、双语文案与样式。

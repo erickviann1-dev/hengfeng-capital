@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": [
+    "Shared alignment grid",
+    "White scroll navigation",
+    "Hover and keyboard preview",
+    "Monochrome wildlife preview",
+    "Bilingual mobile index",
+    "Menu Escape returns to page",
+    "Reduced motion respected"
+  ]
+}

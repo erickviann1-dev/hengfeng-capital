@@ -70,7 +70,7 @@ try {
   await page.getByRole('button', { name: 'Close notice', exact: true }).click();
   assert.equal(await page.getByRole('dialog').count(), 0);
   await page.goto(`${origin}/zh/`, { waitUntil: 'networkidle' });
-  await page.getByRole('link', { name: /02 Quantitative Strategies/ }).click();
+  await page.locator('.strategy-row').nth(1).click();
   await page.waitForURL('**/zh/research/quantitative-equity/');
   assert.match(await page.locator('h1').innerText(), /量化权益/);
   assert.equal(context.pages().length, 1, 'Research stays in the same tab');

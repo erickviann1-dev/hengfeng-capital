@@ -6,6 +6,7 @@ import './styles.css';
 import './home-editorial.css';
 import './institutional.css';
 import './research-articles.css';
+import './institutional-refinement.css';
 const props = getRoute(window.location.pathname);
 document.documentElement.lang = props.locale === 'zh' ? 'zh-CN' : 'en';
 const root = document.getElementById('root');
