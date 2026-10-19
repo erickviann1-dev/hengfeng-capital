@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
 import { getRoute } from './content';
 import './styles.css';
+import './home-editorial.css';
 const props = getRoute(window.location.pathname);
 document.documentElement.lang = props.locale === 'zh' ? 'zh-CN' : 'en';
 const root = document.getElementById('root');

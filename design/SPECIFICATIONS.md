@@ -1,5 +1,11 @@
 # 恒峰资本官网视觉规范 · 1.0
 
+## 首页摄影更新
+
+首页“关于恒峰资本”改为城市暮色摄影与暖白文案的左右组合。英文短句落于图像左下，通过深蓝渐层保证对比度。核心理念改为黑白鹿群摄影与深蓝底色的整体画面：标题在上方、三项理念在下方，主体之间保留视觉空间。手机将城市照片置于文案上方，鹿群照片按主鹿位置裁切，理念依序竖排。变更样式限定于 `src/home-editorial.css`，其余页面结构不受影响。
+
+局部改版对照图：`home-photography-desktop.png` 与 `home-photography-mobile.png`。
+
 ## 设计方向
 
 Institutional. Minimal. Sophisticated. Timeless.

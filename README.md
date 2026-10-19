@@ -41,6 +41,7 @@ npm.cmd run preview
 - `src/App.jsx`：共享导航、页脚、双语页面与交互。
 - `src/content.js`：双语栏目、研究框架及 SEO 描述。
 - `src/styles.css`：视觉系统与响应式样式。
+- `src/home-editorial.css`：首页两处摄影模块的局部样式。
 - `scripts/build.mjs`：构建、HTML 预渲染与基础 SEO 元数据。
 
 ## 素材与真实性
