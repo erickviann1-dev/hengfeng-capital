@@ -19,6 +19,15 @@ try {
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('h1').count(), 1, `${url}: one h1`);
     assert.equal(await page.locator('html').getAttribute('lang'), lang === 'zh' ? 'zh-CN' : 'en');
+    assert.doesNotMatch(await page.locator('main').innerText(), /设计占位|拟展示|待公司确认|draft design copy|subject to company confirmation/i, `${url}: no draft instructions in institutional copy`);
+    if (route === 'philosophy/') {
+      assert.equal(await page.locator('.research-entry').count(), 3, `${url}: three attributed research entries`);
+      for (const link of await page.locator('.research-entry').all()) {
+        assert.equal(await link.getAttribute('target'), '_blank');
+        assert.match(await link.getAttribute('rel'), /noopener/);
+        assert.match(await link.locator('.research-author').innerText(), /Erick Wei/);
+      }
+    }
     for (const width of [1440, 768, 390, 320]) {
       await page.setViewportSize({ width, height: width === 1440 ? 1000 : 844 });
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${url} overflows at ${width}px`);

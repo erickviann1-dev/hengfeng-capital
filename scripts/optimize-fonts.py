@@ -5,12 +5,13 @@ sys.path.insert(0, str(Path('.tools/python').resolve()))
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-text = ''.join(Path(p).read_text(encoding='utf-8') for p in ['src/App.jsx', 'src/content.js', 'design/index.html'])
+text = ''.join(Path(p).read_text(encoding='utf-8') for p in ['src/App.jsx', 'src/content.js', 'src/InstitutionalPages.jsx', 'design/index.html'])
 text += ''.join(chr(c) for c in range(32, 127)) + '©→↑↓×·，。；：、！？“”‘’（）—–'
 for name in ['noto-serif-sc', 'cormorant-garamond']:
     path = Path(f'public/assets/fonts/{name}.woff2')
     before = path.stat().st_size
-    font = TTFont(path)
+    cached = Path(f'.tools/fonts/{name}.font')
+    font = TTFont(cached if cached.exists() else path)
     options = subset.Options()
     options.flavor = 'woff2'
     options.name_IDs = ['*']

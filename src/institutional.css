@@ -1,0 +1,41 @@
+/* Concise institutional pages and attributed independent research. */
+.institutional-intro .editorial-body>p{font-size:17px;line-height:2.1}
+.institutional-intro .editorial-image{margin-top:35px;aspect-ratio:2.1;object-position:center 45%}
+.institutional-focus article,.conviction-list article{display:grid;grid-template-columns:34px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.institutional-focus article:last-child,.conviction-list article:last-child{border-bottom:1px solid var(--line)}
+.institutional-focus .number,.conviction-list .number{font:21px var(--english);color:#987448;padding-top:3px}
+.institutional-focus h3,.conviction-list h3{font:24px var(--serif);line-height:1.5}
+.institutional-focus p,.conviction-list p{font-size:13px;color:#6a717c;margin-top:10px;line-height:1.9}
+.institutional-strategy h3{font-size:18px;line-height:1.6}
+.institutional-strategy .text-link{font-size:11px;gap:22px;margin-top:18px;padding-block:8px;color:#566172;border-bottom-color:#bca17b}
+.conviction-layout{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start}
+.conviction-layout .principle-quote{font-size:39px;line-height:1.85}
+.conviction-layout .section-kicker{margin-bottom:35px}
+.conviction-list article:first-child{padding-top:22px}
+.research-selection{background:#edeae3}
+.research-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:45px}
+.research-section-head .section-kicker{margin-bottom:20px}
+.research-attribution{font-size:9px;letter-spacing:.14em;color:#7a7f86;padding-bottom:10px}
+.research-ledger{border-top:1px solid var(--line)}
+.research-entry{display:grid;grid-template-columns:50px 1fr 145px;gap:30px;align-items:center;padding:35px 0;border-bottom:1px solid var(--line);transition:background .2s}
+.research-entry:hover{background:#f6f4ef80}
+.research-number{font:22px var(--english);color:#96764b;align-self:start;padding-top:2px}
+.research-entry-main{max-width:850px;min-width:0;overflow-wrap:anywhere}
+.research-entry .eyebrow{font-size:8px;letter-spacing:.17em;color:#8d714c;margin-bottom:13px}
+.research-entry h3{font:25px var(--serif);line-height:1.7;letter-spacing:.01em}
+.research-entry-description{font-size:12px;color:#6c737d;margin-top:8px}
+.research-author{display:block;font-size:10px;color:#737b86;margin-top:13px;letter-spacing:.03em}
+.research-entry-access{display:flex;align-items:center;justify-content:flex-end;gap:20px;font-size:11px;color:#4b5665;white-space:nowrap}
+.research-entry-access .arrow{width:25px;transition:transform .2s}
+.research-entry:hover .research-entry-access .arrow{transform:translateX(5px)}
+.institutional-contact{min-height:260px;align-items:center}
+.contact-channel{padding-block:32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.contact-channel .eyebrow{font-size:10px}
+.research-email{display:flex;align-items:center;justify-content:space-between;gap:20px;font:30px var(--english);margin-top:25px;word-break:break-word}
+.research-email .arrow{flex-shrink:0;color:#96764b}
+.contact-pending{font:21px var(--serif);color:#6c7582;margin-top:25px;line-height:1.7}
+html[lang=en] .institutional-focus h3,html[lang=en] .conviction-list h3,html[lang=en] .research-entry h3{font-family:var(--english);font-size:29px;line-height:1.35}
+html[lang=en] .conviction-layout .principle-quote{font-family:var(--english);font-size:44px;letter-spacing:0;line-height:1.35}
+@media(max-width:1000px){.conviction-layout{gap:60px}.conviction-layout .principle-quote{font-size:32px}.research-entry{grid-template-columns:35px 1fr 110px;gap:20px}.research-entry h3{font-size:22px}.research-entry-access{gap:12px}}
+@media(max-width:800px){.conviction-layout{grid-template-columns:1fr;gap:35px}.research-section-head{align-items:start;flex-direction:column;gap:15px}.research-attribution{padding:0}.research-entry{grid-template-columns:30px 1fr;gap:20px}.research-entry-access{grid-column:2;justify-content:flex-start;margin-top:4px}.institutional-contact{gap:35px}}
+@media(max-width:520px){.institutional-intro .editorial-body>p{font-size:15px}.institutional-intro .editorial-image{aspect-ratio:1.5}.institutional-focus article,.conviction-list article{gap:15px;grid-template-columns:25px 1fr;padding-block:24px}.institutional-focus h3,.conviction-list h3{font-size:22px}.conviction-layout .principle-quote{font-size:29px}.conviction-layout .section-kicker{margin-bottom:25px}.research-section-head{margin-bottom:30px}.research-entry{padding-block:28px;grid-template-columns:22px 1fr;gap:15px}.research-entry h3{font-size:21px;line-height:1.7}.research-entry-description{font-size:12px}.research-author{font-size:9px}.research-entry-access{font-size:10px}.research-attribution{font-size:8px}.research-email{font-size:26px}.contact-pending{font-size:19px}html[lang=en] .conviction-layout .principle-quote{font-size:38px}html[lang=en] .research-entry h3{font-size:27px}}

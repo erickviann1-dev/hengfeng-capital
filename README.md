@@ -42,6 +42,8 @@ npm.cmd run preview
 - `src/content.js`：双语栏目、研究框架及 SEO 描述。
 - `src/styles.css`：视觉系统与响应式样式。
 - `src/home-editorial.css`：首页两处摄影模块的局部样式。
+- `src/InstitutionalPages.jsx` 与 `src/institutional.css`：机构内页与精选独立研究目录。
+- `design/CONTENT-SOURCES.md`：旧站内容来源、迁移边界及域名记录。
 - `scripts/build.mjs`：构建、HTML 预渲染与基础 SEO 元数据。
 
 ## 素材与真实性

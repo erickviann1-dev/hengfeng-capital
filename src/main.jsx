@@ -4,6 +4,7 @@ import App from './App';
 import { getRoute } from './content';
 import './styles.css';
 import './home-editorial.css';
+import './institutional.css';
 const props = getRoute(window.location.pathname);
 document.documentElement.lang = props.locale === 'zh' ? 'zh-CN' : 'en';
 const root = document.getElementById('root');
