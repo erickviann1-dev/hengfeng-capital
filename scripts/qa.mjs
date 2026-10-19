@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import { allPages, route as siteRoute } from '../src/content.js';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('C:/Users/魏来/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
@@ -12,7 +13,8 @@ page.on('pageerror', error => errors.push(String(error)));
 page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
 await fs.mkdir('design', { recursive: true });
 try {
-  for (const lang of ['zh','en']) for (const route of ['', 'about/', 'strategies/', 'philosophy/', 'contact/']) {
+  for (const lang of ['zh','en']) for (const pageKey of allPages) {
+    const route = siteRoute(lang, pageKey).slice(4);
     const url = `${origin}/${lang}/${route}`;
     const response = await page.goto(url, { waitUntil: 'networkidle' });
     assert.equal(response.status(), 200, url);
@@ -21,13 +23,13 @@ try {
     assert.equal(await page.locator('html').getAttribute('lang'), lang === 'zh' ? 'zh-CN' : 'en');
     assert.doesNotMatch(await page.locator('main').innerText(), /设计占位|拟展示|待公司确认|draft design copy|subject to company confirmation/i, `${url}: no draft instructions in institutional copy`);
     if (route === 'philosophy/') {
-      assert.equal(await page.locator('.research-entry').count(), 3, `${url}: three attributed research entries`);
+      assert.equal(await page.locator('.research-entry').count(), 3, `${url}: three in-site research entries`);
       for (const link of await page.locator('.research-entry').all()) {
-        assert.equal(await link.getAttribute('target'), '_blank');
-        assert.match(await link.getAttribute('rel'), /noopener/);
-        assert.match(await link.locator('.research-author').innerText(), /Erick Wei/);
+        assert.equal(await link.getAttribute('target'), null);
+        assert.match(await link.getAttribute('href'), new RegExp('^/' + lang + '/research/'));
       }
     }
+    assert.equal(await page.locator('a[href*="ewalpha.cn"]').count(), 0, 'No personal-site handoff');
     for (const width of [1440, 768, 390, 320]) {
       await page.setViewportSize({ width, height: width === 1440 ? 1000 : 844 });
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${url} overflows at ${width}px`);
@@ -35,7 +37,11 @@ try {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.locator('img').evaluateAll(images => Promise.all(images.map(async img => { img.loading = 'eager'; await img.decode(); })));
     assert.equal(await page.locator('img').evaluateAll(images => images.every(img => img.complete && img.naturalWidth > 0)), true, `${url}: broken image`);
-    if (lang === 'zh') await page.screenshot({ path: `design/${route ? route.replace('/','') : 'home'}-desktop.png`, fullPage: true });
+    if (lang === 'zh') await page.screenshot({ path: `design/${pageKey}-desktop.png`, fullPage: true });
+    if (lang === 'zh' && ['macro','quant','liquidity'].includes(pageKey)) {
+      await page.setViewportSize({width:390,height:844});
+      await page.screenshot({path:`design/${pageKey}-mobile.png`,fullPage:true});
+    }
     if (!route) {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.screenshot({ path: `design/home-${lang}-mobile.png`, fullPage: true });
@@ -65,8 +71,27 @@ try {
   assert.equal(await page.getByRole('dialog').count(), 0);
   await page.goto(`${origin}/zh/`, { waitUntil: 'networkidle' });
   await page.getByRole('link', { name: /02 Quantitative Strategies/ }).click();
-  await page.waitForURL('**/zh/strategies/#quantitative');
-  assert.equal(await page.locator('#quantitative').isVisible(), true);
+  await page.waitForURL('**/zh/research/quantitative-equity/');
+  assert.match(await page.locator('h1').innerText(), /量化权益/);
+  assert.equal(context.pages().length, 1, 'Research stays in the same tab');
+  await page.setViewportSize({width:1440,height:1000});
+  await page.locator('.nav .lang a').click();
+  await page.waitForURL('**/en/research/quantitative-equity/');
+  assert.match(await page.locator('h1').innerText(), /Quantitative Equity/);
+  await page.reload({waitUntil:'networkidle'});
+  assert.match(await page.locator('h1').innerText(), /Quantitative Equity/);
+  await page.locator('.research-next').click();
+  await page.waitForURL('**/en/research/global-macro/');
+  await page.locator('.research-back').click();
+  await page.waitForURL('**/en/strategies/');
+  await page.locator('#global-macro .text-link').click();
+  await page.waitForURL('**/en/research/global-macro/');
+  assert.equal(context.pages().length, 1);
+  await page.goto(`${origin}/zh/philosophy/`, {waitUntil:'networkidle'});
+  await page.locator('.research-entry').last().click();
+  await page.waitForURL('**/zh/research/dollar-liquidity/');
+  assert.match(await page.locator('.research-citation').innerText(), /Erick Wei/);
+  assert.equal(await page.locator('.research-citation a').getAttribute('rel'), 'noopener noreferrer');
   await page.goto(`${origin}/zh/`, { waitUntil: 'networkidle' });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.screenshot({ path: 'design/home-desktop.png', fullPage: true });
@@ -75,7 +100,7 @@ try {
   await page.screenshot({ path: 'design/home-mobile.png', fullPage: true });
   await page.screenshot({ path: 'design/home-mobile-hero.png' });
   assert.deepEqual(errors, [], 'No runtime, hydration or resource console errors');
-  const report = { passed: true, pages: results, interactions: ['language preserves page','mobile menu navigation','menu Escape and focus','legal dialog Escape','privacy dialog close','strategy anchor navigation'], errors };
+  const report = { passed: true, pages: results, interactions: ['language preserves page','mobile menu navigation','menu Escape and focus','legal dialog Escape','privacy dialog close','homepage quant opens native article in same tab','nested article language and reload','macro strategy journey stays on site','working-paper summary with source attribution'], errors };
   await fs.writeFile('design/verification.json', JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report, null, 2));
 } finally { await browser.close(); }

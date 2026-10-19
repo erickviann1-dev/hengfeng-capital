@@ -1,6 +1,6 @@
 # 恒峰资本 · HENGFENG CAPITAL
 
-五个核心页面、完整中英文版本的机构网站。React 19 + Vite，组件化原生 CSS；构建时预渲染十个 HTML 页面，支持直接打开内页与搜索引擎读取正文。
+五个核心页面、完整中英文版本的机构网站。React 19 + Vite，组件化原生 CSS；构建时预渲染十六个 HTML 页面，支持直接打开内页与搜索引擎读取正文。
 
 ## 查看与运行
 
@@ -27,6 +27,9 @@ npm.cmd run preview
 | 投资策略 | `/zh/strategies/` | `/en/strategies/` |
 | 投资理念 | `/zh/philosophy/` | `/en/philosophy/` |
 | 联系我们 | `/zh/contact/` | `/en/contact/` |
+| 宏观与汇率研究 | `/zh/research/global-macro/` | `/en/research/global-macro/` |
+| 量化权益研究 | `/zh/research/quantitative-equity/` | `/en/research/quantitative-equity/` |
+| 美元流动性研究 | `/zh/research/dollar-liquidity/` | `/en/research/dollar-liquidity/` |
 
 `/` 默认为中文首页。语言切换保留当前栏目。网站包含移动菜单、策略锚点、面包屑、回到顶部、法律与隐私说明对话框、跳过导航链接和 reduced motion 支持。
 
@@ -34,7 +37,7 @@ npm.cmd run preview
 
 - `design/home-desktop.png`：首页桌面完整设计图。
 - `design/home-mobile.png`：首页移动完整设计图。
-- `design/*-desktop.png`：四个核心内页设计图。
+- `design/*-desktop.png`：核心内页及三个研究内页设计图。
 - `design/home-*-hero.png`：首屏单独预览。
 - `design/SPECIFICATIONS.md`：颜色、字体、布局、组件与素材规范。
 - `design/verification.json`：浏览器验收结果。
@@ -42,7 +45,8 @@ npm.cmd run preview
 - `src/content.js`：双语栏目、研究框架及 SEO 描述。
 - `src/styles.css`：视觉系统与响应式样式。
 - `src/home-editorial.css`：首页两处摄影模块的局部样式。
-- `src/InstitutionalPages.jsx` 与 `src/institutional.css`：机构内页与精选独立研究目录。
+- `src/InstitutionalPages.jsx` 与 `src/institutional.css`：机构内页与站内研究目录。
+- `src/ResearchArticle.jsx`、`src/researchContent.js`、`src/research-articles.css`：独立研究内容页、双语文案与样式。
 - `design/CONTENT-SOURCES.md`：旧站内容来源、迁移边界及域名记录。
 - `scripts/build.mjs`：构建、HTML 预渲染与基础 SEO 元数据。
 
@@ -64,4 +68,4 @@ Logo 山峰直接使用用户提供的 `微信图片_20261019134528_11_2.png`，
 
 ## 验收
 
-已完成正式构建。浏览器验证了十个中英文路由在 1440、768、390、320 像素屏宽下的横向布局、图片加载、语言导航及主要交互；未发现运行时、资源或 hydration 错误。截图及详细结果保存在 `design/`。
+已完成正式构建。浏览器验证了十六个中英文路由在 1440、768、390、320 像素屏宽下的横向布局、图片加载、语言导航及主要交互；未发现运行时、资源或 hydration 错误。截图及详细结果保存在 `design/`。

@@ -57,6 +57,39 @@
       "title": "联系我们 | 恒峰资本 HENGFENG CAPITAL"
     },
     {
+      "route": "/zh/research/global-macro/",
+      "status": 200,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "title": "宏观与汇率研究 | 恒峰资本 HENGFENG CAPITAL"
+    },
+    {
+      "route": "/zh/research/quantitative-equity/",
+      "status": 200,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "title": "量化权益研究 | 恒峰资本 HENGFENG CAPITAL"
+    },
+    {
+      "route": "/zh/research/dollar-liquidity/",
+      "status": 200,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "title": "美元流动性与人民币资产 | 恒峰资本 HENGFENG CAPITAL"
+    },
+    {
       "route": "/en/",
       "status": 200,
       "widths": [
@@ -110,6 +143,39 @@
         320
       ],
       "title": "Contact Us | Hengfeng Capital"
+    },
+    {
+      "route": "/en/research/global-macro/",
+      "status": 200,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "title": "Macro & FX Research | Hengfeng Capital"
+    },
+    {
+      "route": "/en/research/quantitative-equity/",
+      "status": 200,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "title": "Quantitative Equity Research | Hengfeng Capital"
+    },
+    {
+      "route": "/en/research/dollar-liquidity/",
+      "status": 200,
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "title": "Dollar Liquidity & RMB Assets | Hengfeng Capital"
     }
   ],
   "interactions": [
@@ -118,7 +184,10 @@
     "menu Escape and focus",
     "legal dialog Escape",
     "privacy dialog close",
-    "strategy anchor navigation"
+    "homepage quant opens native article in same tab",
+    "nested article language and reload",
+    "macro strategy journey stays on site",
+    "working-paper summary with source attribution"
   ],
   "errors": []
 }
