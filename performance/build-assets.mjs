@@ -50,9 +50,10 @@ const stages = Object.fromEntries(['zh','en'].map(locale=>[locale,new Function('
 fs.writeFileSync(path.join(output, 'process-data.json'), JSON.stringify(stages));
 const browserDir = path.join(root, 'performance/browser');
 const entry = path.join(browserDir, 'site.js');
-const result = await esbuild.build({ entryPoints:[entry], outdir:path.join(output,'assets'), bundle:true, splitting:true, format:'esm', minify:true, target:'es2020', metafile:true, entryNames:'hf-site-[hash]', chunkNames:'hf-[name]-[hash]' });
+const define = { __HF_EXPERIENCE__: options.technicalOnly ? 'false' : 'true' };
+const result = await esbuild.build({ entryPoints:[entry], outdir:path.join(output,'assets'), bundle:true, splitting:true, format:'esm', minify:true, target:'es2020', define, metafile:true, entryNames:'hf-site-[hash]', chunkNames:'hf-[name]-[hash]' });
 const entryOutput = Object.entries(result.metafile.outputs).find(([,v])=>v.entryPoint?.endsWith('site.js'));
-const preview = await esbuild.build({entryPoints:[entry],bundle:true,format:'iife',minify:true,target:'es2020',write:false});
+const preview = await esbuild.build({entryPoints:[entry],bundle:true,format:'iife',minify:true,target:'es2020',define,write:false});
 fs.writeFileSync(path.join(output, 'preview-runtime.js'), preview.outputFiles[0].contents);
 const classes = new Set(options.classes.concat(['open','is-open','scrolled','menu-is-open','is-ready','is-playing','is-moving','is-reading','is-active','is-current','hero-video','views-film-video','legal-native','dialog','dialog-close','back-top','hf-print-header']));
 const css = postcss.parse(fs.readFileSync(options.css,'utf8')); let removed=0, fontFaces=0;
@@ -69,7 +70,7 @@ for(const rule of rules.reverse()){
  let parents='';for(let p=rule.parent;p&&p.type!=='root';p=p.parent)parents=p.name+' '+p.params+'|'+parents;
  const key=parents+rule.toString();if(seen.has(key)){removed++;rule.remove()}else seen.add(key);
 }
-const custom=fs.readFileSync(path.join(root,'performance/browser/experience.css'),'utf8');
+const custom=options.technicalOnly ? '[hidden]{display:none!important}' : fs.readFileSync(path.join(root,'performance/browser/experience.css'),'utf8');
 let combined=css.toString()+'\n'+custom;
 const minimized = await esbuild.transform(combined,{loader:'css',minify:true,target:'es2020'});
 const cssName='hf-styles-'+createHash('sha256').update(minimized.code).digest('hex').slice(0,12)+'.css';

@@ -47,17 +47,6 @@ document.addEventListener('keydown', event => {
 window.addEventListener('resize', () => { if (innerWidth > 800) closeMenus(); });
 window.addEventListener('scroll', syncHeader, { passive: true }); syncHeader();
 
-const theme = $('[data-theme-toggle]');
-function setTheme(dark, persist = false) {
-  document.documentElement.dataset.hfTheme = dark ? 'dark' : 'light';
-  theme?.setAttribute('aria-pressed', String(dark));
-  if (theme) theme.textContent = dark ? (zh ? '浅色' : 'Light') : (zh ? '深色' : 'Dark');
-  if (persist) try { localStorage.setItem('hf_theme', dark ? 'dark' : 'light'); } catch {}
-}
-let saved; try { saved = localStorage.getItem('hf_theme'); } catch {}
-setTheme(saved === 'dark');
-theme?.addEventListener('click', () => setTheme(document.documentElement.dataset.hfTheme !== 'dark', true));
-
 $$('.home-culture-values article').forEach(article => {
   const select = () => $$('.home-culture-values article').forEach(item => {
     const active = item === article; item.classList.toggle('is-active', active);
@@ -82,18 +71,31 @@ $$('.investment-process-nav button').forEach((button, index, buttons) => button.
   $$('.research-field').forEach(item => item.dataset.visible = 'true');
 }));
 
+if (__HF_EXPERIENCE__) {
+const copyTimers = new WeakMap();
 $$('[data-copy-email]').forEach(button => button.addEventListener('click', async () => {
-  const value = button.dataset.copyEmail, status = $('[data-copy-status]');
+  const value = button.dataset.copyEmail, control = button.closest('.hf-email-control');
+  const status = $('[data-copy-status]', control);
+  clearTimeout(copyTimers.get(button));
   let copied = false;
   try { await navigator.clipboard.writeText(value); copied = true; } catch {
+    const focused = document.activeElement;
     const input = document.createElement('textarea'); input.value = value; input.setAttribute('readonly', '');
-    input.style.cssText = 'position:fixed;left:-9999px'; document.body.append(input); input.select();
-    try { copied = document.execCommand('copy'); } catch {} input.remove();
+    input.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.append(input);
+    input.focus({ preventScroll: true }); input.select();
+    try { copied = document.execCommand('copy'); } catch {} input.remove(); focused?.focus({ preventScroll: true });
   }
-  if (status) status.textContent = copied ? (zh ? '已复制邮箱地址' : 'Email address copied') : (zh ? `请手动复制：${value}` : `Copy this address: ${value}`);
+  control.dataset.copyState = copied ? 'copied' : 'failed';
+  button.setAttribute('aria-label', copied ? (zh ? '邮箱已复制' : 'Email copied') : (zh ? '复制邮箱 ' : 'Copy email ') + value);
+  if (status) status.textContent = copied ? (zh ? '已复制' : 'Copied') : (zh ? '请选择邮箱地址后复制' : 'Select the email address to copy');
+  copyTimers.set(button, setTimeout(() => {
+    delete control.dataset.copyState; if (status) status.textContent = '';
+    button.setAttribute('aria-label', (zh ? '复制邮箱 ' : 'Copy email ') + value);
+  }, copied ? 2200 : 5000));
 }));
 $$('[data-print-report]').forEach(button => button.addEventListener('click', () => window.print()));
 if ($('[data-reading-progress]')) import('./reading.js').then(module => module.initReading());
+}
 if ($('[data-video-desktop]')) import('./media.js').then(module => module.initMedia());
 const form = $('.contact-form');
 form?.addEventListener('submit', async event => {

@@ -6,8 +6,9 @@ import subprocess, json, hashlib, re, shutil, math, sys
 
 ROOT = Path(__file__).resolve().parents[1]
 RELEASE = ROOT.parent / 'hengfeng-capital-release-seo-20261112'
-OUTPUT = ROOT / '.local-data' / 'performance-candidate'
-PREVIEW = ROOT / 'performance-preview'
+TECHNICAL = '--technical-only' in sys.argv
+OUTPUT = ROOT / '.local-data' / ('technical-release' if TECHNICAL else 'performance-candidate')
+PREVIEW = ROOT / '.local-data' / 'technical-preview' if TECHNICAL else ROOT / 'performance-preview'
 BASE = 'f79e5771ac4edb1ffa0414952c61467de176445a'
 sys.path[:0] = [str(ROOT / '.tools/font-hotfix'), str(ROOT / '.tools/python')]
 from fontTools import subset
@@ -25,7 +26,7 @@ classes = sorted({c for soup in pages.values() for tag in soup.find_all(class_=T
 image_set = {img['src'] for soup in pages.values() for img in soup.select('img[src]') if img['src'].startswith('/assets/') and 'logo' not in img['src']}
 image_set.update(source['srcset'] for soup in pages.values() for source in soup.select('picture source[srcset]') if source['srcset'].startswith('/assets/') and ',' not in source['srcset'] and ' ' not in source['srcset'])
 images = sorted(image_set)
-config = {'release': str(RELEASE), 'output': str(OUTPUT), 'css': str(RELEASE / 'assets/index-RUghSXzB.css'), 'classes': classes, 'images': images}
+config = {'release': str(RELEASE), 'output': str(OUTPUT), 'css': str(RELEASE / 'assets/index-RUghSXzB.css'), 'classes': classes, 'images': images, 'technicalOnly': TECHNICAL}
 config_path = OUTPUT / 'build-input.json'
 config_path.write_text(json.dumps(config), encoding='utf-8')
 subprocess.run(['node', str(ROOT / 'performance/build-assets.mjs'), str(config_path)], cwd=ROOT, check=True)
@@ -82,13 +83,8 @@ for name, soup in pages.items():
     soup.head.append(css_link)
     script = soup.new_tag('script', type='module', src=manifest['entry'])
     soup.body.append(script)
-    # Theme and return-to-top are lightweight shared controls.
-    controls = soup.select_one('#main-navigation') or soup.select_one('.header .wrap')
-    if controls:
-        button = soup.new_tag('button', type='button', attrs={'class': 'hf-theme-toggle', 'data-theme-toggle': '', 'aria-pressed': 'false', 'aria-label': '切换深浅色模式' if zh else 'Toggle light and dark mode'})
-        button.string = '深色' if zh else 'Dark'
-        controls.append(button)
-    if not soup.select_one('.back-top'):
+    # Keep the original visual palette. Theme switching was removed after review.
+    if not TECHNICAL and not soup.select_one('.back-top'):
         add_html(soup, soup.body, '<a class="back-top" href="#top" hidden aria-label="' + ('返回顶部' if zh else 'Back to top') + '"><span aria-hidden="true">↑</span></a>')
     # Declarative video configuration is independent from page text and React.
     for host in soup.select('.hero-media,.views-film'):
@@ -120,17 +116,42 @@ for name, soup in pages.items():
         if primary.get('srcset'):
             preload['imagesrcset'], preload['imagesizes'] = primary['srcset'], primary['sizes']
         soup.head.append(preload)
-    # Latest research comes from the published article list, not unreleased drafts.
-    if soup.select_one('section.hero'):
+    # Keep the homepage introduction uninterrupted and retain the existing research links.
+    if not TECHNICAL and soup.select_one('section.hero'):
         listing = pages.get(f"{'zh' if zh else 'en'}/views/index.html")
         cards = sorted(listing.select('.view-card'), key=lambda card: card.select_one('time').get('datetime', ''), reverse=True)[:3]
-        section = soup.new_tag('section', attrs={'class': 'hf-latest', 'aria-labelledby': 'hf-latest-title'})
-        add_html(soup, section, '<div class="hf-latest-heading"><h2 id="hf-latest-title">' + ('最新研究' if zh else 'Latest Research') + '</h2><a href="/' + ('zh' if zh else 'en') + '/views/">' + ('浏览全部观点' if zh else 'All perspectives') + '</a></div><div class="hf-latest-grid"></div>')
-        for original in cards:
-            card = deepcopy(original); card['class'] = ['hf-latest-card']
-            for item in card.select('.view-image,.view-card-arrow'): item.decompose()
-            section.select_one('.hf-latest-grid').append(card)
-        soup.select_one('section.hero').insert_after(section)
+        old = soup.select_one('#selected-research')
+        section = soup.new_tag('section', id='selected-research', attrs={'class': 'hf-latest', 'aria-labelledby': 'hf-latest-title'})
+        arrow = '<svg viewBox="0 0 32 16" aria-hidden="true" focusable="false"><path d="M0 8h29M23 2l6 6-6 6"/></svg>'
+        add_html(soup, section, '<div class="wrap"><div class="hf-latest-heading"><div><p class="section-kicker eyebrow">RESEARCH &amp; PERSPECTIVES</p><h2 id="hf-latest-title">' + ('最新研究' if zh else 'Latest Research') + '</h2></div><a class="hf-latest-all" href="/' + ('zh' if zh else 'en') + '/views/">' + ('浏览全部观点' if zh else 'All perspectives') + arrow + '</a></div><div class="hf-latest-layout"><div class="hf-latest-feature"></div><div class="hf-latest-list"></div></div></div>')
+        for index, original in enumerate(cards):
+            card = soup.new_tag('article', attrs={'class': 'hf-latest-card' + (' hf-latest-card--feature' if index == 0 else '')})
+            link = soup.new_tag('a', href=original.select_one('a')['href'], attrs={'class': 'hf-latest-link'})
+            if index == 0:
+                image = deepcopy(original.select_one('.view-image img'))
+                image['sizes'] = '(min-width: 1100px) 52vw, (min-width: 760px) 55vw, 100vw'
+                figure = soup.new_tag('figure', attrs={'class': 'hf-latest-image'}); figure.append(image); link.append(figure)
+            copy = soup.new_tag('div', attrs={'class': 'hf-latest-copy'})
+            meta = soup.new_tag('div', attrs={'class': 'hf-latest-meta'})
+            category = soup.new_tag('span'); category.string = original.select_one('.eyebrow').get_text(strip=True)
+            meta.extend([category, deepcopy(original.select_one('time'))]); copy.append(meta)
+            title = deepcopy(original.select_one('h3')); copy.append(title)
+            subtitle = original.select_one('.view-card-subtitle')
+            if subtitle:
+                line = deepcopy(subtitle); line['class'] = ['hf-latest-subtitle']; copy.append(line)
+            summary = deepcopy(original.select_one('.view-summary')); summary['class'] = ['hf-latest-summary']; copy.append(summary)
+            add_html(soup, copy, '<span class="hf-latest-read">' + ('阅读全文' if zh else 'Read perspective') + arrow + '</span>')
+            link.append(copy); card.append(link)
+            section.select_one('.hf-latest-feature' if index == 0 else '.hf-latest-list').append(card)
+        if old:
+            framework = soup.new_tag('div', attrs={'class': 'hf-research-paths'})
+            label = soup.new_tag('p'); label.string = '研究专题与框架' if zh else 'Research themes & frameworks'; framework.append(label)
+            navigation = soup.new_tag('nav', attrs={'aria-label': '研究专题与框架' if zh else 'Research themes and frameworks'})
+            for entry in old.select('.research-entry'):
+                link = soup.new_tag('a', href=entry['href']); link.string = entry.select_one('h3').get_text(' ', strip=True); navigation.append(link)
+            framework.append(navigation); section.select_one('.wrap').append(framework); old.replace_with(section)
+        else:
+            soup.select_one('main').append(section)
     # All four process stages become HTML templates with a tiny tab controller.
     panel = soup.select_one('#investment-process-panel')
     if panel:
@@ -158,7 +179,7 @@ for name, soup in pages.items():
             template = soup.new_tag('template', id=f'hf-process-{index}'); template.append(clone); soup.body.append(template)
     # Reading aids preserve article copy and add stable matching anchors in both languages.
     article = soup.select_one('.views-detail,.research-article')
-    if article:
+    if article and not TECHNICAL:
         text = article.get_text(' ', strip=True)
         cjk = len(re.findall(r'[\u3400-\u9fff]', text)); english = len(re.findall(r'[A-Za-z]+', text))
         minutes = max(1, math.ceil(cjk / 350 + english / 200))
@@ -166,25 +187,41 @@ for name, soup in pages.items():
         tools = soup.new_tag('div', attrs={'class': 'hf-reading-tools'})
         estimate = soup.new_tag('span'); estimate.string = f'预计阅读约 {minutes} 分钟' if zh else f'About {minutes} min read'; tools.append(estimate)
         button = soup.new_tag('button', type='button', attrs={'class': 'hf-print', 'data-print-report': ''}); button.string = '打印 / 保存 PDF' if zh else 'Print / Save PDF'; tools.append(button)
-        details = soup.new_tag('details', attrs={'class': 'hf-toc'}); summary = soup.new_tag('summary'); summary.string = '文章目录与快速跳转' if zh else 'Contents and quick navigation'; details.append(summary)
-        navigation = soup.new_tag('nav', attrs={'aria-label': '文章目录' if zh else 'Article contents'})
-        for index, h2 in enumerate(article.select('h2')):
-            if not h2.get('id'): h2['id'] = f'article-section-{index}'
-            link = soup.new_tag('a', href='#' + h2['id']); link.string = h2.get_text(' ', strip=True); navigation.append(link)
-        details.append(navigation); tools.append(details); heading.append(tools)
+        toc_jump = soup.new_tag('a', href='#article-contents', attrs={'class': 'hf-toc-jump'})
+        toc_jump.string = '文章目录' if zh else 'Contents'; tools.insert(0, toc_jump); heading.append(tools)
+        aside = soup.new_tag('aside', id='article-contents', attrs={'class': 'hf-toc', 'aria-label': '文章目录' if zh else 'Article contents'})
+        details = soup.new_tag('details', open='')
+        summary = soup.new_tag('summary'); summary.string = '文章目录' if zh else 'On this page'; details.append(summary)
+        navigation = soup.new_tag('nav', attrs={'aria-label': '章节跳转' if zh else 'Article sections'})
+        contents = soup.new_tag('ol')
+        body = article.select_one('.views-reading,.article-body')
+        section_number = 0
+        for index, h in enumerate(body.select('h2,h3')):
+            if not h.get('id'): h['id'] = f'article-section-{index}'
+            if h.name == 'h2': section_number += 1
+            row = soup.new_tag('li', attrs={'class': 'hf-toc-subitem' if h.name == 'h3' else 'hf-toc-item'})
+            link = soup.new_tag('a', href='#' + h['id'])
+            marker = soup.new_tag('span', attrs={'class': 'hf-toc-number', 'aria-hidden': 'true'}); marker.string = f'{section_number:02d}' if h.name == 'h2' else '·'
+            label = soup.new_tag('span'); label.string = h.get_text(' ', strip=True)
+            link.extend([marker,label]); row.append(link); contents.append(row)
+        navigation.append(contents); details.append(navigation); aside.append(details)
+        layout = soup.new_tag('div', attrs={'class': 'hf-reading-layout'})
+        body.insert_before(layout); layout.extend([aside, body.extract()])
         progress = soup.new_tag('div', attrs={'class':'hf-reading-progress','role':'progressbar','aria-label':'阅读进度' if zh else 'Reading progress','aria-valuemin':'0','aria-valuemax':'100','aria-valuenow':'0'})
         progress.append(soup.new_tag('span', attrs={'data-reading-progress':''})); soup.body.append(progress)
         print_header = soup.new_tag('div', attrs={'class':'hf-print-header'}); print_header.string = 'HENGFENG CAPITAL · 恒峰资本'; article.insert(0, print_header)
-    for link in soup.select('main a[href^="mailto:"]'):
+    for link in soup.select('main a[href^="mailto:"]') if not TECHNICAL else []:
         email = link['href'].split(':',1)[1].split('?',1)[0]
-        button = soup.new_tag('button', type='button', attrs={'class':'hf-copy','data-copy-email':email,'aria-label':('复制邮箱 ' if zh else 'Copy email ') + email})
-        button.string = '复制' if zh else 'Copy'; link.insert_after(button)
-    if soup.select_one('[data-copy-email]'):
-        status = soup.new_tag('p', attrs={'class':'hf-copy-status','data-copy-status':'','role':'status','aria-live':'polite'}); soup.select_one('main').append(status)
-    soup.html['data-performance-version'] = 'local-review-20261204'
+        control = soup.new_tag('span', attrs={'class': 'hf-email-control'})
+        link.wrap(control)
+        button = soup.new_tag('button', type='button', attrs={'class':'hf-copy','data-copy-email':email,'aria-label':('复制邮箱 ' if zh else 'Copy email ') + email,'title':'复制邮箱' if zh else 'Copy email'})
+        add_html(soup, button, '<svg class="hf-copy-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg><svg class="hf-copy-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg>')
+        control.append(button)
+        status = soup.new_tag('span', attrs={'class':'hf-copy-feedback','data-copy-status':'','role':'status','aria-live':'polite','aria-atomic':'true'}); control.append(status)
+    soup.html['data-performance-version'] = 'technical-20261204' if TECHNICAL else 'local-review-20261204-r2'
 
 # One CJK subset per page group; same font file is reused by both legacy family aliases.
-extra = '最新研究浏览全部观点预计阅读约分钟文章目录与快速跳转打印保存复制邮箱地址深浅色本地预览表单校验通过未发送任何信息正在提交暂时无法请稍后重试感谢您的关注已收到隐私说明关闭'
+extra = '最新研究浏览全部观点阅读全文研究专题与框架预计阅读约分钟文章目录章节跳转打印保存复制邮箱地址本地预览表单校验通过未发送任何信息正在提交暂时无法请稍后重试感谢您的关注已收到隐私说明关闭'
 extra += ''.join(path.read_text(encoding='utf-8') for path in (ROOT/'performance/browser').glob('*.js'))
 groups = {}
 for name, soup in pages.items(): groups.setdefault(group_for(name), set()).update(''.join(soup.find_all(string=True)))
@@ -234,7 +271,7 @@ for name, soup in pages.items():
         if path_value in route_map:a['href']=route_map[path_value]+(sep+fragment if sep else '')
     # All local preview pages live at one directory level, so no server is required.
     content=str(preview).replace('"/assets/','"assets/').replace("'/assets/","'assets/")
-    content=content.replace('url(/assets/','url(assets/')
+    content=content.replace('url(/assets/','url(assets/').replace(', /assets/', ', assets/')
     content=content.replace('href="/favicon.ico"','href="favicon.ico"')
     (PREVIEW/local_name(name)).write_text(content,encoding='utf-8')
 
@@ -244,5 +281,5 @@ for relative in asset_set:
         target=PREVIEW/relative; target.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(source,target)
 report={'pages':len(pages),'initialJsBytes':manifest['jsBytes'],'oldJsBytes':(RELEASE/'assets/index-BrXdjh-y.js').stat().st_size,'cssBefore':manifest['cssBefore'],'cssAfter':manifest['cssAfter'],'removedRules':manifest['removedRules'],'fonts':font_sizes,'previewDirectory':str(PREVIEW),'productionPublished':False}
 shutil.copyfile(RELEASE/'favicon.ico',PREVIEW/'favicon.ico')
-(ROOT/'performance/verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+(ROOT/'performance'/('technical-verification.json' if TECHNICAL else 'verification.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps(report,ensure_ascii=False))

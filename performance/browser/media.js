@@ -1,5 +1,5 @@
 export function initMedia() {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)'), mobile = matchMedia('(max-width:700px), (pointer:coarse)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)'), mobile = matchMedia('(max-width:700px)');
   const connection = navigator.connection;
   document.querySelectorAll('[data-video-desktop]').forEach(host => {
     let video, visible = false, denied = false;
@@ -7,8 +7,7 @@ export function initMedia() {
     const sync = () => {
       if (reduced.matches || connection?.saveData || denied) { remove(); return; }
       if (!visible || document.hidden) { video?.pause(); return; }
-      const slow = ['slow-2g', '2g', '3g'].includes(connection?.effectiveType);
-      const source = mobile.matches || slow ? host.dataset.videoMobile : host.dataset.videoDesktop;
+      const source = mobile.matches ? host.dataset.videoMobile : host.dataset.videoDesktop;
       if (video && video.getAttribute('src') !== source) remove();
       if (!video) {
         video = document.createElement('video'); video.muted = true; video.defaultMuted = true;
