@@ -1,0 +1,48 @@
+{
+  "pages": 55,
+  "initialJsBytes": 5456,
+  "oldJsBytes": 452670,
+  "cssBefore": 200189,
+  "cssAfter": 141343,
+  "removedRules": 791,
+  "fonts": {
+    "articles": {
+      "file": "hf-serif-articles-57466b13.woff2",
+      "bytes": 151780
+    },
+    "en": {
+      "file": "hf-serif-en-05a48282.woff2",
+      "bytes": 52812
+    },
+    "home": {
+      "file": "hf-serif-home-8c998131.woff2",
+      "bytes": 95188
+    },
+    "about": {
+      "file": "hf-serif-about-fdb89f98.woff2",
+      "bytes": 93924
+    },
+    "contact": {
+      "file": "hf-serif-contact-3b6fd0fb.woff2",
+      "bytes": 66536
+    },
+    "legal": {
+      "file": "hf-serif-legal-bc360550.woff2",
+      "bytes": 88580
+    },
+    "philosophy": {
+      "file": "hf-serif-philosophy-31b9a4da.woff2",
+      "bytes": 97572
+    },
+    "responsibility": {
+      "file": "hf-serif-responsibility-a8026521.woff2",
+      "bytes": 87072
+    },
+    "strategies": {
+      "file": "hf-serif-strategies-bed1ef8a.woff2",
+      "bytes": 98400
+    }
+  },
+  "previewDirectory": "C:\\Users\\魏来\\Desktop\\衡峰资本\\hengfeng-capital\\performance-preview",
+  "productionPublished": false
+}

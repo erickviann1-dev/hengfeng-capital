@@ -1,0 +1,8 @@
+{
+  "interactivePagesChecked": 35,
+  "articlePagesChecked": 18,
+  "processTemplatesChecked": 8,
+  "errors": [],
+  "browserVisualQA": "未完成：内置浏览器不允许 file: 页面，应用内文件预览入口也未能打开。",
+  "onlineVideo": "已完成：线上桌面端 v4、1920×1080、readyState 4、paused false；手机资源上传成功，手机实机播放待核验。"
+}
