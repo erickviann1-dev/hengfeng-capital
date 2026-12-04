@@ -1,0 +1,227 @@
+/* Preview direction: paper, charcoal and restrained bronze.
+   The homepage cover retains its existing palette and media treatment. */
+:root{--paper:#fafaf8;--stone:#f0f0ec;--charcoal:#202321;--body-copy:#555b58;--bronze:#806b4b;--hairline:#daddd8;--navy:var(--charcoal);--ivory:var(--paper);--ink:var(--charcoal);--text:var(--body-copy);--muted:#686e69;--rule:var(--hairline);--line:var(--hairline);--gold:var(--bronze)}
+.hero,.header:not(.header--paper):not(.scrolled):not(.menu-is-open){--navy:#0b1b35;--gold:#d4a96c;--ivory:#f6f4ef;--muted:#73777c;--line:rgba(11,27,53,.17)}
+body{background:var(--paper);color:var(--charcoal)}
+::selection{background:#ded7c9;color:var(--charcoal)}
+/* One stable, light navigation on interior pages and after scrolling. */
+.header.header--paper,.header.scrolled,.header.menu-is-open{background:rgba(250,250,248,.97);color:var(--charcoal);border-bottom:1px solid var(--hairline);box-shadow:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.header.scrolled .brand,.header.scrolled .nav-link,.header.scrolled .nav-trigger,.header.scrolled .lang,.header.scrolled .mobile-lang,.header.scrolled .menu-toggle{color:var(--charcoal)}
+.header.scrolled .lang,.header--paper .lang{border-color:var(--hairline)}
+.header.scrolled .nav a:hover,.header.scrolled .nav-trigger:hover,.header.scrolled .nav-group.is-open .nav-trigger,.header--paper .nav a:hover{color:var(--bronze)}
+.mega-menu{background:var(--paper);border-color:var(--hairline);box-shadow:0 12px 24px #20232108}
+.header .mega-description,.nav-secondary{color:var(--body-copy)}
+/* Backgrounds are assigned by editorial role, rather than by page. */
+.inner-hero.institutional-title,.responsibility-page .inner-hero.institutional-title,.legal-hero,.legal-page,.editorial-article,.legal-content,.inner-next,.views-page,.home-about--panorama,.home-about--panorama .about-feature,.home-about--panorama .about-story,.investment-directory-head{background:var(--paper);color:var(--charcoal)}
+.inner-hero:after,.institutional-positioning:after{display:none}
+.research-selection,.research-selection--featured,.responsibility-pillars,.article-thesis,.philosophy-band,.strategy-showcase-copy,.investment-directory{background:var(--stone)}
+.inner-hero.institutional-title .inner-deck,.institutional-intro .editorial-body>p,.home-about--panorama .about-copy>p:first-child,.investment-directory-intro>p,.institutional-strategy .strategy-detail-copy>p,.article-deck,.article-thesis>p:last-child,.article-focus-item p,.article-perspective>p,.views-description,.view-summary,.views-reading p,.legal-sections p,.responsibility-page .institutional-title .inner-deck{color:var(--body-copy)}
+.breadcrumbs,.inner-hero.institutional-title .breadcrumbs,.inner-hero.institutional-title .english,.strategy-translation,.strategy-showcase-english,.views-byline,.article-subtitle,.judgment-record-copy p,.judgment-record>header>p:last-child{color:#686e69}
+.breadcrumbs a:hover{color:var(--charcoal);text-decoration:underline;text-underline-offset:4px}
+.section-kicker.gold,.home-about--panorama .about-story .section-kicker,.views-heading>.eyebrow,.view-card .eyebrow,.article-category,.article-thesis .eyebrow,.judgment-record>header .eyebrow,.responsibility-page .institutional-title .english,.strategy-index,.strategy-showcase-label,.legal-hero .section-kicker{color:var(--bronze)}
+.text-link{border-color:#989e97}
+.text-link:hover{color:var(--bronze);border-color:var(--bronze)}
+/* Team expertise reads as one light editorial chapter. */
+.about-research-team{background:var(--paper);color:var(--charcoal);border-top:1px solid var(--hairline);border-bottom:0}
+.about-research-team h2,.about-research-team h3{color:var(--charcoal)}
+.about-research-team .section-kicker,.about-research-team .team-label{color:var(--bronze)}
+.about-research-team .team-overview,.about-research-team .team-description{color:var(--body-copy)}
+.about-research-team .team-thesis,.about-research-team .team-shared-thesis{color:var(--charcoal)}
+.team-disciplines{border-color:var(--hairline)}
+.team-discipline+.team-discipline{border-color:var(--hairline)}
+.team-focus li+li:before{color:#747b73}
+.team-focus{color:var(--body-copy)}
+.about-research-team .text-link{color:var(--charcoal);border-color:#989e97}
+.about-research-team .text-link:hover{color:var(--bronze);border-color:var(--bronze)}
+/* A quieter adjacent chapter, avoiding consecutive dark panels. */
+.institutional-positioning{background:var(--stone);color:var(--charcoal);padding-block:96px}
+.institutional-positioning-intro .section-title,.institutional-focus h3,.institutional-positioning-statement{color:var(--charcoal)}
+.institutional-positioning-intro>p:last-child,.institutional-focus p,.institutional-positioning-close>p:last-child{color:var(--body-copy)}
+.institutional-positioning-intro .section-kicker,.institutional-positioning-close .section-kicker{color:var(--bronze)}
+.institutional-positioning-intro,.institutional-focus>article,.institutional-focus>article:nth-child(odd){border-color:var(--hairline)}
+/* Strategy, philosophy and stewardship use the same neutral surfaces. */
+.portfolio-lens,.philosophy-outlook,.responsibility-standards{background:var(--stone);color:var(--charcoal)}
+.portfolio-lens-heading .section-kicker,.philosophy-outlook .section-kicker,.responsibility-standards .eyebrow,.responsibility-standard-list article>span{color:var(--bronze)}
+.portfolio-lens-heading>p,.portfolio-lens-list p,.philosophy-outlook-body p,.responsibility-standards-layout>div:first-child>p:last-child,.responsibility-standard-list p,.responsibility-pillar-grid p{color:var(--body-copy)}
+.portfolio-lens-list>article,.responsibility-standard-list article,.philosophy-outlook-body{border-color:var(--hairline)}
+.responsibility-lead,.institutional-purpose,.institutional-purpose-copy{background:var(--paper);color:var(--charcoal)}
+.responsibility-lead-copy>p:last-child,.institutional-purpose-intro,.institutional-values p{color:var(--body-copy)}
+.responsibility-lead-copy .eyebrow,.institutional-purpose-copy .section-kicker,.institutional-values article>span{color:var(--bronze)}
+.institutional-values,.institutional-values article{border-color:var(--hairline)}
+.institutional-purpose-copy>.text-link{color:var(--charcoal);border-color:#989e97}
+.responsibility-page .institutional-title h1{color:var(--charcoal)}
+/* Keep the monochrome wildlife photography as a single deliberate dark chapter. */
+.home-principles{--gold:#d4c3a6}
+/* Editorial reading surfaces and restrained functional controls. */
+.views-filters button[aria-pressed=true]{color:var(--charcoal);border-color:var(--bronze)}
+.views-reading .views-lead,.judgment-record-copy .judgment-record-outcome,.article-evidence a{color:var(--charcoal)}
+.view-card-subtitle{color:var(--bronze)}
+.view-card-arrow{stroke:var(--bronze)}
+.article-thesis,.judgment-record-copy .judgment-record-outcome,.legal-layout aside{border-color:var(--bronze)}
+.legal-hero-deck,.legal-layout aside,.legal-effective{color:var(--body-copy)}
+.legal-layout aside a{color:var(--bronze)}
+.contact-field input,.contact-field textarea{border-color:#969d96}
+.contact-submit{background:var(--charcoal);border-color:var(--charcoal)}
+.contact-submit:hover{background:#3c443e}
+.back-top{background:var(--paper);color:var(--charcoal);border-color:#bfc5bc}
+/* Light footer, consistent with the navigation and reading surfaces. */
+.footer{background:var(--stone);color:var(--charcoal);border-top:1px solid var(--hairline)}
+.footer-brand p,.footer-links,.footer-contact p,.footer-legal,.copyright{color:var(--body-copy)}
+.footer-label{color:var(--charcoal)}
+.footer-contact a{color:var(--charcoal);border-color:#989e97}
+.footer-links a:hover,.footer-contact a:hover{color:var(--bronze)}
+.footer-legal,.copyright{border-color:var(--hairline)}
+@media(max-width:800px){
+ .header.menu-is-open .nav,.header .mega-menu{background:var(--paper)}
+ .team-discipline+.team-discipline{border-color:var(--hairline)}
+ .institutional-positioning{padding-block:64px}
+}
+.footer-main--expanded .footer-links a{color:var(--body-copy)}
+.footer-main--expanded .footer-links a:hover{color:var(--bronze)}
+.home-about--panorama .about-story .text-link{border-color:#989e97}
+.home-about--panorama .text-link .arrow{color:var(--charcoal)}
+.institutional-purpose-visual{background:var(--stone)}
+/* The homepage navigation uses the same graphite as the site's dark chapters. */
+.header:not(.header--paper):not(.scrolled):not(.menu-is-open){background:var(--graphite);border-bottom-color:#ffffff24;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* Second preview: stronger tonal hierarchy and editorial surfaces. */
+:root{--paper:#f5f3ee;--stone:#e6e4df;--charcoal:#252525;--body-copy:#50504d;--bronze:#756249;--hairline:#c9c7c1;--muted:#686762;--graphite:#2b2c2c;--light-ink:#eeece6;--light-copy:#c5c4bf}
+.header.header--paper,.header.scrolled,.header.menu-is-open{background:rgba(245,243,238,.98);border-color:#d1cfc8}
+.mega-menu{background:var(--paper)}
+/* The title has its own plane; the page is not one continuous white canvas. */
+.inner-hero.institutional-title,.responsibility-page .inner-hero.institutional-title,.legal-hero,.views-heading{background:var(--stone);border-color:var(--hairline)}
+.inner-hero.institutional-title{padding-bottom:64px}
+.inner-hero.institutional-title h1,.legal-hero h1{color:var(--charcoal)}
+.inner-hero.institutional-title .english,.article-subtitle{color:#62615b}
+.about-introduction{background:var(--paper);padding-block:80px}
+.institutional-panorama{margin-top:48px}
+.institutional-panorama img{filter:saturate(.72)}
+/* Two clear areas of expertise sit on a stone ground. */
+.about-research-team{background:var(--stone);padding-block:80px 76px;border-top:0}
+.about-research-team .team-introduction{grid-template-columns:1.08fr 1fr;gap:80px;align-items:end;padding-bottom:46px}
+.about-research-team h2{font-size:clamp(34px,3.3vw,48px);line-height:1.5;letter-spacing:.01em}
+.about-research-team .team-overview{font-size:15px;line-height:1.95;max-width:580px}
+.about-research-team .section-kicker{color:#5d5548}
+.team-disciplines{gap:26px;border:0}
+.team-discipline,.team-discipline+.team-discipline{background:var(--paper);padding:34px 38px 32px;border:0;border-top:3px solid var(--charcoal)}
+.about-research-team .team-label{font-size:10px;letter-spacing:.15em;margin-bottom:20px;color:var(--bronze)}
+.about-research-team h3{font-size:31px;margin-bottom:16px;letter-spacing:.01em}
+.about-research-team .team-thesis{font-size:16px;margin-bottom:20px}
+.about-research-team .team-description{font-size:15px;line-height:1.95}
+.team-focus{padding-top:25px;font-size:11px}
+.team-focus li+li:before{margin-inline:12px;color:#918b80}
+.about-research-team .text-link{margin-top:24px;font-size:12px}
+.team-shared{margin-top:26px;padding:35px 38px;background:var(--graphite);grid-template-columns:.94fr 1.06fr;gap:50px;border-top:0;color:var(--light-ink)}
+.about-research-team .team-shared h3{color:var(--light-ink);font-size:27px;max-width:400px}
+.about-research-team .team-shared .team-label{color:#cabda6;font-size:9px}
+.about-research-team .team-shared-thesis{color:var(--light-ink);font-size:16px}
+.about-research-team .team-shared .team-description{color:var(--light-copy);font-size:14px}
+.about-research-team .team-shared .text-link{color:var(--light-ink);border-color:#85827a;margin-top:16px}
+.about-research-team .team-shared .text-link:hover{color:#dfc9a5;border-color:#dfc9a5}
+/* A second editorial rhythm for the firm's supporting capabilities. */
+.institutional-positioning{background:var(--paper);padding-block:80px}
+.institutional-positioning-intro{padding-bottom:42px;column-gap:70px}
+.institutional-positioning-intro .section-title{font-size:40px;max-width:600px}
+.institutional-focus{column-gap:0}
+.institutional-focus>article{min-height:0;padding:34px 26px 36px 0}
+.institutional-focus>article:nth-child(even){padding:34px 0 36px 26px;border-right:0}
+.institutional-focus h3{font-size:27px}
+.institutional-focus p{margin-top:15px}
+.institutional-positioning-close{padding-top:42px;column-gap:50px}
+/* Selected dark chapters add weight without returning to navy. */
+.portfolio-lens,.philosophy-outlook,.responsibility-standards{background:var(--graphite);color:var(--light-ink)}
+.portfolio-lens-heading .section-kicker,.philosophy-outlook .section-kicker,.responsibility-standards .eyebrow,.responsibility-standard-list article>span{color:#cabda6}
+.portfolio-lens-heading>p,.portfolio-lens-list p,.philosophy-outlook-body p,.responsibility-standards-layout>div:first-child>p:last-child,.responsibility-standard-list p{color:var(--light-copy)}
+.portfolio-lens-list>article,.responsibility-standard-list article,.philosophy-outlook-body{border-color:#5c5d59}
+.responsibility-lead,.institutional-purpose,.institutional-purpose-copy,.home-about--panorama .about-story{background:var(--stone)}
+.responsibility-pillars{background:var(--paper)}
+.responsibility-standards{padding-block:86px}
+.research-selection,.research-selection--featured,.views-page{background:var(--stone)}
+.research-selection .research-entry{background:var(--paper);padding:32px 28px;border-top:2px solid var(--charcoal)}
+.research-selection--featured .research-entry{padding:32px 28px 28px}
+.research-selection:not(.research-selection--featured) .research-entry{margin-bottom:18px;border-bottom:0}
+.views-heading{padding-bottom:55px}
+.views-toolbar{border-color:#b8b7b0}
+.view-card{background:var(--paper)}
+.view-card>a{padding:0 24px 24px}
+.view-card .view-image{margin-inline:-24px}
+.view-card h3{font-size:23px}
+.views-content{padding-top:0}
+.contact-enquiries{background:var(--stone)}
+.contact-page .contact-form,.contact-page .contact-confirmation{background:var(--paper);padding:34px 38px;border-top:3px solid var(--charcoal)}
+.contact-form-note{color:var(--body-copy)}
+.contact-page .institutional-title{background:var(--paper)}
+/* A single charcoal footer gives every page the same conclusion. */
+.footer{background:var(--graphite);color:var(--light-ink);border-top:0}
+.footer-brand p,.footer-links,.footer-contact p,.footer-legal,.copyright,.footer-main--expanded .footer-links a{color:var(--light-copy)}
+.footer-label,.footer-contact a{color:var(--light-ink)}
+.footer-main--expanded .footer-links a:hover,.footer-contact a:hover{color:#dfc9a5}
+.footer-legal,.copyright{border-color:#5c5d59}
+.footer .wordmark{color:var(--light-ink)}
+.footer .text-link{border-color:#85827a}
+.inner-next{background:var(--stone);padding-block:36px}
+.back-top{background:var(--paper);border-color:#aba89f}
+@media(max-width:1100px){
+ .about-research-team .team-introduction{gap:42px}
+ .team-discipline,.team-discipline+.team-discipline{padding:30px 26px}
+ .team-shared{padding:30px 26px;gap:32px}
+ .team-focus li+li:before{margin-inline:8px}
+ .institutional-positioning-intro{column-gap:42px}
+}
+@media(max-width:800px){
+ .about-introduction,.about-research-team,.institutional-positioning{padding-block:58px}
+ .about-research-team .team-introduction{grid-template-columns:1fr;gap:22px;padding-bottom:30px}
+ .about-research-team h2{font-size:clamp(28px,5.6vw,40px)}
+ .about-research-team .team-overview{font-size:14px}
+ .team-disciplines{gap:20px}
+ .team-discipline,.team-discipline+.team-discipline{padding:28px 24px;border-top:2px solid var(--charcoal)}
+ .about-research-team h3{font-size:26px}
+ .about-research-team .team-label{font-size:9px}
+ .about-research-team .team-thesis{font-size:15px}
+ .about-research-team .team-description{font-size:14px}
+ .team-shared{grid-template-columns:1fr;gap:8px;margin-top:20px;padding:28px 24px}
+ .about-research-team .team-shared h3{font-size:24px}
+ .about-research-team .team-shared .team-label{font-size:8px;letter-spacing:.12em}
+ .institutional-positioning-intro .section-title{font-size:31px}
+ .institutional-positioning-intro{padding-bottom:30px}
+ .institutional-focus{column-gap:0}
+ .institutional-focus>article,.institutional-focus>article:nth-child(even){padding-block:28px}
+ .institutional-focus h3{font-size:25px}
+ .institutional-positioning-close{padding-top:30px}
+ .contact-page .contact-form,.contact-page .contact-confirmation{padding:28px 24px}
+ .research-selection .research-entry{padding:30px 22px}
+ .research-selection--featured .research-entry{padding-top:30px}
+ html[lang=en] .about-research-team h2{font-size:40px}
+}
+@media(max-width:380px){
+ .team-discipline,.team-discipline+.team-discipline,.team-shared{padding-inline:20px}
+ .team-focus{gap:7px 12px}
+ .team-focus li+li:before{display:none}
+ .about-research-team .team-label{letter-spacing:.1em;font-size:8px}
+ .about-research-team .team-shared h3{font-size:22px}
+ html[lang=en] .about-research-team h2{font-size:35px}
+}
+/* Consistent editorial typography and balanced long headings. */
+.strategy-comparison-section{padding-block:54px 84px;background:var(--paper)}
+.strategy-comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:80px;row-gap:48px}
+.strategy-comparison{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:0 0 28px;border-bottom:1px solid #a9977d;scroll-margin-top:120px}
+.strategy-comparison .strategy-index{color:var(--bronze);margin-bottom:16px}
+.strategy-comparison h2{font:400 34px/1.5 var(--font-serif);letter-spacing:.02em;color:var(--charcoal);margin-bottom:18px;text-wrap:balance}
+.strategy-comparison-summary{font-size:17px;line-height:1.95;color:var(--body-copy)}
+.strategy-comparison-method{font-size:14px;line-height:2;color:#6b6962;margin-top:18px;margin-bottom:0}
+.strategy-comparison .strategy-topics{padding-top:24px;margin-top:auto;color:#756249;font-size:11px}
+.strategy-comparison .text-link{font-size:11px;gap:24px;margin-top:18px;padding-bottom:3px;border:0;align-self:flex-start}
+html[lang=en] .strategy-comparison h2{font-size:43px;line-height:1.25;letter-spacing:0}
+@media(max-width:1100px){.strategy-comparison-grid{gap:44px}.strategy-comparison h2{font-size:30px}.strategy-comparison-summary{font-size:16px}}
+@media(max-width:700px){.strategy-comparison-section{padding-block:40px 56px}.strategy-comparison-grid{grid-template-columns:1fr;gap:38px}.strategy-comparison h2{font-size:28px;margin-bottom:18px}.strategy-comparison .strategy-index{margin-bottom:14px}.strategy-comparison-summary{font-size:15px}.strategy-comparison-method{font-size:13px;margin-top:14px}.strategy-comparison{padding-bottom:24px}html[lang=en] .strategy-comparison h2{font-size:38px}}
+:root{--font-serif:var(--serif)}
+html[lang=en]{--font-serif:var(--english)}
+.institutional-positioning-intro .section-title,.portfolio-lens-heading h2,.view-card h3,.about-research-team h3{text-wrap:balance}
+@media(min-width:1101px){.views-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}}
+/* Keep the mobile directory concise without shrinking its text. */
+@media(max-width:520px){
+ .footer-main.footer-main--expanded{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 24px}
+ .footer-main--expanded .footer-brand{grid-column:1/-1}
+ .footer-main--expanded .footer-contact{grid-column:2}
+ .footer-main--expanded .footer-links{gap:13px}
+}

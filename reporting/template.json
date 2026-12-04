@@ -1,9 +1,0 @@
-{
-  "version": "1.0",
-  "paper": "A4",
-  "margin_mm": {"left": 22, "right": 22, "top": 35, "bottom": 23},
-  "colors": {"ink": "#252525", "body": "#50504D", "bronze": "#756249", "paper": "#F5F3EE", "line": "#D6D3CC", "muted": "#75736D"},
-  "type": {"cover": 26, "section": 13.2, "body": 10.5, "body_leading": 18, "metadata": 9, "footer": 7.5},
-  "brand": {"zh": "恒峰资本", "en": "HENGFENG CAPITAL", "website": "https://hengfengcap.com", "email": "contact@hengfengcap.com"},
-  "sample_label": "版式样稿 V1"
-}

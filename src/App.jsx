@@ -133,14 +133,13 @@ function Header() {
   };
   const navGroups = {
     about: [
-      { heading: t('机构定位与视野', 'The Firm & Our Perspective'), description: t('了解恒峰资本的研究起点、平台能力与长期视野。', 'Explore our research foundation, platform capabilities and long-term perspective.'), href: route(locale, 'about') },
-      { heading: t('协同研究框架', 'Collaborative Research'), description: t('全球宏观、量化研究与组合风险如何协同运作。', 'How global macro, quantitative research and portfolio risk work together.'), href: route(locale, 'about') + '#research-team' },
-      { heading: t('法律与合规说明', 'Legal & Compliance'), description: t('查阅网站信息披露边界、风险提示与合规条款。', 'Review disclosure boundaries, risk notices and compliance terms.'), href: route(locale, 'legal') },
+      { heading: t('机构概览', 'The Firm'), description: t('恒峰资本的定位、研究团队分工与长期视角。', 'Our positioning, research team structure and long-term perspective.'), href: route(locale, 'about') },
+      { heading: t('投资理念', 'Investment Philosophy'), description: t('以长期视野研究技术变革、价值创造与资本配置纪律。', 'A long-term view on technological change, value creation and disciplined allocation.'), href: route(locale, 'philosophy') },
     ],
     strategies: [
-      { heading: t('投资理念与决策流程', 'Philosophy & Process'), description: t('从研究假设、样本外检验到组合配置的完整闭环。', 'From research hypotheses and validation to disciplined portfolio allocation.'), href: route(locale, 'strategies') + '#investment-process' },
-      { heading: t('多策略矩阵', 'Strategy Coverage'), description: t('覆盖全球宏观、量化权益、固定收益与相对价值策略。', 'Covering global macro, quantitative equity, fixed income and relative value.'), href: route(locale, 'strategies') + '#strategy-coverage-title' },
-      { heading: t('风险与基础设施', 'Risk & Infrastructure'), description: t('先识别潜在损失与流动性约束，再评估预期回报。', 'Assessing potential loss and liquidity constraints before expected return.'), href: route(locale, 'strategies') + '#risk-management' },
+      { heading: t('多策略与决策流程', 'Strategies & Process'), description: t('覆盖基本面权益、股权套利、固定收益、量化策略与风险管理。', 'Fundamental equity, equity arbitrage, fixed income, quantitative strategies and risk management.'), href: route(locale, 'strategies') },
+      { heading: t('全球宏观研究框架', 'Global Macro Framework'), description: t('围绕经济周期、政策路径、利率与汇率构建跨资产判断。', 'Cross-asset research across economic cycles, policy paths, rates and currencies.'), href: route(locale, 'macro') },
+      { heading: t('量化权益研究框架', 'Quantitative Research Framework'), description: t('以经济逻辑提出假设，通过样本外验证与交易成本检验信号。', 'Testing economically grounded equity signals out of sample with real trading costs.'), href: route(locale, 'quant') },
     ],
   };
   const primaryPages = ['about', 'strategies', 'views', 'culture', 'contact'];
@@ -177,9 +176,9 @@ function LegalDialog({ kind, onClose }) {
 function Footer() {
   const { locale, t } = useSite(); const [legal, setLegal] = useState(null);
   const groups = [
-    { label: t('关于恒峰', 'ABOUT'), links: [[t('机构概览', 'The Firm'), route(locale, 'about')], [t('投资理念', 'Investment Philosophy'), route(locale, 'philosophy')], [t('文化与人才', 'Culture & Careers'), route(locale, 'culture')], [t('联系我们', 'Contact'), route(locale, 'contact')]] },
-    { label: t('投资策略', 'STRATEGIES'), links: [[t('策略概览', 'Strategy Overview'), route(locale, 'strategies')], [t('固定收益', 'Fixed Income'), route(locale, 'strategies') + '#fixed-income'], [t('量化策略', 'Quantitative Strategies'), route(locale, 'strategies') + '#quantitative'], [t('组合与风险', 'Portfolio & Risk'), route(locale, 'strategies') + '#risk-management']] },
-    { label: t('研究视角', 'RESEARCH'), links: [[t('我们的观点', 'Our Views'), route(locale, 'views')], [t('精选研究', 'Selected Research'), route(locale, 'philosophy') + '#selected-research'], [t('宏观与汇率', 'Macro & FX'), route(locale, 'macro')], [t('量化权益研究', 'Quantitative Research'), route(locale, 'quant')]] },
+    { label: t('关于恒峰', 'ABOUT'), links: [[t('机构概览', 'The Firm'), route(locale, 'about')], [t('投资理念', 'Investment Philosophy'), route(locale, 'philosophy')], [t('文化与人才', 'Culture & Careers'), route(locale, 'culture')]] },
+    { label: t('策略与框架', 'STRATEGIES'), links: [[t('投资策略', 'Investment Strategies'), route(locale, 'strategies')], [t('全球宏观框架', 'Global Macro Framework'), route(locale, 'macro')], [t('量化权益框架', 'Quantitative Framework'), route(locale, 'quant')]] },
+    { label: t('观点与合规', 'INSIGHTS & LEGAL'), links: [[t('研究观点', 'Insights'), route(locale, 'views')], [t('美元流动性复盘', 'Dollar Liquidity Record'), route(locale, 'liquidity')], [t('法律与合规声明', 'Legal & Compliance'), route(locale, 'legal')]] },
   ];
   return <><footer className="footer"><div className="wrap"><div className="footer-main footer-main--expanded"><div className="footer-brand"><Brand/><p>{t('以研究理解周期，以纪律应对变化。', 'Understanding cycles through research. Navigating change with discipline.')}</p></div>{groups.map(group => <div className="footer-directory" key={group.label}><p className="footer-label">{group.label}</p><nav className="footer-links" aria-label={group.label}>{group.links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</nav></div>)}<div className="footer-contact"><p className="footer-label">{t('机构联络', 'ENQUIRIES')}</p><p>{t('机构合作、投资研究与专业交流。', 'Institutional cooperation, investment research and professional correspondence.')}</p><a href={route(locale, 'contact')}>{t('联系恒峰资本', 'Contact Hengfeng Capital')}<Arrow/></a></div></div><div className="footer-legal"><p>{t('本网站仅用于介绍恒峰资本及其研究框架，不构成任何证券、基金或其他金融产品的要约、要约邀请、投资建议或收益承诺。投资涉及风险；过往表现、研究观点及模拟结果（如有）不代表未来表现。', 'This website introduces Hengfeng Capital and its research framework. Nothing herein constitutes an offer, invitation, investment advice or promise of returns in relation to any security, fund or other financial product. Investing involves risk; past performance, research views and hypothetical results, where presented, are not indicative of future performance.')}</p><div className="legal-buttons"><a href={route(locale, 'legal')}>{t('法律与合规声明', 'Legal & Compliance')}</a><button onClick={() => setLegal('privacy')}>{t('隐私说明', 'Privacy Notice')}</button></div></div><div className="copyright"><span>© 2026 {t('恒峰资本 ', '')}HENGFENG CAPITAL. All rights reserved.</span><span>GLOBAL MACRO · QUANTITATIVE RESEARCH</span></div><div className="footer-monument" aria-hidden="true">hengfeng</div></div></footer>{legal && <LegalDialog kind={legal} onClose={() => setLegal(null)}/>}</>;
 }

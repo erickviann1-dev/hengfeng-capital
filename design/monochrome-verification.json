@@ -1,8 +1,0 @@
-{
-  "aboutSurround": "#FFFFFF",
-  "principlesPalette": "monochrome",
-  "screenshots": [
-    { "viewportWidth": 1440, "frameRGB": [255, 255, 255], "deerMaximumRGBChannelDifference": 0, "horizontalOverflow": false },
-    { "viewportWidth": 390, "frameRGB": [255, 255, 255], "deerMaximumRGBChannelDifference": 0, "horizontalOverflow": false }
-  ]
-}

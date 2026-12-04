@@ -1,0 +1,29 @@
+import React from 'react';
+import { route } from './content';
+import './responsibility-culture.css';
+
+export function ResponsibilityCulture({ locale }) {
+  const t = (zh, en) => locale === 'zh' ? zh : en;
+  const values = [
+    [t('独立而开放', 'Independent. Open-minded.'), t('保有自己的判断，也愿意认真理解不同的观点。我们重视有依据的分歧，鼓励提问，并为改变想法保留空间。', 'Think independently and take different perspectives seriously. We value reasoned disagreement, encourage questions and leave room to change our minds.')],
+    [t('坦诚且尊重', 'Candid. Respectful.'), t('把问题讲清楚，把不同意见放到桌面上。坦诚需要勇气，也需要善意；尊重每个人的专业与投入，是良好协作的起点。', 'Speak clearly and discuss differences openly. Candor calls for courage and consideration. Respect for each person’s expertise and effort is where collaboration begins.')],
+    [t('认真对待承诺', 'Accountable. Consistent.'), t('审慎作出承诺，认真完成答应的事。面对困难及时沟通，面对不足承担责任，让信任在一次次具体行动中积累。', 'Make commitments thoughtfully and follow through with care. Communicate difficulties early and take responsibility for shortcomings. Trust grows through consistent action.')],
+  ];
+  const responsibilities = [
+    [t('珍视信任', 'Value trust'), t('清楚表达我们能够做什么，坦诚说明局限与不确定性。对托付保持敬畏，对承诺保持认真。', 'Be clear about what we can do and candid about limitations and uncertainty. Treat the confidence placed in us with care.')],
+    [t('守护边界', 'Respect boundaries'), t('尊重合作伙伴与同事的隐私，谨慎对待信息与保密义务，在日常交往中坚持职业操守。', 'Respect the privacy of partners and colleagues, handle information carefully and uphold confidentiality and professional conduct.')],
+    [t('着眼长远', 'Think beyond the present'), t('关注今天的选择对他人和未来的影响。珍惜时间与资源，以持续学习和稳健经营支持机构的长期发展。', 'Consider how today’s choices affect others and the future. Use time and resources thoughtfully, and support the firm’s development through learning and sound stewardship.')],
+  ];
+  return <div className="culture-page">
+    <section className="culture-hero culture-hero--image"><img className="culture-hero-background" src="/assets/culture-courtyard-v2.webp" alt="" width="1940" height="811" decoding="async" fetchPriority="high"/><div className="wrap">
+      <nav className="breadcrumbs" aria-label={t('面包屑导航', 'Breadcrumb')}><a href={route(locale)}>{t('首页', 'Home')}</a><span>/</span><span aria-current="page">{t('使命与责任', 'Purpose & Stewardship')}</span></nav>
+      <p className="culture-kicker">PURPOSE · CULTURE · RESPONSIBILITY</p>
+      <div className="culture-hero-layout"><div><p className="culture-page-label">{t('使命与责任', 'Purpose & Stewardship')}</p><h1>{t(<><span>独立思考，</span><span>长久同行。</span></>, <><span>Independent minds.</span><span>Enduring relationships.</span></>)}</h1></div><div className="culture-hero-intro"><p>{t('我们希望建立一家经得起时间检验的机构。', 'We aspire to build a firm that stands the test of time.')}</p><p>{t('在变化之中保持开放，在分歧之中相互尊重，在每一次选择中认真对待他人的信任。恒峰的长期追求，也体现在我们如何共事、如何承担责任，以及如何对待每一段合作关系。', 'Stay open to change, respect one another through disagreement and honor the trust others place in us. Our long-term ambitions are reflected in how we work together, take responsibility and approach every partnership.')}</p></div></div>
+      <div className="culture-chapters"><span>HENGFENG CAPITAL</span><nav aria-label={t('页面章节', 'On this page')}><a href="#culture-values">{t('共同价值', 'Our values')}</a><a href="#culture-together">{t('共事之道', 'Working together')}</a><a href="#culture-responsibility">{t('日常责任', 'Everyday responsibility')}</a></nav></div>
+    </div></section>
+    <section className="culture-values wrap" id="culture-values"><div className="culture-section-heading"><p className="culture-kicker">WHAT WE VALUE</p><h2>{t('我们重视的事', 'What matters to us')}</h2><p>{t('共同的价值，让不同背景与想法的人能够长久合作。', 'Shared values give people with different backgrounds and ideas a foundation for lasting collaboration.')}</p></div><div className="culture-value-grid">{values.map(([title, description]) => <article key={title}><h3>{title}</h3><p>{description}</p></article>)}</div></section>
+    <section className="culture-together" id="culture-together"><div className="wrap culture-together-layout"><figure><img src="/assets/culture-workplace-v3.webp" alt={t('会议室中的交流与讨论场景', 'A discussion in a meeting room')} width="1942" height="809" loading="lazy" decoding="async"/></figure><div><p className="culture-kicker">HOW WE WORK TOGETHER</p><h2>{t(<><span>让不同的想法，</span><span>得到认真倾听。</span></>, <><span>Different perspectives.</span><span>Thoughtful conversations.</span></>)}</h2><p>{t('好的合作，需要每个人有独立表达的空间，也需要彼此愿意倾听。我们希望讨论能够坦诚而充分，观点得到尊重，也经得起追问。', 'Good collaboration gives people space to speak independently and asks them to listen carefully. We want conversations to be candid and thorough, with ideas treated respectfully and examined thoughtfully.')}</p><p>{t('我们珍视对工作本身的热情，也重视与人共事的分寸。共同进步，来自认真分享经验、承认不足，以及在需要时相互支持。', 'We value enthusiasm for the work and consideration for the people doing it. Progress comes from sharing experience, acknowledging what we do not know and supporting one another when it matters.')}</p></div></div></section>
+    <section className="culture-responsibility wrap" id="culture-responsibility"><div><p className="culture-kicker">RESPONSIBILITY, EVERY DAY</p><h2>{t(<><span>责任，</span><span>体现在日常。</span></>, <><span>Responsibility.</span><span>In everyday choices.</span></>)}</h2><p>{t('机构的品格，来自每个人日复一日的选择。', 'The character of a firm is shaped by the choices its people make every day.')}</p></div><div className="culture-responsibility-list">{responsibilities.map(([title, description]) => <article key={title}><div><h3>{title}</h3><p>{description}</p></div></article>)}</div></section>
+    <section className="culture-close"><div className="wrap"><p className="culture-kicker">A SHARED PERSPECTIVE</p><h2>{t('与志同道合的人，建立长久联系。', 'Build lasting connections on shared values.')}</h2><a href={route(locale,'contact')}>{t('与恒峰资本交流', 'Connect with Hengfeng Capital')}<svg viewBox="0 0 32 16" aria-hidden="true"><path d="M0 8h29M23 2l6 6-6 6"/></svg></a></div></section>
+  </div>;
+}

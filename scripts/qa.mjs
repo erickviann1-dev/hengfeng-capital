@@ -16,8 +16,9 @@ try {
   for (const lang of ['zh','en']) for (const pageKey of allPages) {
     const route = siteRoute(lang, pageKey).slice(4);
     const url = `${origin}/${lang}/${route}`;
-    const response = await page.goto(url, { waitUntil: 'networkidle' });
+    const response = await page.goto(url, { waitUntil: 'domcontentloaded' });
     assert.equal(response.status(), 200, url);
+    await page.evaluate(() => document.fonts.ready);
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('h1').count(), 1, `${url}: one h1`);
     assert.equal(await page.locator('html').getAttribute('lang'), lang === 'zh' ? 'zh-CN' : 'en');
@@ -35,6 +36,7 @@ try {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${url} overflows at ${width}px`);
     }
     await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.evaluate(() => document.fonts.ready);
     await page.locator('img').evaluateAll(images => Promise.all(images.map(async img => { img.loading = 'eager'; await img.decode(); })));
     assert.equal(await page.locator('img').evaluateAll(images => images.every(img => img.complete && img.naturalWidth > 0)), true, `${url}: broken image`);
     if (lang === 'zh') await page.screenshot({ path: `design/${pageKey}-desktop.png`, fullPage: true });
@@ -48,7 +50,7 @@ try {
     }
     results.push({ route: `/${lang}/${route}`, status: response.status(), widths: [1440,768,390,320], title: await page.title() });
   }
-  await page.goto(`${origin}/zh/about/`, { waitUntil: 'networkidle' });
+  await page.goto(`${origin}/zh/about/`, { waitUntil: 'domcontentloaded' });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.locator('.nav .lang a').click();
   await page.waitForURL('**/en/about/');
@@ -62,15 +64,17 @@ try {
   await toggle.click();
   await page.locator('.nav').getByRole('link', { name: 'Contact Us' }).click();
   await page.waitForURL('**/en/contact/');
-  await page.getByRole('button', { name: 'Legal Notice', exact: true }).click();
-  assert.equal(await page.getByRole('dialog').isVisible(), true);
-  await page.keyboard.press('Escape');
-  assert.equal(await page.getByRole('dialog').count(), 0);
+  await page.getByRole('link', { name: 'Legal & Compliance', exact: true }).click();
+  await page.waitForURL('**/en/legal/');
+  assert.match(await page.locator('h1').innerText(), /Legal & Compliance/);
+  await page.goBack();
   await page.getByRole('button', { name: 'Privacy Notice', exact: true }).click();
   await page.getByRole('button', { name: 'Close notice', exact: true }).click();
   assert.equal(await page.getByRole('dialog').count(), 0);
-  await page.goto(`${origin}/zh/`, { waitUntil: 'networkidle' });
-  await page.locator('.strategy-row').nth(1).click();
+  await page.goto(`${origin}/zh/`, { waitUntil: 'domcontentloaded' });
+  await page.locator('.strategy-showcase--quant .strategy-showcase-copy').click();
+  await page.waitForURL('**/zh/strategies/#quantitative');
+  await page.locator('#quantitative .text-link').click();
   await page.waitForURL('**/zh/research/quantitative-equity/');
   assert.match(await page.locator('h1').innerText(), /量化权益/);
   assert.equal(context.pages().length, 1, 'Research stays in the same tab');
@@ -92,7 +96,7 @@ try {
   await page.waitForURL('**/zh/research/dollar-liquidity/');
   assert.match(await page.locator('.research-citation').innerText(), /Erick Wei/);
   assert.equal(await page.locator('.research-citation a').getAttribute('rel'), 'noopener noreferrer');
-  await page.goto(`${origin}/zh/`, { waitUntil: 'networkidle' });
+  await page.goto(`${origin}/zh/`, { waitUntil: 'domcontentloaded' });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.screenshot({ path: 'design/home-desktop.png', fullPage: true });
   await page.screenshot({ path: 'design/home-desktop-hero.png' });
@@ -100,7 +104,8 @@ try {
   await page.screenshot({ path: 'design/home-mobile.png', fullPage: true });
   await page.screenshot({ path: 'design/home-mobile-hero.png' });
   assert.deepEqual(errors, [], 'No runtime, hydration or resource console errors');
-  const report = { passed: true, pages: results, interactions: ['language preserves page','mobile menu navigation','menu Escape and focus','legal dialog Escape','privacy dialog close','homepage quant opens native article in same tab','nested article language and reload','macro strategy journey stays on site','working-paper summary with source attribution'], errors };
+  const report = { passed: true, pages: results, interactions: ['language preserves page','mobile menu navigation','menu Escape and focus','legal and compliance page','privacy dialog close','homepage quant opens native article in same tab','nested article language and reload','macro strategy journey stays on site','working-paper summary with source attribution'], errors };
   await fs.writeFile('design/verification.json', JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report, null, 2));
 } finally { await browser.close(); }
+

@@ -1,0 +1,432 @@
+/* Global navigation: light over the cover, frosted and legible after scrolling. */
+.header{
+  background:linear-gradient(90deg,rgba(7,22,46,.62),rgba(7,22,46,.42));
+  border-bottom-color:rgba(255,255,255,.22);
+  box-shadow:0 10px 34px rgba(4,14,31,.12);
+  -webkit-backdrop-filter:saturate(125%) blur(16px);
+  backdrop-filter:saturate(125%) blur(16px);
+  transition:height .3s ease,background .3s ease,border-color .3s ease,color .3s ease,box-shadow .3s ease,backdrop-filter .3s ease;
+}
+.header.scrolled{
+  background:linear-gradient(90deg,rgba(7,22,46,.82),rgba(7,22,46,.68));
+  color:#fff;
+  border-bottom-color:rgba(255,255,255,.2);
+  box-shadow:0 12px 36px rgba(4,14,31,.18);
+  -webkit-backdrop-filter:saturate(125%) blur(18px);
+  backdrop-filter:saturate(125%) blur(18px);
+}
+.header.scrolled .brand,
+.header.scrolled .nav-link,
+.header.scrolled .nav-trigger,
+.header.scrolled .lang,
+.header.scrolled .mobile-lang,
+.header.scrolled .menu-toggle{color:#fff}
+.header.scrolled .lang{border-left-color:rgba(255,255,255,.28)}
+.header.scrolled .nav a:hover,
+.header.scrolled .nav-trigger:hover,
+.header.scrolled .nav-group.is-open .nav-trigger{color:#8e6e43}
+.header--paper{
+  background:rgba(255,255,255,.72);
+  border-bottom-color:rgba(11,27,53,.12);
+  -webkit-backdrop-filter:saturate(120%) blur(14px);
+  backdrop-filter:saturate(120%) blur(14px);
+}
+.header--paper.scrolled{
+  background:linear-gradient(90deg,rgba(7,22,46,.82),rgba(7,22,46,.68));
+  color:#fff;
+  border-bottom-color:rgba(255,255,255,.2);
+  box-shadow:0 12px 36px rgba(4,14,31,.18);
+}
+
+/* One site grid: the logo, cover statement and editorial sections share one axis. */
+:root{--site-max:1600px;--section-space:104px}
+html,body,#root{overflow-x:clip}
+.wrap,.header .wrap,.hero-content{
+  width:100%;
+  max-width:var(--site-max);
+  margin-inline:auto;
+  padding-inline:var(--gutter);
+}
+
+/* Strategies follow the same editorial logic as the firm introduction. */
+.investment-directory{padding-block:var(--section-space)}
+.investment-directory>.wrap{
+  display:grid;
+  grid-template-columns:1fr;
+  align-items:start;
+}
+.investment-directory-head{
+  grid-column:1;
+  display:grid;
+  grid-template-columns:minmax(300px,1fr) minmax(360px,.78fr);
+  gap:clamp(70px,9vw,150px);
+  align-items:end;
+  padding:0 0 58px;
+  border-bottom:1px solid rgba(11,27,53,.24);
+}
+.investment-directory-intro{
+  max-width:480px;
+  margin:0;
+  padding:0;
+  justify-self:end;
+}
+.investment-directory-intro>p{font-size:15px;line-height:2}
+.strategy-showcase{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:600px;
+  border-bottom:1px solid rgba(11,27,53,.22);
+}
+.strategy-showcase-copy{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  min-width:0;
+  padding:86px clamp(58px,6.4vw,112px);
+  color:var(--navy);
+  text-decoration:none;
+  background:#f6f4ef;
+}
+.strategy-showcase-copy .investment-entry-number{position:static;margin-bottom:42px}
+.strategy-showcase-label{margin:0 0 26px;font:10px/1 var(--sans);letter-spacing:.2em;color:#987648}
+.strategy-showcase-copy h3{margin:0;font:clamp(40px,3.3vw,58px)/1.18 var(--serif);letter-spacing:-.015em}
+.strategy-showcase-english{margin:13px 0 0;font:clamp(21px,1.8vw,29px)/1.35 var(--serif);color:#8993a1}
+.strategy-showcase-copy .investment-entry-description{max-width:510px;margin:38px 0 0;font-size:15px;line-height:2;color:#536070}
+.strategy-showcase-link{display:inline-flex;align-items:center;gap:26px;margin-top:42px;padding-bottom:10px;border-bottom:1px solid #a97d43;font:12px/1 var(--sans)}
+.strategy-showcase-link .arrow{width:34px}
+.strategy-showcase-visual{position:relative;min-height:600px;margin:0;overflow:hidden;background:var(--navy)}
+.strategy-showcase-visual img{width:100%;height:100%;object-fit:cover;filter:saturate(.58) contrast(1.06);transition:transform .8s ease,filter .5s ease}
+.strategy-showcase-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,22,46,.5),transparent 48%)}
+.strategy-showcase:hover .strategy-showcase-visual img{transform:scale(1.018);filter:saturate(.68) contrast(1.06)}
+.strategy-showcase-visual figcaption{position:absolute;z-index:1;left:34px;right:34px;bottom:28px;display:flex;justify-content:space-between;color:#fff;font:9px/1 var(--sans);letter-spacing:.2em}
+.strategy-showcase--quant .strategy-showcase-copy{grid-column:2;grid-row:1}
+.strategy-showcase--quant .strategy-showcase-visual{grid-column:1;grid-row:1}
+.strategy-showcase--quant .strategy-showcase-visual img{object-position:center center}
+.investment-directory-foot{grid-column:1;padding-top:30px}
+
+/* A restrained, touch-friendly research rail with editorial numbering. */
+.research-selection--featured{padding-block:var(--section-space);overflow:hidden}
+.research-section-actions{display:flex;align-items:center;gap:34px}
+.research-rail-controls{display:flex;align-items:center;gap:8px}
+.research-rail-controls button{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(11,27,53,.24);
+  color:var(--navy);
+  font:18px/1 var(--sans);
+  transition:background .2s,color .2s,border-color .2s;
+}
+.research-rail-controls button:hover,
+.research-rail-controls button:focus-visible{background:var(--navy);border-color:var(--navy);color:#fff}
+.research-selection--featured .research-ledger{
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:calc((100% - 42px)/2);
+  grid-template-columns:none;
+  gap:42px;
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+  scroll-snap-type:inline mandatory;
+  scroll-padding-inline:1px;
+  scrollbar-width:none;
+  padding-bottom:8px;
+}
+.research-selection--featured .research-ledger::-webkit-scrollbar{display:none}
+.research-selection--featured .research-entry{
+  position:relative;
+  scroll-snap-align:start;
+  min-height:276px;
+  padding:54px 0 0;
+}
+
+/* Contact: use the full right column and give the form a clear editorial rhythm. */
+.contact-enquiries>.wrap{max-width:none}
+.contact-page .institutional-contact{
+  grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);
+  gap:clamp(42px,8vw,150px);
+}
+.contact-form{
+  max-width:none;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:clamp(30px,3vw,58px);
+  align-items:start;
+}
+.contact-field{margin-bottom:32px}
+.contact-field--inquiry,.contact-form-note,.contact-form-error,.contact-submit{grid-column:1/-1}
+.contact-field--inquiry{margin-top:4px}
+.contact-field textarea{min-height:76px}
+.contact-form-note{max-width:620px}
+.contact-submit{justify-self:start}
+.contact-confirmation{max-width:none}
+
+/* Continue the full-width hero into an edge-to-edge editorial split. */
+.home-about--panorama{padding:0;background:#fff}
+.home-about--panorama .about-feature{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(420px,.85fr);
+  align-items:stretch;
+  max-width:none;
+  min-height:0;
+  margin:0;
+  overflow:hidden;
+  background:#fff;
+}
+.home-about--panorama .about-city{
+  position:relative;
+  inset:auto;
+  z-index:0;
+  grid-column:1;
+  grid-row:1;
+  width:100%;
+  height:auto;
+  min-height:0;
+  aspect-ratio:16/9;
+  align-self:center;
+  background:#07152b url('/assets/city-new-york-v3.webp') center/contain no-repeat;
+}
+.home-about--panorama .about-city>picture{display:block;width:100%;height:100%}
+.home-about--panorama .about-city>picture>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.home-about--panorama .about-city:after{background:linear-gradient(90deg,rgba(7,21,43,.28),rgba(11,27,53,.02) 72%),linear-gradient(0deg,rgba(7,21,43,.35),transparent 40%)}
+.home-about--panorama .about-story{
+  grid-column:2;
+  grid-row:1;
+  position:relative;
+  width:auto;
+  max-width:none;
+  margin:0;
+  padding:var(--section-space) var(--gutter);
+  color:var(--navy);
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.home-about--panorama .about-story .section-kicker{color:#9b7544;margin-bottom:30px}
+.home-about--panorama .about-story>.section-title{color:var(--navy);font-size:clamp(39px,3.7vw,56px);line-height:1.35}
+.home-about--panorama .about-copy>p:first-child{color:#536070;font-size:16px;max-width:460px}
+.home-about--panorama .about-story .text-link{color:var(--navy);align-self:flex-start}
+
+@media(max-width:1000px){
+  .home-about--panorama .about-feature{grid-template-columns:minmax(0,1.15fr) minmax(370px,.85fr);min-height:0}
+  .home-about--panorama .about-city{min-height:0}
+  .home-about--panorama .about-story{padding:64px 42px}
+  .investment-directory-head{display:grid;grid-template-columns:1fr 1fr;gap:45px;padding-bottom:42px}
+  .investment-directory-intro{max-width:480px;margin-top:0;justify-self:end}
+  .strategy-showcase{min-height:520px}
+  .strategy-showcase-copy{padding:68px 46px}
+  .strategy-showcase-visual{min-height:520px}
+  .research-selection--featured .research-ledger{grid-auto-columns:calc((100% - 30px)/2);gap:30px}
+}
+
+@media(max-width:800px){
+  :root{--section-space:76px}
+  .contact-page .institutional-contact{grid-template-columns:1fr;gap:42px}
+  .contact-form{grid-template-columns:1fr}
+  .contact-field,.contact-field--inquiry,.contact-form-note,.contact-form-error,.contact-submit{grid-column:1}
+  .research-section-actions{gap:20px}
+  .research-rail-controls button{width:38px;height:38px}
+  .research-selection--featured .research-ledger{grid-auto-columns:min(82vw,560px);gap:26px}
+  .strategy-showcase{grid-template-columns:1fr;min-height:0}
+  .strategy-showcase-copy,
+  .strategy-showcase--quant .strategy-showcase-copy{grid-column:1;grid-row:1;min-height:430px;padding:72px 42px 62px}
+  .strategy-showcase-visual,
+  .strategy-showcase--quant .strategy-showcase-visual{grid-column:1;grid-row:2;min-height:52svh}
+}
+
+@media(max-width:620px){
+  :root{--section-space:64px}
+  .investment-directory{padding-block:var(--section-space)}
+  .investment-directory-head{display:block;padding-bottom:35px}
+  .investment-directory-intro{margin-top:24px;justify-self:start}
+  .strategy-showcase-copy,
+  .strategy-showcase--quant .strategy-showcase-copy{min-height:390px;padding:58px 24px 52px}
+  .strategy-showcase-copy .investment-entry-number{margin-bottom:30px}
+  .strategy-showcase-copy h3{font-size:36px}
+  .strategy-showcase-copy .investment-entry-description{font-size:14px;margin-top:26px}
+  .strategy-showcase-visual,
+  .strategy-showcase--quant .strategy-showcase-visual{min-height:390px}
+  .strategy-showcase-visual figcaption{left:22px;right:22px;bottom:20px}
+  .research-section-head{align-items:stretch}
+  .research-section-actions{width:100%;justify-content:space-between}
+  .research-selection--featured .research-ledger{grid-auto-columns:94%;gap:22px}
+  .research-selection--featured .research-entry{min-height:250px;padding-top:48px}
+  .home-about--panorama{padding:0}
+  .home-about--panorama .about-feature{display:flex;flex-direction:column;min-height:0;background:#fff}
+  .home-about--panorama .about-city{position:relative;inset:auto;width:100%;height:auto;min-height:0;aspect-ratio:16/9;background-image:url('/assets/city-new-york-mobile-v3.webp');background-position:center;background-size:contain}
+  .home-about--panorama .about-city>picture{position:absolute;inset:0;width:100%;height:100%}
+  .home-about--panorama .about-city>picture>img{width:100%;height:100%;object-fit:contain;object-position:center}
+  .home-about--panorama .about-city:after{background:linear-gradient(0deg,rgba(7,21,43,.42),transparent 52%)}
+  .home-about--panorama .about-story{width:100%;max-width:none;padding:54px var(--gutter) 62px;color:var(--navy);background:#fff}
+  .home-about--panorama .about-story>.section-title{color:var(--navy);font-size:34px}
+  .home-about--panorama .about-copy>p:first-child{color:#536070;font-size:14px}
+}
+
+/* Full-width strategy narrative and institutional purpose. */
+.investment-directory{padding:0;background:#f6f4ef}
+.investment-directory-inner{width:100%}
+.investment-directory-head{
+  min-height:390px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  padding:86px var(--gutter) 82px;
+  text-align:center;
+  border:0;
+  background:#fff;
+}
+.investment-directory-head .section-kicker{margin:0 0 26px}
+.investment-directory-head .section-title{font-size:clamp(44px,4.1vw,64px);line-height:1.2}
+.investment-directory-intro{max-width:650px;margin:27px auto 0;padding:0;justify-self:auto}
+.investment-directory-intro>p{font-size:15px;line-height:2;color:#596574}
+.investment-directory-intro .text-link{justify-content:center;margin:20px auto 0;width:max-content}
+.strategy-showcase{width:100%;min-height:clamp(650px,74vh,820px);border:0}
+.strategy-showcase+.strategy-showcase{border-top:1px solid rgba(11,27,53,.14)}
+.strategy-showcase-copy{padding:clamp(76px,8vw,138px) clamp(58px,8vw,150px)}
+.strategy-showcase-copy .investment-entry-number{margin-bottom:54px}
+.strategy-showcase-label{margin-bottom:28px}
+.strategy-showcase-copy h3{font-size:clamp(46px,4vw,68px)}
+.strategy-showcase-english{font-size:clamp(24px,2vw,32px)}
+.strategy-showcase-copy .investment-entry-description{max-width:540px;margin-top:42px;font-size:15px}
+.strategy-showcase-visual{min-height:clamp(650px,74vh,820px)}
+.strategy-showcase-visual figcaption{left:clamp(28px,3vw,54px);right:clamp(28px,3vw,54px);bottom:34px}
+
+.institutional-purpose{
+  width:100%;
+  min-height:780px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  background:#151617;
+  color:#fff;
+}
+.institutional-purpose-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:clamp(78px,8vw,138px) clamp(48px,6.2vw,118px);
+  background:#151617;
+}
+.institutional-purpose-copy .section-kicker{margin:0 0 34px;color:#d4a96c}
+.institutional-purpose-copy h2{max-width:620px;margin:0;font:clamp(42px,3.5vw,56px)/1.4 var(--serif);letter-spacing:.015em}
+.institutional-purpose-copy h2 span{display:block;white-space:normal;text-wrap:balance}
+.institutional-purpose-intro{max-width:570px;margin:40px 0 0;font:15px/2.05 var(--sans);color:#c9cdd2}
+.institutional-values{margin-top:48px;border-top:1px solid rgba(255,255,255,.23)}
+.institutional-values article{display:grid;grid-template-columns:42px 1fr;gap:22px;padding:25px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.institutional-values article>span{padding-top:5px;font:10px/1 var(--sans);letter-spacing:.08em;color:#d4a96c}
+.institutional-values h3{margin:0;font:23px/1.45 var(--serif);letter-spacing:.025em}
+.institutional-values p{max-width:520px;margin:8px 0 0;font:12px/1.9 var(--sans);color:#aeb5bd}
+.institutional-purpose-copy>.text-link{align-self:flex-start;margin-top:34px;color:#fff;border-bottom-color:#d4a96c}
+.institutional-purpose-visual{position:relative;min-width:0;min-height:780px;margin:0;overflow:hidden;background:#0b1b35}
+.institutional-purpose-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,22,23,.28),transparent 30%),linear-gradient(0deg,rgba(7,18,35,.44),transparent 42%)}
+.institutional-purpose-visual img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:saturate(.58) contrast(1.07)}
+.institutional-purpose-visual figcaption{position:absolute;z-index:1;right:36px;bottom:30px;color:#fff;font:9px/1.4 var(--sans);letter-spacing:.18em}
+[data-media-protected]{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+html[lang=en] .institutional-purpose-copy{min-width:0;padding-block:clamp(64px,5vw,96px)}
+html[lang=en] .institutional-purpose-copy h2{font-family:var(--english);font-size:clamp(38px,3.3vw,64px);line-height:1.12;letter-spacing:0}
+html[lang=en] .institutional-purpose-copy h2 span{white-space:normal;text-wrap:balance;overflow-wrap:normal}
+
+@media(max-width:1100px){
+  .investment-directory-head{min-height:340px;padding-block:72px 68px}
+  .strategy-showcase{min-height:600px}
+  .strategy-showcase-copy{padding:72px 52px}
+  .strategy-showcase-visual{min-height:600px}
+  .institutional-purpose{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:720px}
+  .institutional-purpose-copy{padding:72px 48px}
+  .institutional-purpose-visual{min-height:720px}
+}
+@media(max-width:800px){
+  .investment-directory-head{min-height:0;padding:70px var(--gutter) 64px}
+  .strategy-showcase{min-height:0}
+  .strategy-showcase-copy,.strategy-showcase--quant .strategy-showcase-copy{min-height:480px;padding:72px var(--gutter) 68px}
+  .strategy-showcase-visual,.strategy-showcase--quant .strategy-showcase-visual{min-height:58svh}
+  .institutional-purpose{grid-template-columns:1fr;min-height:0}
+  .institutional-purpose-copy{padding:76px var(--gutter) 70px}
+  .institutional-purpose-visual{min-height:62svh}
+}
+@media(max-width:620px){
+  .investment-directory{padding:0}
+  .investment-directory-head{padding:58px var(--gutter) 54px}
+  .investment-directory-head .section-title{font-size:38px}
+  .investment-directory-intro{margin-top:22px}
+  .investment-directory-intro>p{font-size:14px}
+  .strategy-showcase-copy,.strategy-showcase--quant .strategy-showcase-copy{min-height:430px;padding:58px var(--gutter) 54px}
+  .strategy-showcase-copy .investment-entry-number{margin-bottom:34px}
+  .strategy-showcase-copy h3{font-size:40px}
+  .strategy-showcase-english{font-size:24px}
+  .strategy-showcase-copy .investment-entry-description{margin-top:28px;font-size:14px}
+  .strategy-showcase-link{margin-top:30px}
+  .strategy-showcase-visual,.strategy-showcase--quant .strategy-showcase-visual{min-height:54svh}
+  .institutional-purpose-copy{padding:62px var(--gutter) 58px}
+  .institutional-purpose-copy h2{font-size:37px;line-height:1.42}
+  .institutional-purpose-copy h2 span{white-space:normal}
+  .institutional-purpose-intro{margin-top:28px;font-size:14px}
+  .institutional-values{margin-top:34px}
+  .institutional-values article{grid-template-columns:30px 1fr;gap:14px;padding:21px 0}
+  .institutional-values h3{font-size:21px}
+  .institutional-purpose-visual{min-height:54svh}
+  .institutional-purpose-visual img{object-position:58% center}
+  html[lang=en] .institutional-purpose-copy h2{font-size:43px}
+}
+
+/* Investment strategy chapter: a single entrance, then native uninterrupted scrolling. */
+.investment-directory-head{position:relative;display:block;height:clamp(700px,88svh,960px);min-height:0;padding:0;overflow:hidden;border:0;background:#07162e}
+.strategy-cover-stage{position:relative;width:100%;height:100%;display:grid;align-items:end;overflow:hidden;isolation:isolate;background:#07162e}
+.strategy-cover-media{position:absolute;inset:0;z-index:-2;margin:0;overflow:hidden;background:#0a1930}
+.strategy-cover-media img{width:100%;height:100%;object-fit:cover;object-position:53% 50%;filter:saturate(.9) contrast(1.07) brightness(1.08);transform:scale(1);transform-origin:56% 48%}
+.strategy-cover-stage:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(4,14,31,.87) 0%,rgba(4,14,31,.62) 34%,rgba(4,14,31,.2) 66%,rgba(4,14,31,.08) 100%),linear-gradient(0deg,rgba(3,12,27,.68) 0%,rgba(3,12,27,.12) 54%,rgba(3,12,27,.16) 100%)}
+.strategy-cover-content{position:relative;width:100%;max-width:1600px;margin:0 auto;padding:0 var(--gutter) clamp(72px,10vh,116px);color:#fff;text-align:left;text-shadow:0 4px 30px rgba(2,10,22,.3)}
+.strategy-cover-meta{display:flex;align-items:center;gap:22px;width:min(620px,100%);margin-bottom:26px;color:#e2bd82}
+.strategy-cover-meta:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(212,169,108,.8),rgba(212,169,108,.08))}
+.strategy-cover-meta .eyebrow{margin:0;letter-spacing:.28em;font-size:9px;white-space:nowrap}
+.strategy-cover-meta>span{order:3;font:12px/1 var(--english);letter-spacing:.12em;color:rgba(255,255,255,.62);white-space:nowrap}
+.strategy-cover-content .section-title{margin:0;color:#fff;font-size:clamp(68px,7.2vw,112px);line-height:1.04;letter-spacing:.075em}
+.strategy-cover-deck{max-width:560px;margin-top:24px;font-size:14px;line-height:1.9;letter-spacing:.08em;color:rgba(255,255,255,.78)}
+.strategy-cover-rule{display:block;width:74px;height:2px;margin-top:34px;background:#cba267;transform-origin:left center}
+.strategy-cover-edge{position:absolute;right:clamp(24px,3vw,52px);top:50%;display:flex;align-items:center;gap:18px;color:rgba(255,255,255,.46);font-size:8px;letter-spacing:.28em;transform:translateY(-50%) rotate(90deg);transform-origin:center;white-space:nowrap}
+.strategy-cover-edge:before{content:"";width:54px;height:1px;background:rgba(212,169,108,.58)}
+.strategy-cover-stage.is-motion-ready .strategy-cover-media img{transform:scale(1.045)}
+.strategy-cover-stage.is-motion-ready .strategy-cover-meta,.strategy-cover-stage.is-motion-ready .strategy-cover-content .section-title,.strategy-cover-stage.is-motion-ready .strategy-cover-deck,.strategy-cover-stage.is-motion-ready .strategy-cover-rule{opacity:0;transform:translate3d(0,24px,0)}
+.strategy-cover-stage.is-motion-ready.is-visible .strategy-cover-media img{transform:scale(1);transition:transform 1.8s cubic-bezier(.22,1,.36,1)}
+.strategy-cover-stage.is-motion-ready.is-visible .strategy-cover-meta,.strategy-cover-stage.is-motion-ready.is-visible .strategy-cover-content .section-title,.strategy-cover-stage.is-motion-ready.is-visible .strategy-cover-deck,.strategy-cover-stage.is-motion-ready.is-visible .strategy-cover-rule{opacity:1;transform:translate3d(0,0,0);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.strategy-cover-stage.is-motion-ready.is-visible .strategy-cover-content .section-title{transition-delay:.08s}
+.strategy-cover-stage.is-motion-ready.is-visible .strategy-cover-deck{transition-delay:.16s}
+.strategy-cover-stage.is-motion-ready.is-visible .strategy-cover-rule{transition-delay:.24s}
+html[lang=en] .strategy-cover-content .section-title{max-width:1100px;font-family:var(--english);font-size:clamp(64px,6.5vw,104px);letter-spacing:-.02em}
+@media(max-width:800px){
+  .investment-directory-head{height:78svh;min-height:620px;max-height:820px}
+  .strategy-cover-media img{object-position:58% 50%}
+  .strategy-cover-content{padding-bottom:70px}
+  .strategy-cover-content .section-title{font-size:clamp(52px,11vw,76px)}
+  .strategy-cover-edge{display:none}
+}
+@media(max-width:620px){
+  .investment-directory-head{height:76svh;min-height:590px;max-height:740px}
+  .strategy-cover-stage:after{background:linear-gradient(90deg,rgba(4,14,31,.78),rgba(4,14,31,.3) 76%),linear-gradient(0deg,rgba(3,12,27,.72),rgba(3,12,27,.08) 64%)}
+  .strategy-cover-content{padding:0 25px 54px}
+  .strategy-cover-meta{gap:12px;margin-bottom:20px}
+  .strategy-cover-meta .eyebrow{font-size:7px;letter-spacing:.2em}
+  .strategy-cover-meta>span{font-size:9px}
+  .strategy-cover-content .section-title{font-size:48px;letter-spacing:.1em}
+  .strategy-cover-deck{max-width:300px;margin-top:18px;font-size:11px;line-height:1.8;letter-spacing:.05em}
+  .strategy-cover-rule{width:52px;margin-top:26px}
+  html[lang=en] .strategy-cover-content .section-title{font-size:45px;line-height:1.02}
+}
+@media(prefers-reduced-motion:reduce){
+  .strategy-cover-stage.is-motion-ready .strategy-cover-media img,.strategy-cover-stage.is-motion-ready .strategy-cover-meta,.strategy-cover-stage.is-motion-ready .strategy-cover-content .section-title,.strategy-cover-stage.is-motion-ready .strategy-cover-deck,.strategy-cover-stage.is-motion-ready .strategy-cover-rule{opacity:1;transform:none;transition:none}
+}
+/* Expanded institutional directory inspired by leading asset managers: clear categories, concise descriptions, direct paths. */
+.footer-main.footer-main--expanded{grid-template-columns:1.45fr repeat(4,minmax(0,1fr));gap:42px;padding-bottom:64px}
+.footer-main--expanded .footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:13px;max-width:none}
+.footer-main--expanded .footer-links a{font:12px/1.55 var(--sans);color:#b8c1cf}
+.footer-main--expanded .footer-links a:hover{color:#fff}
+.footer-main--expanded .footer-contact p:not(.footer-label){max-width:220px}
+@media(max-width:1100px){.footer-main.footer-main--expanded{grid-template-columns:1.3fr repeat(2,1fr);row-gap:48px}.footer-main--expanded .footer-brand{grid-row:span 2}.footer-main--expanded .footer-contact{grid-column:2/4}}
+@media(max-width:800px){.footer-main.footer-main--expanded{grid-template-columns:repeat(2,1fr);gap:42px 35px}.footer-main--expanded .footer-brand{grid-column:1/-1;grid-row:auto}.footer-main--expanded .footer-contact{grid-column:auto}}
+@media(max-width:520px){.footer-main.footer-main--expanded{grid-template-columns:1fr;gap:36px}.footer-main--expanded .footer-brand,.footer-main--expanded .footer-contact{grid-column:auto}.footer-main--expanded .footer-links{gap:12px}}
+@media(max-width:620px){.home-about--panorama .about-city:before{right:12px;bottom:10px;font-size:8px;letter-spacing:.08em}}

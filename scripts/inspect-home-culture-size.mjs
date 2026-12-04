@@ -1,0 +1,12 @@
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const {chromium}=require('C:/Users/魏来/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const b=await chromium.launch({channel:'msedge',headless:true});
+const p=await b.newPage({viewport:{width:1440,height:1100}});
+await p.goto('http://127.0.0.1:4199/zh/#home-culture');
+await p.evaluate(()=>document.fonts.ready);
+await p.evaluate(()=>{document.documentElement.style.scrollBehavior='auto'; document.querySelector('#home-culture').scrollIntoView({behavior:'instant'});});
+await p.waitForTimeout(1000);
+console.log(await p.evaluate(()=>[...document.querySelectorAll('.home-culture,.home-culture-values,.home-culture-detail:not([hidden]),.home-culture-scene')].map(el=>({name:el.className,rect:el.getBoundingClientRect().toJSON(),height:getComputedStyle(el).height,overflow:getComputedStyle(el).overflow}))));
+await p.screenshot({path:'design/home-culture-size-verified.png'});
+await b.close();

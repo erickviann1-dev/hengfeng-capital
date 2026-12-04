@@ -1,0 +1,14 @@
+.investment-principles .conviction-layout{grid-template-columns:.82fr 1.18fr;gap:80px;align-items:start}
+.principles-visual-column{position:sticky;top:130px;min-width:0}
+.principles-motion{margin:28px 0 0;padding:0;background:transparent;border:0}
+.principles-flow{display:block;width:100%;height:auto;aspect-ratio:500/380;overflow:visible}
+.principles-motion figcaption{display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;padding:3px 5px 0;font:11px/1.6 var(--sans);letter-spacing:.04em;color:#655c4c}
+.principles-visual-note{font:13px/1.9 var(--sans);color:#76756d;max-width:340px;margin-top:23px}
+.investment-principles .conviction-list article{padding-block:28px;scroll-margin-top:130px}
+.investment-principles .conviction-list article:first-child{padding-top:0}
+.investment-principles .conviction-list article.is-reading h3{color:#8a6a39}
+.investment-principles .conviction-list h3{transition:color .4s}
+@media(max-width:1100px){.investment-principles .conviction-layout{gap:44px;grid-template-columns:.8fr 1.2fr}.principles-motion figcaption{font-size:10px;padding-inline:0}}
+@media(max-width:800px){.investment-principles .conviction-layout{grid-template-columns:1fr;gap:35px}.principles-visual-column{position:static}.principles-motion{max-width:440px;margin-top:12px}.principles-flow{max-height:280px}.investment-principles .conviction-list article{padding-block:25px}}
+@media(max-width:520px){.principles-flow{max-height:250px}.principles-motion figcaption{font-size:10px}.investment-principles .conviction-list article{scroll-margin-top:100px}}
+@media(prefers-reduced-motion:reduce){.investment-principles .conviction-list h3{transition:none}}

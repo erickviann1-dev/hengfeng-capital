@@ -1,0 +1,13 @@
+# Cloudflare Pages / Netlify static hosting. GitHub Pages ignores this file.
+# Apply immutable caching only to these explicitly versioned media files.
+/assets/video/hengfeng-desktop-loop-v4.mp4
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: video/mp4
+
+/assets/video/hengfeng-mobile-loop-v4.mp4
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: video/mp4
+
+/assets/hero-poster-manhattan-v3.webp
+  Cache-Control: public, max-age=31536000, immutable
+

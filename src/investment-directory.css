@@ -1,0 +1,32 @@
+/* Homepage investment directory: two strategies, without repeated photographs. */
+.investment-directory{background:#fff;color:var(--navy);padding-block:60px 64px}
+.investment-directory-head{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:end;padding-bottom:48px}
+.investment-directory-head .section-kicker{font-size:10px;letter-spacing:.15em;margin-bottom:25px}
+.investment-directory-head .section-title{font:42px/1.4 var(--serif);letter-spacing:.02em}
+.investment-directory-intro{max-width:480px;justify-self:end;min-width:0;padding-bottom:3px}
+.investment-directory-intro>p{font:17px/1.95 var(--sans);letter-spacing:0;color:#4e5b69}
+.investment-directory-intro .text-link{font-size:12px;margin-top:18px;padding-block:9px;gap:31px}
+.investment-entries{border-top:1px solid #929ba5}
+.investment-entry{position:relative;display:grid;grid-template-columns:36px minmax(240px,.95fr) minmax(220px,1fr) 42px;gap:30px;align-items:center;min-height:180px;padding:34px 0;border-bottom:1px solid #d5dbe0;isolation:isolate;transition:color .25s}
+.investment-entry:before{content:'';position:absolute;inset:0 calc(var(--gutter) * -1);background:#f6f4ef;opacity:0;z-index:-1;transition:opacity .25s}
+.investment-entry:hover:before,.investment-entry:focus-visible:before{opacity:1}
+.investment-entry-number{align-self:start;padding-top:9px;font:11px/1.5 var(--sans);color:#897251}
+.investment-entry-title{min-width:0}
+.investment-entry-title h3{font:30px/1.5 var(--serif);letter-spacing:.015em}
+.investment-entry-title>p{font:25px/1.25 var(--english);color:#697786;margin-top:11px}
+.investment-entry-description{font:14px/2 var(--sans);color:#4e5b69;max-width:430px;margin-right:26px}
+.investment-entry-arrow{width:42px;height:42px;border:1px solid #aab1b8;border-radius:50%;display:grid;place-items:center;transition:background .25s,border-color .25s,color .25s}
+.investment-entry-arrow .arrow{width:23px;transition:transform .25s}
+.investment-entry:hover .investment-entry-arrow,.investment-entry:focus-visible .investment-entry-arrow{color:#fff;border-color:var(--navy);background:var(--navy)}
+.investment-entry:hover .investment-entry-arrow .arrow{transform:translateX(2px)}
+.investment-directory-foot{display:flex;justify-content:space-between;align-items:center;gap:25px;padding-top:25px;font:11px/1.9 var(--sans);color:#63707d}
+.investment-directory-foot>a{display:inline-flex;align-items:center;gap:19px;white-space:nowrap;color:var(--navy)}
+.investment-directory-foot .arrow{width:25px}
+.home-about--panorama{padding-bottom:50px}
+html[lang=en] .investment-directory-head .section-title{font:56px/1.1 var(--english);letter-spacing:0}
+html[lang=en] .investment-entry-title h3{font:40px/1.12 var(--english);letter-spacing:0}
+html[lang=en] .investment-entry-title>p{font:11px/1.8 var(--sans);margin-top:13px;max-width:310px}
+html[lang=en] .investment-entry-description{font-size:14px;line-height:1.85}
+@media(max-width:1100px){.investment-directory-head{gap:45px}.investment-entry{grid-template-columns:26px minmax(210px,.95fr) minmax(180px,1fr) 38px;gap:21px}.investment-entry-title h3{font-size:28px}.investment-entry-title>p{font-size:24px}.investment-entry-description{font-size:13px;margin-right:5px}.investment-entry-arrow{width:38px;height:38px}html[lang=en] .investment-entry-title h3{font-size:35px}}
+@media(max-width:800px){.investment-directory{padding-block:42px 50px}.investment-directory-head{gap:35px;padding-bottom:38px}.investment-directory-head .section-title{font-size:37px}.investment-directory-intro>p{font-size:15px}.investment-entry{grid-template-columns:24px 1fr 38px;gap:16px 20px;min-height:0;padding-block:29px}.investment-entry-number{grid-row:1/3;padding-top:8px}.investment-entry-title{grid-column:2;grid-row:1}.investment-entry-description{grid-column:2;grid-row:2;max-width:560px;margin:0}.investment-entry-arrow{grid-column:3;grid-row:1/3}.investment-entry-title h3{font-size:28px}.investment-entry-title>p{margin-top:9px}.investment-directory-foot{font-size:10px}html[lang=en] .investment-directory-head .section-title{font-size:46px}}
+@media(max-width:520px){.investment-directory{padding-block:29px 40px}.investment-directory-head{grid-template-columns:1fr;gap:24px;padding-bottom:33px}.investment-directory-head .section-kicker{margin-bottom:22px;font-size:9px}.investment-directory-head .section-title{font-size:32px}.investment-directory-intro{justify-self:start}.investment-directory-intro>p{font:14px/1.95 var(--sans)}.investment-directory-intro .text-link{font-size:11px;margin-top:13px;padding-block:8px;gap:27px}.investment-entry{grid-template-columns:18px 1fr 32px;gap:14px 13px;padding-block:28px}.investment-entry-number{font-size:10px;padding-top:8px}.investment-entry-title h3{font-size:25px;line-height:1.5}.investment-entry-title>p{font-size:23px;line-height:1.2;margin-top:7px}.investment-entry-description{font-size:13px;line-height:1.95;grid-column:2/4}.investment-entry-arrow{width:32px;height:32px;grid-row:1;align-self:center}.investment-entry-arrow .arrow{width:19px}.investment-directory-foot{align-items:flex-start;flex-direction:column;gap:16px;font-size:10px;padding-top:21px}.home-about--panorama{padding-bottom:30px}html[lang=en] .investment-directory-head .section-title{font-size:42px}html[lang=en] .investment-entry-title h3{font-size:32px}html[lang=en] .investment-entry-title>p{font-size:10px}html[lang=en] .investment-entry-description{font-size:13px}}

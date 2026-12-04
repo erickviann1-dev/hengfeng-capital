@@ -1,0 +1,60 @@
+/* Research articles use one reading axis, separate from institution pages. */
+.article-container{width:calc(100% - var(--gutter) * 2);max-width:860px;margin-inline:auto}
+.editorial-article{padding-top:0;background:#fff}
+.article-heading{padding-top:158px;padding-bottom:43px;border-bottom:1px solid #d5dbe0}
+.article-heading .breadcrumbs{margin-bottom:40px;font-size:10px;color:#667482;letter-spacing:0;gap:13px;flex-wrap:wrap}
+.article-category{display:flex;flex-wrap:wrap;gap:12px;font:11px/1.8 var(--sans);color:#7e6d55;letter-spacing:.025em;margin-bottom:23px}
+.article-category>span:nth-child(2){color:#a3a7aa}
+.article-heading h1{font:46px/1.5 var(--serif);letter-spacing:.015em;color:var(--navy)}
+.article-subtitle{font:27px/1.3 var(--english);color:#6b7a89;margin-top:12px}
+.article-deck{font:17px/2 var(--sans);color:#4e5b69;margin-top:29px;max-width:800px}
+.article-body{padding-top:44px;padding-bottom:43px}
+.article-thesis{padding:36px 40px;margin-bottom:48px;background:#f5f3ee;border-left:2px solid #b28e59}
+.article-thesis .eyebrow{font:10px/1.6 var(--sans);letter-spacing:.15em;color:#8a704e}
+.article-thesis h2{font:30px/1.55 var(--serif);margin:19px 0;color:var(--navy)}
+.article-thesis>p:last-child{font:15px/2 var(--sans);color:#4e5b69}
+html[lang=en] .article-thesis h2{font:38px/1.2 var(--english)}
+.philosophy-outlook{background:#0b1b32;color:#fff;padding:94px 0}
+.philosophy-outlook .section-kicker{color:#d6b77f}
+.philosophy-outlook h2{font:clamp(32px,3.4vw,48px)/1.5 var(--serif);max-width:950px}
+.philosophy-outlook-body{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:45px;padding-top:38px;border-top:1px solid #ffffff30}
+.philosophy-outlook-body p{font:16px/2.1 var(--sans);color:#c0cbd7}
+html[lang=en] .philosophy-outlook h2{font:54px/1.15 var(--english)}
+@media(max-width:800px){.philosophy-outlook{padding:70px 0}.philosophy-outlook-body{grid-template-columns:1fr;gap:25px}.philosophy-outlook-body p{font-size:15px}}
+@media(max-width:520px){.article-thesis{padding:27px 23px;margin-bottom:34px}.article-thesis h2{font-size:25px}.article-thesis>p:last-child{font-size:13px}.philosophy-outlook{padding:58px 0}.philosophy-outlook-body{margin-top:30px;padding-top:28px}.philosophy-outlook-body p{font-size:14px}.philosophy-outlook h2{font-size:30px}html[lang=en] .philosophy-outlook h2{font-size:39px}html[lang=en] .article-thesis h2{font-size:31px}}
+.article-focus>h2,.article-perspective>h2{font:26px/1.5 var(--serif);margin-bottom:29px;letter-spacing:.015em}
+.article-focus-item{margin-bottom:29px}
+.article-focus-item:last-child{margin-bottom:0}
+.article-focus-item h3{font:500 18px/1.6 var(--sans);margin-bottom:12px}
+.article-focus-item p,.article-perspective>p{font:15px/2.05 var(--sans);color:#4e5b69}
+.article-evidence{list-style:none;margin:12px 0 0;padding:0;font:13px/1.8 var(--sans)}
+.article-evidence a{color:#31465d;text-decoration:underline;text-underline-offset:3px}
+.article-perspective{margin-top:39px;padding-top:33px;border-top:1px solid #dce1e5}
+.article-perspective>h2{margin-bottom:22px}
+.judgment-record{margin-top:52px;padding:46px 0 5px;border-top:1px solid #d7dde2}
+.judgment-record>header{max-width:690px;margin-bottom:42px}
+.judgment-record>header .eyebrow{font-size:9px;letter-spacing:.19em;color:#9a784d;margin-bottom:16px}
+.judgment-record>header h2{font:32px/1.45 var(--serif);color:var(--navy);letter-spacing:.01em}
+.judgment-record>header>p:last-child{font:14px/2 var(--sans);color:#596674;margin-top:15px}
+.judgment-record-list{border-top:1px solid #cfd6dc}
+.judgment-record-item{display:grid;grid-template-columns:150px minmax(0,1fr);gap:35px;padding:32px 0 34px;border-bottom:1px solid #dbe0e4}
+.judgment-record-date{display:flex;flex-direction:column;gap:17px;padding-top:3px}
+.judgment-record-date>span{font:18px/1 var(--english);color:#a17f50}
+.judgment-record-date time{font:10px/1.4 var(--sans);letter-spacing:.13em;color:#526170}
+.judgment-record-copy h3{font:500 20px/1.55 var(--sans);color:var(--navy);margin-bottom:16px}
+.judgment-record-copy p{font:14px/2 var(--sans);color:#566472}
+.judgment-record-copy .judgment-record-outcome{color:#243a51;margin-top:13px;padding-left:15px;border-left:2px solid #b9955f}
+.judgment-record-note{font:10px/1.8 var(--sans);color:#7a858f;margin-top:18px}
+html[lang=en] .judgment-record>header h2{font:39px/1.14 var(--english)}
+html[lang=en] .judgment-record-copy h3{font:28px/1.18 var(--english)}
+.editorial-article .research-related{display:flex;align-items:center;justify-content:space-between;gap:40px;padding:29px 0 45px;border-top:1px solid #d5dbe0}
+.editorial-article .research-next{padding-left:0;border:0;gap:30px;max-width:58%}
+.editorial-article .research-next small{font:10px/1.7 var(--sans);letter-spacing:.05em;color:#697784;margin-bottom:11px}
+.editorial-article .research-next strong{font:24px/1.5 var(--serif);letter-spacing:0}
+.editorial-article .research-back{font-size:12px;gap:17px;color:var(--navy)}
+html[lang=en] .article-heading h1{font:62px/1.08 var(--english);letter-spacing:-.015em}
+html[lang=en] .article-focus>h2,html[lang=en] .article-perspective>h2{font:35px/1.2 var(--english);letter-spacing:0}
+html[lang=en] .editorial-article .research-next strong{font:31px/1.12 var(--english)}
+@media(max-width:1000px){.article-container{max-width:780px}.article-heading h1{font-size:43px}}
+@media(max-width:800px){.article-heading{padding-top:132px;padding-bottom:36px}.article-heading .breadcrumbs{margin-bottom:33px}.article-heading h1{font-size:38px}.article-deck{font-size:16px;margin-top:25px}.article-body{padding-top:35px;padding-bottom:35px}.article-focus-item p,.article-perspective>p{font-size:14px}html[lang=en] .article-heading h1{font-size:54px}}
+@media(max-width:520px){.article-heading{padding-top:120px;padding-bottom:30px}.article-heading .breadcrumbs{font-size:9px;margin-bottom:28px;gap:10px}.article-category{font-size:10px;letter-spacing:0;gap:10px;margin-bottom:19px}.article-heading h1{font-size:31px;line-height:1.5;letter-spacing:.01em}.article-subtitle{font-size:24px;margin-top:11px}.article-deck{font-size:14px;line-height:2;margin-top:23px}.article-body{padding-top:30px;padding-bottom:30px}.article-focus>h2,.article-perspective>h2{font-size:23px;margin-bottom:24px}.article-focus-item h3{font-size:17px;margin-bottom:10px}.article-focus-item p,.article-perspective>p{font-size:13px;line-height:2}.article-focus-item{margin-bottom:26px}.article-perspective{margin-top:31px;padding-top:27px}.judgment-record{margin-top:38px;padding-top:34px}.judgment-record>header{margin-bottom:28px}.judgment-record>header h2{font-size:26px}.judgment-record>header>p:last-child{font-size:13px;line-height:1.9}.judgment-record-item{grid-template-columns:1fr;gap:18px;padding:27px 0 29px}.judgment-record-date{flex-direction:row;align-items:center;gap:16px}.judgment-record-date>span{font-size:16px}.judgment-record-date time{font-size:9px}.judgment-record-copy h3{font-size:17px;margin-bottom:13px}.judgment-record-copy p{font-size:13px;line-height:1.95}.judgment-record-copy .judgment-record-outcome{margin-top:12px;padding-left:12px}.judgment-record-note{font-size:9px}.editorial-article .research-related{flex-direction:column;align-items:stretch;gap:26px;padding-block:27px 33px}.editorial-article .research-next{max-width:none;border-top:1px solid #dce1e5;padding-top:23px}.editorial-article .research-next strong{font-size:21px}.editorial-article .research-back{font-size:11px}html[lang=en] .article-heading h1{font-size:43px;line-height:1.09}html[lang=en] .article-focus>h2,html[lang=en] .article-perspective>h2{font-size:31px}html[lang=en] .judgment-record>header h2{font-size:34px}html[lang=en] .judgment-record-copy h3{font-size:25px}html[lang=en] .editorial-article .research-next strong{font-size:28px}}

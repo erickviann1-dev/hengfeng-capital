@@ -4,8 +4,8 @@ import { ContactForm } from './ContactForm';
 import { InvestmentPrinciples } from './InvestmentPrinciples';
 import { GlobalResearchMap } from './GlobalResearchMap';
 import { StrategyPlatform } from './StrategyPlatform';
-
 import { ResponsibilityCulture } from './ResponsibilityCulture';
+import './about-editorial.css';
 
 const copy = locale => (zh, en) => locale === 'zh' ? zh : en;
 function Arrow() { return <svg className="arrow" viewBox="0 0 32 16" aria-hidden="true"><path d="M0 8h29M23 2l6 6-6 6"/></svg>; }
@@ -27,83 +27,255 @@ function Next({ locale, page }) {
 
 export function InstitutionalAbout({ locale }) {
   const t = copy(locale);
-  const focus = [
-    [t('一体化研究系统', 'Integrated Research System'), t('将全球宏观、量化研究与组合工程置于同一决策框架。宏观研究识别驱动市场的关键变量，量化方法检验研究假设，组合研究将判断转化为可执行的风险预算。', 'Global macro, quantitative research and portfolio engineering operate within one decision framework. Macro research identifies the variables driving markets, quantitative methods test research hypotheses, and portfolio research translates judgment into executable risk budgets.')],
-    [t('数据与技术基础设施', 'Data & Technology Infrastructure'), t('通过结构化数据、可复现实验、跨样本检验、情景分析与持续监测，建立可迭代的研究工作流。技术不替代判断；它提高判断的速度、一致性与可审计性。', 'Structured data, reproducible experiments, cross-sample testing, scenario analysis and continuous monitoring form an iterative research workflow. Technology does not replace judgment; it improves its speed, consistency and auditability.')],
-    [t('组合构建与风险控制', 'Portfolio Construction & Risk'), t('每项投资判断均评估预期回报、因子风险敞口、资产相关性、流动性、策略容量、融资条件与交易执行成本，并通过压力情景和预设调整条件控制组合风险。', 'Every investment view is assessed against expected return, factor risk exposures, asset correlations, liquidity, strategy capacity, funding conditions and trading costs. Stress scenarios and predefined adjustment conditions guide portfolio risk controls.')],
-    [t('高标准伙伴关系', 'Selective Partnerships'), t('我们重视理解方法、尊重纪律并以长期成果衡量合作的伙伴。合作建立在共同标准、透明沟通与清晰边界之上，使资本、研究与决策长期保持一致。', 'We value partners who understand the process, respect discipline and measure the relationship over the long term. Shared standards, transparent communication and clear boundaries keep capital, research and decisions aligned.')],
+  const partnerStandards = [
+    [
+      'ALIGNMENT ON METHOD',
+      t('方法论同频', 'Alignment on Method'),
+      t(
+        '理解宏观路径分析、一线产业核查与系统化实证的运行规律，不以单一季度的市场噪音干扰既定投资纪律。',
+        'A shared understanding of macro path analysis, primary industry checks and systematic validation—never letting single-quarter noise override discipline.'
+      ),
+    ],
+    [
+      'CAPACITY OVER SCALE',
+      t('容量优先于规模', 'Capacity Over Scale'),
+      t(
+        '每项策略都有真实的流动性深度与交易成本边界。我们主动管理容量上限，绝不为资产规模扩张稀释长期回报质量。',
+        'Every strategy faces real liquidity and trading-cost limits. We govern capacity deliberately rather than allowing asset gathering to dilute return quality.'
+      ),
+    ],
+    [
+      'CLARITY OF MANDATE',
+      t('透明而坦诚的边界', 'Clarity of Mandate'),
+      t(
+        '在合作之初即明确风险预算、极端情景损失路径与沟通口径——不迎合短期情绪，不作脱离市场现实的收益承诺。',
+        'Risk budgets, stress-scenario loss paths and reporting standards are defined upfront—with candid dialogue and zero short-term return promises.'
+      ),
+    ],
+    [
+      'MULTI-CYCLE HORIZON',
+      t('穿越周期的耐心', 'Multi-Cycle Horizon'),
+      t(
+        '真正的复利需要时间检验。我们优先向具备长久期资本属性、愿意共同穿越完整经济与市场周期的机构伙伴开放合作。',
+        'Durable compounding requires time. We prioritize long-horizon institutional capital willing to stay aligned across full economic and market cycles.'
+      ),
+    ],
   ];
-  return <>
-    <PageTitle locale={locale} page="about" subtitle="About Hengfeng Capital" description={t('恒峰资本是一家专注于全球宏观与量化权益研究的投资管理机构。我们研究经济周期、政策变化与资本流动对资产定价的影响，系统检验投资假设，并将研究判断落实到组合构建与风险管理。', 'Hengfeng Capital is an investment management firm focused on global macro and quantitative equity research. We study how economic cycles, policy and capital flows shape asset prices, test investment hypotheses systematically, and carry those insights into portfolio construction and risk management.')}/>
-    <section className="section about-introduction"><div className="wrap">
-      <div className="editorial-grid institutional-intro"><div><p className="section-kicker eyebrow gold">THE FIRM</p><h2 className="section-title">{t('全球视野下的投资管理', 'A Global Perspective on Investing')}</h2></div>
-        <div className="editorial-body"><p>{t('我们关注经济周期、政策框架、资金条件与资产定价之间的联系。宏观研究帮助理解市场正在反映什么，量化分析检验研究结论在不同样本、市场环境和投资期限下是否稳健。', 'We study the links between economic cycles, policy frameworks, funding conditions and asset pricing. Macro research helps explain what markets are pricing; quantitative analysis tests whether research conclusions remain robust across samples, market regimes and investment horizons.')}</p><p>{t('研究结论只有能够落实到组合配置，才具有投资价值。我们同时审视预期回报、损失路径、流动性、融资与对冲成本，并事先明确可能改变判断的条件。', 'A research conclusion becomes investable when it can inform portfolio allocation. We consider expected return, loss paths, liquidity, funding and hedging costs, and define in advance the conditions that could change the view.')}</p><p>{t('我们不把模型输出或宏观叙事视为最终答案。持续监测、研究假设与修订记录、决策归因及事后检验，帮助我们审视判断质量，使研究、组合构建与执行始终遵循一致的纪律。', 'We do not treat model output or a macro narrative as a final answer. Ongoing monitoring, records of research assumptions and revisions, decision attribution and ex-post validation help assess judgment quality and keep research, portfolio construction and execution under a common discipline.')}</p></div>
-      </div>
-      <figure className="phase-about-image"><img src="/assets/culture-workplace-v3.webp" alt={t("安静的建筑空间", "A quiet architectural space")} loading="lazy"/></figure><GlobalResearchMap locale={locale}/>
-    </div></section>
-    <section className="section about-research-team" id="research-team" aria-labelledby="research-team-title">
-      <div className="wrap">
-        <header className="team-introduction">
+
+  return (
+    <div className="about-monograph">
+      <section className="about-hero wrap">
+        <nav className="breadcrumbs" aria-label={t('面包屑导航', 'Breadcrumb')}>
+          <a href={route(locale)}>{t('首页', 'Home')}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{pageInfo.about[locale]}</span>
+        </nav>
+        <p className="about-kicker">THE FIRM</p>
+        <h1>
+          {t(
+            <>以独立判断定义标准，<br />只与理解长期价值的资本同行。</>,
+            <>Defined by independent judgment.<br />Aligned with capital built for the long term.</>
+          )}
+        </h1>
+        <p className="about-hero-deck">
+          {t(
+            '恒峰资本是一家立足亚洲、面向全球的多策略投资管理机构，聚焦全球宏观与量化权益研究。我们以容量纪律守护收益质量，以审慎标准选择长期伙伴。',
+            'Hengfeng Capital is a multi-strategy investment management firm rooted in Asia with a global mandate across global macro and quantitative equity. We protect return quality through capacity discipline and choose our long-term partners with care.'
+          )}
+        </p>
+
+        <figure className="about-hero-plate">
+          <div className="about-hero-plate-frame">
+            <img
+              src="/assets/about-architecture-monolith.jpg"
+              alt={t('晨光斜照的挑高石材与青铜建筑中庭，远眺薄雾中的金融天际线', 'Double-height travertine and bronze architectural atrium overlooking a misty financial skyline at dawn')}
+              fetchPriority="high"
+            />
+          </div>
+          <figcaption className="about-plate-caption">
+            <span>{t('独立视野 · 审慎配置 · 长期复利', 'INDEPENDENT JUDGMENT · DISCIPLINED ALLOCATION · LONG-TERM COMPOUNDING')}</span>
+            <span>HENGFENG CAPITAL</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section className="about-manifesto wrap" aria-labelledby="about-manifesto-title">
+        <div className="about-manifesto-grid">
           <div>
-            <p className="section-kicker eyebrow">{t('研究团队', 'OUR TEAMS')}<span aria-hidden="true">/</span>{t('OUR TEAMS', 'HENGFENG CAPITAL')}</p>
-            <h2 id="research-team-title">{t(<><span>汇聚专业判断，</span><span>形成系统投资能力。</span></>, <><span>Independent expertise.</span><span>Integrated conviction.</span></>)}</h2>
+            <p className="about-kicker">OUR CONVICTION</p>
+            <h2 id="about-manifesto-title">{t('我们不为共识而存在', 'We do not exist to echo consensus')}</h2>
           </div>
-          <p className="team-overview">{t(
-            '恒峰资本汇聚具有全球顶尖院校教育背景的研究人才。全球宏观与量化团队各有专长，将对经济周期、政策与资本流动的深入分析，与数据和模型验证相结合，以独立研究支持组合构建与风险管理。',
-            'Hengfeng Capital brings together researchers educated at leading universities worldwide. Our global macro and quantitative teams combine complementary expertise: in-depth analysis of economic cycles, policy and capital flows, alongside rigorous testing with data and models. Independent research informs portfolio construction and risk management.'
-          )}</p>
-        </header>
-        <div className="team-disciplines">
-          <article className="team-discipline">
-            <p className="team-label">GLOBAL MACRO</p>
-            <h3>{t('全球宏观团队', 'Global Macro Team')}</h3>
-            <p className="team-thesis">{t('理解周期演变，研判跨资产定价。', 'Understanding cycles. Interpreting cross-asset pricing.')}</p>
-            <p className="team-description">{t(
-              '围绕增长、通胀、政策与资本流动，研究主要经济体之间的相互作用，识别市场预期与基本面变化之间的偏差，并评估其对资产配置与组合风险的影响。',
-              'We study the interaction of growth, inflation, policy and capital flows across major economies, identifying gaps between market expectations and changing fundamentals and assessing their implications for asset allocation and portfolio risk.'
-            )}</p>
-            <ul className="team-focus" aria-label={t('宏观研究重点', 'Macro research focus')}>
-              {[t('经济周期', 'Economic cycles'), t('政策与流动性', 'Policy & liquidity'), t('跨资产定价', 'Cross-asset pricing')].map(item => <li key={item}>{item}</li>)}
-            </ul>
-            <Link href={route(locale, 'liquidity')}>{t('相关研究', 'Explore our research')}</Link>
-          </article>
-          <article className="team-discipline">
-            <p className="team-label">QUANTITATIVE RESEARCH</p>
-            <h3>{t('量化研究团队', 'Quantitative Research Team')}</h3>
-            <p className="team-thesis">{t('以严谨验证，推进系统化投资。', 'Rigorous validation. Systematic investing.')}</p>
-            <p className="team-description">{t(
-              '从经济逻辑出发，将投资假设转化为可复现、可检验的研究。通过样本外验证、交易成本分析与组合评估，考察信号的有效性、稳定性及实际应用条件。',
-              'We translate economically grounded investment hypotheses into reproducible, testable research. Out-of-sample validation, trading-cost analysis and portfolio assessment examine the effectiveness, stability and practical application of investment signals.'
-            )}</p>
-            <ul className="team-focus" aria-label={t('量化研究重点', 'Quantitative research focus')}>
-              {[t('权益信号', 'Equity signals'), t('样本外验证', 'Out-of-sample validation'), t('组合评估', 'Portfolio assessment')].map(item => <li key={item}>{item}</li>)}
-            </ul>
-            <Link href={route(locale, 'quant')}>{t('研究框架', 'Explore our framework')}</Link>
-          </article>
-        </div>
-        <div className="team-shared">
-          <div className="team-shared-heading">
-            <p className="team-label">PORTFOLIO CONSTRUCTION &amp; RISK</p>
-            <h3>{t('组合构建与风险管理', 'Portfolio Construction & Risk Management')}</h3>
-          </div>
-          <div>
-            <p className="team-shared-thesis">{t('让研究判断落实于资本配置。', 'Translating research into capital allocation.')}</p>
-            <p className="team-description">{t(
-              '宏观与量化团队共同评估投资机会，结合研究依据的可靠程度、资产相关性与流动性约束确定仓位及风险预算，并通过情景分析与持续复核调整组合。',
-              'Our macro and quantitative teams jointly assess investment opportunities, weighing the reliability of research findings, asset correlations and liquidity constraints when setting position sizes and risk budgets. Scenario analysis and ongoing review inform portfolio adjustments.'
-            )}</p>
-            <Link href={route(locale, 'strategies') + '#risk-management'}>{t('组合评估方法', 'Our portfolio assessment process')}</Link>
+          <div className="about-manifesto-copy">
+            <p>
+              {t(
+                '我们关注财政约束、货币信用、资金条件与资产定价之间的真实传导。宏观研究通过事件驱动的路径分析厘清市场正在定价的前提，产业链一线调研核查毛利边际与供给节奏，量化方法则在不同样本与市场状态下检验研究假设是否稳健。',
+                'We study how fiscal constraints, monetary credibility, funding conditions and industry fundamentals flow into asset prices. Event-driven macro path analysis clarifies what markets are pricing, field supply-chain checks verify margin inflections, and quantitative research tests robustness across market regimes.'
+              )}
+            </p>
+            <p>
+              {t(
+                '研究结论只有能够落实到组合配置，才具有投资价值。我们在建仓前先界定极端情景下的损失路径、流动性深度与对冲成本，采用情景加权仓位而非单边押注，并事先写明足以推翻核心判断的证伪清单。',
+                'Research becomes investable only when translated into portfolio architecture. Before deploying capital, we define stress-scenario loss paths, market depth and hedging costs, favor scenario-weighted sizing over single-path bets, and establish explicit falsification criteria in advance.'
+              )}
+            </p>
+            <p>
+              {t(
+                '我们不把模型输出、历史回测或宏大叙事视为最终答案。持续监测、研究假设与修订记录、决策归因及事后检验，帮助我们在复杂波动中区分短期流动冲击与基本面变化，让研究、组合构建与执行始终遵循一致的纪律。',
+                'We never treat model output, backtests or macro narratives as final answers. Ongoing monitoring, versioned assumption logs, decision attribution and ex-post review keep research, portfolio construction and execution under one discipline.'
+              )}
+            </p>
           </div>
         </div>
-      </div>
-    </section>
-    <section className="section institutional-positioning" aria-labelledby="institutional-edge-title"><div className="wrap">
-      <div className="institutional-positioning-intro"><p className="section-kicker eyebrow">INSTITUTIONAL EDGE</p><h2 className="section-title" id="institutional-edge-title">{t('为复杂市场建立可持续的决策优势', 'A Durable Decision Advantage for Complex Markets')}</h2><p>{t('真正稀缺的不是观点，而是把观点转化为可验证、可执行并可持续迭代的决策能力。恒峰资本将研究、技术与风险纪律连接成一套完整系统，在信息噪声中识别关键变量，在市场变化中保持判断质量。', 'The scarce resource is not an opinion, but the ability to turn insight into decisions that are testable, executable and continuously refined. Hengfeng Capital connects research, technology and risk discipline in one system designed to identify critical variables amid noise and preserve decision quality as markets change.')}</p></div>
-      <div className="institutional-focus">{focus.map(([title, description]) => <article key={title}><h3>{title}</h3><p>{description}</p></article>)}</div>
-      <div className="institutional-positioning-close"><p className="section-kicker eyebrow">{t('合作原则', 'PARTNERSHIP PRINCIPLES')}</p><p className="institutional-positioning-statement">{t('合作始于对研究标准、风险边界与长期目标的共同理解。', 'Our partnerships begin with a shared understanding of research standards, risk limits and long-term objectives.')}</p></div>
-    </div></section>
-    <Next locale={locale} page="strategies"/>
-  </>;
+
+        <div className="about-diptych">
+          <figure className="about-diptych-primary">
+            <div className="about-diptych-frame">
+              <img
+                src="/assets/about-private-boardroom.jpg"
+                alt={t('云层之上的私密合伙人会议室，长条烟熏橡木桌面向澄明高空与远方金融天际线', 'Private partners boardroom high above sunlit clouds and distant financial skyline spires')}
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>PRIVATE INSTITUTIONAL MANDATE</span>
+              <p>{t('以克制的容量管理与深度对话，守护每一份受托资本的长期质量。', 'Deliberate capacity governance and candid dialogue protecting the long-term quality of every mandate.')}</p>
+            </figcaption>
+          </figure>
+
+          <figure className="about-diptych-secondary">
+            <div className="about-diptych-frame">
+              <img
+                src="/assets/about-global-perspective.jpg"
+                alt={t('暮色中挺拔的深色石材与青铜现代金融建筑立面，透出克制的暖色室内光影', 'Minimalist dark limestone and bronze institutional towers rising cleanly into twilight sky')}
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <span>CROSS-CYCLE PERMANENCE</span>
+              <p>{t('穿越周期的制度设计、研究沉淀与风险边界。', 'Institutional architecture and risk discipline built to endure across cycles.')}</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="about-teams-dark" id="research-team" aria-labelledby="research-team-title">
+        <div className="wrap">
+          <header className="about-teams-head">
+            <div>
+              <p className="about-kicker">OUR TEAMS</p>
+              <h2 id="research-team-title">
+                {t(<>汇聚独立的专业判断，<br />约束在同一套风控尺度之下。</>, <>Independent expertise.<br />One shared risk standard.</>)}
+              </h2>
+            </div>
+            <p>
+              {t(
+                '恒峰资本汇聚具备全球顶尖院校与买方背景的研究与工程人才。全球宏观与量化团队各有专长，将对经济周期、政策与资本流动的深入分析，与严格的数据实证和模型验证相结合，以独立研究支持组合构建。',
+                'Hengfeng Capital brings together researchers and engineers from leading global universities and buy-side institutions, uniting macro cycle analysis with rigorous empirical testing and portfolio construction.'
+              )}
+            </p>
+          </header>
+
+          <div className="about-teams-split">
+            <article className="about-team-col">
+              <p className="about-kicker">GLOBAL MACRO</p>
+              <h3>{t('全球宏观团队', 'Global Macro Team')}</h3>
+              <p className="about-team-thesis">{t('理解周期演变，研判跨资产定价。', 'Understanding cycles. Interpreting cross-asset pricing.')}</p>
+              <p className="about-team-desc">
+                {t(
+                  '围绕增长、通胀、财政与货币边界以及跨境资本流动，研究主要经济体之间的相互作用，识别市场预期与基本面变化之间的偏差，并评估其对资产配置与组合风险的传导。',
+                  'We study growth, inflation, fiscal and monetary boundaries, and cross-border capital flows across major economies, identifying gaps between consensus pricing and changing fundamentals.'
+                )}
+              </p>
+              <a className="about-dark-link" href={route(locale, 'macro')}>
+                <span>{t('探索全球宏观框架', 'Explore global macro framework')}</span>
+                <Arrow />
+              </a>
+            </article>
+
+            <article className="about-team-col">
+              <p className="about-kicker">QUANTITATIVE RESEARCH</p>
+              <h3>{t('量化研究团队', 'Quantitative Research Team')}</h3>
+              <p className="about-team-thesis">{t('以严谨验证，推进系统化投资。', 'Rigorous validation. Systematic investing.')}</p>
+              <p className="about-team-desc">
+                {t(
+                  '从经济逻辑与市场微观结构出发，将投资假设转化为可复现、可审计的系统化研究。通过时点数据检验、条件随机对照与真实交易成本核算，评估信号的长期稳健性。',
+                  'We turn economically grounded hypotheses into reproducible, auditable systematic research—testing signals through point-in-time data audits, conditional random controls and realized trading costs.'
+                )}
+              </p>
+              <a className="about-dark-link" href={route(locale, 'quant')}>
+                <span>{t('探索量化权益框架', 'Explore quantitative framework')}</span>
+                <Arrow />
+              </a>
+            </article>
+          </div>
+
+          <div className="about-teams-shared">
+            <div>
+              <p className="about-kicker">PORTFOLIO CONSTRUCTION &amp; RISK</p>
+              <h3>{t('组合构建与风险管理', 'Portfolio Construction & Risk Management')}</h3>
+            </div>
+            <div>
+              <p className="about-team-thesis">{t('让研究判断落实于严苛的资本配置纪律。', 'Translating conviction into disciplined capital allocation.')}</p>
+              <p className="about-team-desc">
+                {t(
+                  '宏观与量化团队共同评估投资机会，结合研究依据的可靠程度、资产相关性、市场深度与对冲成本确定仓位及风险预算，并通过压力情景与持续复核动态调整组合。',
+                  'Our macro and quantitative teams jointly evaluate opportunities, calibrating position sizes and risk budgets against evidence quality, correlations, market depth and hedging costs.'
+                )}
+              </p>
+              <a className="about-dark-link" href={route(locale, 'strategies') + '#risk-management'}>
+                <span>{t('了解组合风险约束', 'Our portfolio risk process')}</span>
+                <Arrow />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-selective" aria-labelledby="about-selective-title">
+        <div className="wrap">
+          <div className="about-selective-head">
+            <div>
+              <p className="about-kicker">SELECTIVE PARTNERSHIPS</p>
+              <h2 id="about-selective-title">
+                {t('资本的属性，决定策略能够走多远。', 'The quality of capital defines how far a strategy can compound.')}
+              </h2>
+            </div>
+            <p>
+              {t(
+                '恒峰资本不以规模扩张为目标，而以长期风险调整后回报质量为唯一标尺。我们主动管理策略容量，只与真正理解研究方法、尊重风控纪律并具备跨周期耐心的长期机构资本建立深度伙伴关系。',
+                'Hengfeng Capital measures success by long-term risk-adjusted return quality rather than asset growth. We manage capacity selectively, partnering only with long-horizon institutional capital aligned on method and risk discipline.'
+              )}
+            </p>
+          </div>
+
+          <div className="about-selective-grid">
+            {partnerStandards.map(([en, title, desc]) => (
+              <article key={en}>
+                <p className="about-kicker">{en}</p>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="about-selective-credo">
+            <blockquote>
+              {t('“我们审慎选择合作伙伴，正如我们审慎配置每一笔资本。”', '“We are as selective about our partners as we are about our investments.”')}
+            </blockquote>
+            <Link href={route(locale, 'contact')}>{t('开启机构对话', 'Initiate an institutional dialogue')}</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-map-band">
+        <div className="wrap">
+          <GlobalResearchMap locale={locale} />
+        </div>
+      </section>
+
+      <Next locale={locale} page="strategies" />
+    </div>
+  );
 }
 
 const coreCapabilities = [
@@ -179,7 +351,7 @@ export function InstitutionalPhilosophy({ locale }) {
   const t = copy(locale);
   return <>
     <PageTitle locale={locale} page="philosophy" subtitle="Investment Philosophy" description={t('以长期视野理解技术变革，以独立研究形成判断，以投资纪律兑现信念。我们相信，AI 与科技创新正在开启值得长期研究的新阶段，资本应始终围绕价值创造与可验证的证据作出选择。', 'A long-term perspective on technological change. Independent research to form judgment. Investment discipline to act with conviction. We believe AI and technological innovation are opening a new phase worthy of sustained research, with capital allocated around value creation and verifiable evidence.')}/>
-    <section className="philosophy-outlook"><div className="wrap"><p className="section-kicker eyebrow">OUR LONG-TERM CONVICTION</p><h2>{t('看见时代的方向，守住判断的尺度。', 'A View of the Future. A Discipline for the Present.')}</h2><div className="philosophy-outlook-body"><p>{t('我们对未来的积极判断，来自对技术进步与生产力的长期关注。AI 的意义，在于它可能重塑知识、计算与决策的成本，并通过基础设施、企业应用和产业升级，改变价值创造的方式。我们相信，这一进程仍处于早期，值得以跨周期的视野持续研究。', 'Our constructive outlook is rooted in a long-standing interest in technological progress and productivity. AI could reshape the economics of knowledge, computation and decision-making, changing how value is created through infrastructure, enterprise adoption and industrial upgrading. We believe this process is still early and warrants research across market cycles.')}</p><p>{t('每个技术时代都会经历预期扩张、资本投入与商业兑现之间的错位。我们的工作，是识别能够把技术优势转化为持续现金流的环节，评估市场为这些前景支付的价格，并让持有期限与证据积累的速度相匹配。长期信念，最终要落实在每一次资本配置的质量上。', 'Every technology cycle involves gaps between expectations, capital investment and commercial delivery. Our work is to identify where technical advantages can become durable cash flows, assess the price markets attach to that potential and align holding horizons with the pace at which evidence emerges. Long-term conviction must be expressed through the quality of each allocation decision.')}</p></div></div></section>
+    <section className="philosophy-outlook"><div className="wrap"><p className="section-kicker eyebrow">OUR LONG-TERM CONVICTION</p><h2>{t('看见时代的方向，守住判断的尺度。', 'A View of the Future. A Discipline for the Present.')}</h2><div className="philosophy-outlook-body"><p>{t('我们对技术进步的长期判断，立足于生产力扩张与核心资产结构的真实变迁。人工智能正在重塑计算、知识工作与产业效率的成本曲线，但产业链内部的风险与回报极不均匀——从重资产算力设施、终端应用到半导体设备与电力等上游支撑环节，资本开支节奏、产能利用率与商业兑现周期各不相同。', 'Our long-term view on technological progress is grounded in productivity growth and how core asset bases compound value. Artificial intelligence is reshaping the economics of compute, knowledge work and industrial efficiency, yet risk and return vary sharply across the value chain—from heavy-asset compute infrastructure and end-user applications to enabling upstream layers such as semiconductor equipment and power.')}</p><p>{t('每一轮产业周期都会经历资本开支前置、毛利率边际切换与估值重定价的反复过程。我们的工作不是追逐最喧嚣的叙事，而是走进产业链一线核查订单、利用率与现金流回收，在宏观风险溢价与估值安全边际之间找到匹配持有期限的价格。长期信念，最终必须经得起证伪检验，并落实在每一次仓位与风控决策的质量上。', 'Every industrial cycle moves through front-loaded capex, gross-margin inflections and valuation resets. Our job is not to chase the loudest narrative, but to verify orders, utilization and cash-flow payback on the ground—matching holding horizons to valuation discipline and equity risk premia. Long-term conviction endures only when paired with falsifiable research and rigorous risk execution.')}</p></div></div></section>
     <InvestmentPrinciples locale={locale}/>
     <ResearchSelection locale={locale}/>
     <Next locale={locale} page="contact"/>

@@ -18,13 +18,13 @@ export function HomeCulture({ locale }) {
     return () => { observer.disconnect(); document.removeEventListener('visibilitychange', update); preference.removeEventListener('change', update); };
   }, []);
   const values = zh ? [
-    ['独立而开放', '让判断经得起不同视角的检验。', '鼓励提出不同意见，认真倾听反对的理由。以事实和充分讨论形成共识，也为修正判断保留空间。'],
-    ['坦诚且尊重', '让专业分歧成为共同进步的起点。', '讨论围绕问题与依据展开，尊重每个人的专业贡献。清晰表达观点，也坦诚说明尚未解决的问题。'],
-    ['认真对待承诺', '以持续的行动，回应长久的信任。', '明确合作中的职责与边界，对重要事项及时沟通。把对他人的承诺落实到日常工作，并对结果负责。'],
+    ['独立而清醒', '不被共识与口号牵引，让判断经得起反方检验。', '资本市场没有永远正确的预测。我们鼓励基于一手数据与微观细节提出异议，在充分讨论中辨识假设最脆弱的环节，并为修正判断保留空间。'],
+    ['克制且坦诚', '避免短视急躁，把复盘当作日常研究的一部分。', '急躁容易催生追涨杀跌与侥幸推演。讨论围绕事实、数据口径与证伪条件展开，坦诚面对失误与尚未解决的问题，让证据而非层级决定权重。'],
+    ['纪律与同行', '守住风险边界，以持续行动回应长期信任。', '明确合作中的职责与风险尺度，把对投资纪律与合作伙伴的承诺落实到每一次研究、仓位配置与事后复核之中。'],
   ] : [
-    ['Independent. Open-minded.', 'Sound judgment welcomes a different perspective.', 'We encourage dissent and listen to the reasoning behind it. Facts and thoughtful debate build understanding, with room to revise our views.'],
-    ['Candid. Respectful.', 'Professional disagreement can move us forward.', 'We focus discussion on the question and the evidence, respecting each person’s contribution. We express our views clearly and acknowledge what remains unresolved.'],
-    ['Accountable. Committed.', 'Lasting trust is earned through consistent action.', 'We define responsibilities and boundaries, communicate important developments and follow through on our commitments in everyday work.'],
+    ['Independent. Clear-eyed.', 'Sound judgment withstands counter-evidence and ignores slogans.', 'No one forecasts markets without error. We encourage dissent grounded in primary data and field checks, testing where consensus is most fragile and leaving room to revise.'],
+    ['Measured. Candid.', 'Reject short-term impatience; treat review as core research.', 'Impatience invites chasing momentum and confirmation bias. Debate centers on facts, definitions and falsification triggers, acknowledging mistakes openly so evidence carries the weight.'],
+    ['Disciplined. Aligned.', 'Respect risk boundaries and earn trust through delivery.', 'Clear responsibilities and risk limits keep our commitments to investment discipline and long-term partners consistent across every research, sizing and review decision.'],
   ];
   return <section ref={section} id="home-culture" className={`home-culture${moving ? ' is-moving' : ''}`} aria-labelledby="home-culture-title">
     <div className="wrap">

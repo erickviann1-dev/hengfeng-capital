@@ -1,3 +1,26 @@
+import { researchPerspectives } from './investmentPerspective.js';
+
+const reservePurchases = {
+  href: 'https://www.newyorkfed.org/markets/opolicy/operating_policy_251210a',
+  zh: '纽约联储 · 准备金管理购买操作',
+  en: 'New York Fed · Reserve Management Purchases',
+};
+const treasuryYields = {
+  href: 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&type=daily_treasury_yield_curve',
+  zh: '美国财政部 · 2026 年每日国债平价收益率',
+  en: 'U.S. Treasury · 2026 Daily Treasury Par Yield Curve Rates',
+};
+const aprilFixing = {
+  href: 'https://price.mofcom.gov.cn/article/yjzx/hyzx/hs/202604/64585.html',
+  zh: '商务部转载交易中心公告 · 4 月 24 日中间价',
+  en: 'China Ministry of Commerce · CFETS Fixing for 24 April',
+};
+const octoberFixing = {
+  href: 'https://www.chinamoney.com.cn/chinese/ccprnoticecontent/index.html?searchDate=2026-10-22',
+  zh: '中国外汇交易中心 · 10 月 22 日中间价',
+  en: 'CFETS · Central Parity Announcement for 22 October',
+};
+
 export const researchPaths = {
   macro: 'research/global-macro',
   quant: 'research/quantitative-equity',
@@ -5,44 +28,56 @@ export const researchPaths = {
 };
 
 export const researchArticles = {
-  macro: {
-    parent: 'strategies', category: 'GLOBAL MACRO / RATES & FX', image: 'city-dusk.webp', related: 'quant',
-    title: { zh: '宏观与汇率研究', en: 'Macro & FX Research' },
-    subtitle: 'Macro & FX Research',
-    thesis: { zh: ['在政策分歧中，', '辨识相对价值。'], en: ['Policy divergence.', 'Relative value.'] },
-    intro: { zh: '研究中美货币政策、利率结构与汇率定价的联动，关注资金成本、对冲条件与政策约束对跨市场机会的影响。', en: 'Research into the interplay of US–China monetary policy, interest-rate structures and currency pricing, with a focus on the funding, hedging and policy conditions that shape cross-market opportunities.' },
-    focus: [
-      { zh: '利差与融资', en: 'Rates & Funding', text: { zh: '从利率曲线与融资条件观察跨币种收益结构，区分名义利差与实际持有成本。', en: 'Examine cross-currency return structures through interest-rate curves and funding conditions, distinguishing headline differentials from the cost of holding a position.' } },
-      { zh: '汇率与对冲', en: 'Currencies & Hedging', text: { zh: '关注即期汇率、远期定价与对冲成本之间的联系，审视价格偏离在交易约束下的投资含义。', en: 'Assess the relationship between spot exchange rates, forward pricing and hedging costs, interpreting price dislocations in the context of implementation constraints.' } },
-      { zh: '政策与流动性', en: 'Policy & Liquidity', text: { zh: '结合政策取向、在岸与离岸资金条件，研究资本流动与跨市场定价的边界。', en: 'Consider policy direction and onshore–offshore funding conditions when assessing capital flows and the boundaries of cross-market pricing.' } },
-    ],
-    perspective: { zh: '相对价值取决于收益结构能否经受融资、对冲与政策变化的共同检验。将成本、流动性与情景风险纳入同一判断，是研究转化为投资决策的前提。', en: 'Relative value depends on whether a return structure withstands changes in funding, hedging and policy. Costs, liquidity and scenario risks belong in the same assessment before research can inform an investment decision.' },
-  },
-  quant: {
-    parent: 'strategies', category: 'SYSTEMATIC / EQUITY', image: 'deer-study.webp', related: 'macro',
-    title: { zh: '量化权益研究', en: 'Quantitative Equity Research' },
-    subtitle: 'Quantitative Equity Research',
-    thesis: { zh: ['让研究逻辑，', '经受市场检验。'], en: ['Research conviction.', 'Market scrutiny.'] },
-    intro: { zh: '聚焦权益市场的信号结构、市场状态与投资期限，以历史对照和持续验证审视研究结论，关注证据的稳定性与策略的适用边界。', en: 'A focus on equity signals, market regimes and investment horizons. Historical comparisons and continuing validation inform an assessment of the stability of evidence and the limits of a strategy.' },
-    focus: [
-      { zh: '市场状态', en: 'Market Regimes', text: { zh: '区分不同市场环境中的信号特征，关注趋势、波动与市场结构变化对研究结论的影响。', en: 'Distinguish signal characteristics across market environments, considering how trends, volatility and changes in market structure affect research conclusions.' } },
-      { zh: '信号验证', en: 'Signal Validation', text: { zh: '结合样本外检验、随机对照与版本管理，持续检验信号的稳定性，减少对单一历史区间的依赖。', en: 'Use out-of-sample evaluation, randomized comparisons and version control to assess signal stability and reduce reliance on any single historical period.' } },
-      { zh: '期限与执行', en: 'Horizon & Implementation', text: { zh: '将持有期限、交易成本与组合风险纳入评估，审视研究信号在实际执行条件下的有效性。', en: 'Evaluate holding periods, transaction costs and portfolio risk together, examining whether research signals remain meaningful under implementation constraints.' } },
-    ],
-    perspective: { zh: '量化研究的价值，在于区分可重复的信号与特定行情下的偶然表现。市场状态、持有期限与执行条件，共同决定历史证据如何进入投资判断。', en: 'The value of quantitative research lies in distinguishing repeatable signals from outcomes specific to a particular market episode. Regime, investment horizon and implementation conditions determine how historical evidence informs judgment.' },
-  },
+  macro: researchPerspectives.macro,
+  quant: researchPerspectives.quant,
   liquidity: {
-    parent: 'philosophy', category: 'MACRO PERSPECTIVE / RESEARCH SUMMARY', related: 'macro',
+    parent: 'philosophy', category: 'MACRO PERSPECTIVE / MARKET RECORD', related: 'macro',
+    type: { zh: '市场判断记录', en: 'Market Judgment Record' },
+    topic: { zh: '宏观研究', en: 'Macro Research' },
+    summary: { zh: '美联储资产负债表、美元资金条件与人民币资产定价。', en: 'The Federal Reserve balance sheet, dollar funding conditions and RMB asset pricing.' },
     title: { zh: '美元流动性与人民币资产', en: 'Dollar Liquidity & RMB Assets' },
     subtitle: 'Dollar Liquidity & RMB Assets',
-    thesis: { zh: ['穿透政策表象，', '审视流动性传导。'], en: ['Beyond policy signals.', 'The liquidity transmission.'] },
-    intro: { zh: '从美联储资产负债表、美元流动性与中国政策响应的联系出发，研究人民币资产定价的外部条件与潜在变化路径。', en: 'A research perspective on the links between the Federal Reserve balance sheet, dollar liquidity and China’s policy response, and their implications for the conditions surrounding RMB asset pricing.' },
+    intro: { zh: '本文回顾 2026 年 4 月关于美元流动性与人民币资产的研究观点，重点跟踪美联储准备金管理、美债收益率曲线及人民币汇率中间价的变化，并结合后续公开数据评估相关判断。', en: 'This review revisits our April 2026 research on dollar liquidity and RMB assets. It tracks developments in Federal Reserve reserve management, the U.S. Treasury yield curve and the renminbi central parity rate, assessing our views against subsequently published data.' },
     focus: [
-      { zh: '资产负债表约束', en: 'Balance-Sheet Constraints', text: { zh: '关注货币政策取向与资产负债表调整之间的张力，审视美元流动性的供给条件。', en: 'Examine the tension between monetary-policy direction and balance-sheet adjustment, with attention to the conditions governing dollar liquidity.' } },
-      { zh: '跨市场传导', en: 'Cross-Market Transmission', text: { zh: '将美元资金条件与中国政策响应结合，研究汇率、流动性和人民币资产定价之间的联系。', en: 'Consider dollar funding conditions alongside China’s policy response to study the relationship between currencies, liquidity and RMB asset pricing.' } },
-      { zh: '路径与反证', en: 'Paths & Counter-Evidence', text: { zh: '重视政策路径的依赖性，设置不同情景，持续审视可能改变或推翻研究判断的条件。', en: 'Respect path dependence in policy, consider alternative scenarios and reassess the conditions that could alter or invalidate a research view.' } },
+      { zh: '准备金管理是已知约束', en: 'Reserve Management Was an Existing Constraint', sources: [reservePurchases], text: { zh: '4 月的研究判断，快速缩表会受到银行准备金和回购市场流动性的约束。纽约联储在 2025 年 12 月已宣布通过短期国债购买维持充足准备金。这项政策在判断形成前已经公开，应作为分析起点。未来若能在准备金充足、回购融资平稳的条件下持续加速缩表，就需要重新评估这一约束的强度。', en: 'The April research identified bank reserves and repo liquidity as constraints on rapid balance-sheet runoff. In December 2025, the New York Fed had already announced purchases of short-dated Treasuries to maintain ample reserves. That policy was part of the starting information set. Sustained faster runoff alongside ample reserves and stable repo funding would warrant reassessing the strength of this constraint.' } },
+      { zh: '长端收益率上升，曲线并未同步变陡', en: 'Long Yields Rose as the Curve Flattened', sources: [treasuryYields], text: { zh: '美国财政部的平价收益率显示，30 年期美债从 4 月 24 日的 4.91% 升至 10 月 1 日的 5.61%，10 月 30 日回落至 5.31%。同期 2 年期收益率从 3.78% 升至 4.78%，月底为 4.56%。4 月 24 日至 10 月 1 日，30 年与 2 年期利差由 113 个基点收窄至 83 个基点。长端收益率上行与久期风险判断一致，曲线变平和月底回落则显示，区间内的变化涉及多个期限，也无法仅凭这一组报价归因于缩表。', en: 'U.S. Treasury par yields show the 30-year rate rising from 4.91% on 24 April to 5.61% on 1 October, then easing to 5.31% on 30 October. The two-year rate moved from 3.78% to 4.78% and ended October at 4.56%. The 30-year minus two-year spread narrowed from 113 to 83 basis points between 24 April and 1 October. The rise in long yields was consistent with the duration-risk thesis. The flatter curve and late-October retracement show that the adjustment spanned maturities, and these quotes alone cannot identify runoff as the cause.' } },
+      { zh: '人民币走强，套息结果仍需单独核算', en: 'The Renminbi Strengthened, but Carry Requires a Separate Calculation', sources: [aprilFixing, octoberFixing], text: { zh: '以相同的美元兑人民币中间价口径比较，4 月 24 日为 6.8674，10 月 22 日为 6.7195，美元对人民币下跌约 2.15%。这说明汇率足以影响未完全对冲的头寸。要判断套息能否覆盖汇兑变化，仍需同一持有期内的离岸融资成本、远期点差、实际对冲比例和债券价格变化。中间价用于衡量汇率方向，离岸交易盈亏需要用实际可成交价格核算。', en: 'On the same USD/CNY central parity basis, the fixing moved from 6.8674 on 24 April to 6.7195 on 22 October, a roughly 2.15% decline in the dollar against the renminbi. A move of this size can matter for an incompletely hedged position. Evaluating whether carry offset the currency move requires offshore funding costs, forward points, the hedge ratio and bond-price changes over the same holding period. The fixing measures currency direction, while offshore trade results require executable prices.' } },
     ],
-    perspective: { zh: '研究关注政策约束如何改变资产定价的条件。判断应随证据更新，潜在机会始终与流动性、执行条件及风险边界一并审视。', en: 'The research examines how policy constraints change the conditions of asset pricing. Views evolve with the evidence; potential opportunities are assessed alongside liquidity, implementation conditions and risk limits.' },
-    citation: { title: 'Warsh’s Quantitative-Tightening Dilemma and the Structural Opportunity in RMB Assets', author: 'Erick Wei', year: '2026', url: 'https://ssrn.com/abstract=6645380' },
+    perspective: { zh: '这段历史提供了长端利率上行和人民币走强的方向性证据，快速缩表情景及套息策略盈亏仍缺少足够证据。后续可分别跟踪银行准备金与回购利率、收益率曲线，以及与持有期限匹配的离岸对冲成本。以上为公开市场观察，仅供研究交流。', en: 'The period provides directional evidence of higher long yields and a stronger renminbi. It leaves the rapid-runoff scenario and the profitability of any carry strategy unresolved. Follow-up research can track reserve balances and repo rates, the Treasury curve, and offshore hedging costs matched to the holding period. This review uses public market observations for research discussion.' },
+    judgmentRecord: {
+      title: { zh: '市场判断记录', en: 'A Record of Market Judgment' },
+      intro: { zh: '以下判断形成于 2026 年 4 月 24 日，结合截至 10 月的公开数据复盘，并区分已观察到的变化和仍待验证的假设。', en: 'These views were formed on 24 April 2026 and reviewed against public data through October. The review distinguishes observed developments from hypotheses that remain untested.' },
+      note: { zh: '市场观察更新至2026年10月。记录反映方向判断与研究复盘，不代表对价格、时点或未来收益的保证。', en: 'Market observations updated through October 2026. This record reflects directional judgment and research review; it is not a guarantee of price, timing or future returns.' },
+      items: [
+        {
+          date: { zh: '2026年4月', en: 'APRIL 2026' },
+          title: { zh: '缩表不会脱离流动性约束', en: 'Balance-sheet reduction would remain liquidity-constrained' },
+          sources: [reservePurchases],
+          view: { zh: '当时判断：激进缩表将受到美债承接、长端收益率、银行体系韧性与回购市场流动性的共同约束，政策更可能走向审慎、分阶段的调整。', en: 'View at the time: aggressive quantitative tightening would be constrained by Treasury absorption, long-term yields, banking-system resilience and repo-market liquidity, favouring a cautious and staged path.' },
+          outcome: { zh: '后续观察：纽约联储在 2025 年 12 月已公布通过购买短期国债维持充足准备金的操作安排。该安排在 4 月判断之前已经公开，属于研究起点。快速缩表能否在准备金充足、回购融资平稳的条件下持续，仍有待观察。', en: 'Subsequent observations: in December 2025, the New York Fed announced purchases of short-dated Treasuries to maintain ample reserves. The arrangement predated the April view and belongs to its starting information set. Whether rapid runoff could persist alongside ample reserves and stable repo funding remains open.' },
+        },
+        {
+          date: { zh: '2026年4月', en: 'APRIL 2026' },
+          title: { zh: '表面利差不等于无风险套利', en: 'A headline spread was not a risk-free arbitrage' },
+          sources: [aprilFixing, octoberFixing],
+          view: { zh: '当时判断：离岸人民币融资与中短期美债之间的名义利差，需要结合实际持有期、对冲成本和汇率变动评估。人民币走强可能压低未充分对冲头寸的回报。', en: 'View at the time: the headline spread between offshore RMB funding and short- to intermediate-term Treasuries needs to be evaluated alongside the holding period, hedging costs and currency moves. A stronger renminbi could reduce the return of an incompletely hedged position.' },
+          outcome: { zh: '后续观察：美元兑人民币中间价由 4 月 24 日的 6.8674 降至 10 月 22 日的 6.7195，降幅约 2.15%。这说明汇率变动值得计入评估。实际套息盈亏仍取决于同期离岸融资、远期对冲和债券价格。', en: 'Subsequent observations: the USD/CNY fixing fell about 2.15%, from 6.8674 on 24 April to 6.7195 on 22 October. This illustrates the relevance of currency movements. The result of a carry trade still depends on offshore funding, forward hedging and bond prices over the same period.' },
+        },
+        {
+          date: { zh: '2026年4月', en: 'APRIL 2026' },
+          title: { zh: '人民币升值更可能持续而受控', en: 'RMB appreciation was more likely to persist at a managed pace' },
+          sources: [aprilFixing, octoberFixing],
+          view: { zh: '当时判断：人民币对美元仍有持续升值压力，但路径会受到出口、就业与金融稳定目标管理，不会简单复制广场协议后日元的快速重估。', en: 'View at the time: appreciation pressure on the RMB would persist, but the path would be managed around exports, employment and financial stability rather than replicate the yen’s rapid post-Plaza revaluation.' },
+          outcome: { zh: '后续观察：美元兑人民币中间价由 4 月 24 日的 6.8674 降至 10 月 22 日的 6.7195，期间人民币总体走强。两个观测点支持方向判断，对升值节奏与政策成因仍需结合完整序列和更多证据。', en: 'Subsequent observations: the USD/CNY fixing moved from 6.8674 on 24 April to 6.7195 on 22 October, consistent with a stronger renminbi over the period. These endpoints support the directional view. Assessing the pace and policy drivers requires the full time series and further evidence.' },
+        },
+        {
+          date: { zh: '2026年4月', en: 'APRIL 2026' },
+          title: { zh: '长久期美债的风险分布偏向下行', en: 'Long-duration Treasuries carried asymmetric downside risk' },
+          sources: [treasuryYields],
+          view: { zh: '当时判断：无论激进缩表带来供给与期限溢价压力，还是政策反转抬升通胀预期，20年以上美债都可能承受长端收益率上行带来的资本损失。', en: 'View at the time: whether aggressive tightening raised supply and term-premium pressure or a policy reversal lifted inflation expectations, Treasuries beyond 20 years were exposed to capital losses from higher long-end yields.' },
+          outcome: { zh: '后续观察：美国 30 年期国债平价收益率由 4 月 24 日的 4.91% 升至 10 月 1 日的 5.61%，10 月 30 日回落至 5.31%。区间内的长端利率上行与久期风险判断一致，月底回落也说明观测日期会影响结论。', en: 'Subsequent observations: the 30-year U.S. Treasury par yield rose from 4.91% on 24 April to 5.61% on 1 October, then eased to 5.31% on 30 October. The rise was consistent with the duration-risk thesis, and the retracement illustrates how the observation date affects the assessment.' },
+        },
+      ],
+    },
   },
 };

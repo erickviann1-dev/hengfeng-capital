@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('C:/Users/魏来/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const origin = process.argv[2] || 'http://127.0.0.1:4175';
+const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const errors = [];
+desktop.on('pageerror', error => errors.push(String(error)));
+desktop.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+await desktop.goto(`${origin}/zh/about/`, { waitUntil: 'networkidle' });
+await desktop.getByRole('button', { name: /关于我们/ }).click();
+assert.equal(await desktop.locator('#mega-menu-about .mega-column').count(), 4);
+assert.equal(await desktop.locator('#mega-menu-about .mega-description').count(), 4);
+assert.equal(await desktop.locator('#mega-menu-about').isVisible(), true);
+assert.equal(await desktop.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+await desktop.screenshot({ path: 'design/institutional-directory-desktop.png' });
+await desktop.getByRole('button', { name: /关于我们/ }).click();
+assert.equal(await desktop.locator('.footer-directory').count(), 3);
+assert.deepEqual(await desktop.locator('.footer-directory .footer-links a').evaluateAll(links => links.map(link => link.textContent.trim())), ['机构概览','投资理念','责任投资','联系我们','策略概览','全球宏观','量化权益','组合与风险','精选研究','宏观与汇率','量化权益研究','美元流动性']);
+
+const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
+await mobile.goto(`${origin}/zh/about/`, { waitUntil: 'networkidle' });
+await mobile.getByRole('button', { name: '打开菜单' }).click();
+await mobile.getByRole('button', { name: /关于我们/ }).click();
+assert.equal(await mobile.locator('#mega-menu-about .mega-column').count(), 4);
+assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+await mobile.screenshot({ path: 'design/institutional-directory-mobile.png', fullPage: false });
+assert.deepEqual(errors, []);
+await browser.close();
+console.log(JSON.stringify({ passed: true, checks: ['four-column desktop directory','descriptive navigation','expanded footer directory','mobile accordion','no overflow'] }));

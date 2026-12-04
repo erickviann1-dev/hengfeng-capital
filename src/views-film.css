@@ -1,0 +1,15 @@
+.views-heading.views-heading--film{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(620px,82svh,900px);padding:0;margin-bottom:55px;background:#343b35;color:#f6f3e9}
+.views-heading--film .views-heading-copy{position:relative;z-index:2;padding-block:166px 90px}
+.views-heading.views-heading--film::after{content:'';position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(21,28,25,.85) 0%,rgba(21,28,25,.78) 45%,rgba(21,28,25,.42) 78%,rgba(21,28,25,.28) 100%)}
+.views-heading.views-heading--film .breadcrumbs,.views-heading.views-heading--film .breadcrumbs a{color:#e0e0d5}
+.views-heading.views-heading--film .eyebrow{color:#d4c4a0;margin-bottom:24px}
+.views-heading.views-heading--film h1{color:#f6f3e9;max-width:850px;margin-bottom:29px}
+.views-heading.views-heading--film .views-intro{color:#f0eee5}
+.views-heading.views-heading--film .views-description{color:#e0e0d5;max-width:620px}
+.views-film{position:absolute;z-index:0;inset:0;isolation:isolate;overflow:hidden;width:100%;height:100%;pointer-events:none}
+.views-film-poster,.views-film-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.views-film-video{opacity:0;visibility:hidden;transition:opacity .6s ease}
+.views-film.is-playing .views-film-video{opacity:1;visibility:visible}
+.views-film-video::-webkit-media-controls,.views-film-video::-webkit-media-controls-start-playback-button,.views-film-video::-webkit-media-controls-overlay-play-button{display:none!important;opacity:0!important;-webkit-appearance:none}
+@media(max-width:700px){.views-heading.views-heading--film{min-height:720px;min-height:100svh;margin-bottom:36px}.views-heading--film .views-heading-copy{padding-block:145px 80px}.views-heading.views-heading--film::after{background:linear-gradient(90deg,rgba(21,28,25,.84),rgba(21,28,25,.72)),linear-gradient(0deg,rgba(21,28,25,.12),transparent 65%)}.views-heading.views-heading--film .breadcrumbs{margin-bottom:50px}.views-heading.views-heading--film h1{font-size:clamp(42px,11.5vw,65px)}.views-heading.views-heading--film .views-description{max-width:310px;line-height:2}}
+@media(prefers-reduced-motion:reduce){.views-film-video{transition:none}}

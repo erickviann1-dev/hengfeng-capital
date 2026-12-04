@@ -15,7 +15,7 @@
 .about-story .text-link{margin-top:26px}
 .about-story .note{max-width:390px;font-size:10px!important;margin-top:23px}
 
-.home-principles{position:relative;isolation:isolate;background:#111111;color:white;overflow:hidden;filter:grayscale(1)}
+.home-principles{position:relative;isolation:isolate;background:#111111;color:white;overflow:hidden}
 .principles-photo{position:absolute;inset:140px 0 0;width:100%;height:calc(100% - 140px);object-fit:cover;object-position:center 20%;z-index:-3;filter:grayscale(1)}
 .principles-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#111111 0%,#111111 20%,#11111150 37%,#11111110 48%,#111111e6 78%,#111111 100%)}
 .principles-foreground{padding-top:68px;padding-bottom:65px}
@@ -29,7 +29,6 @@
 .home-principles .pillar:first-child{padding-left:0}
 .home-principles .pillar:last-child{padding-right:0}
 .home-principles .pillar-top{margin-bottom:21px}
-.home-principles .pillar-number{color:#c9c9c9;font-size:19px}
 .home-principles .line-icon{width:33px;height:33px;stroke:#c0c0c0}
 .home-principles .pillar h3{font-size:25px}
 .home-principles .pillar .english{color:#e0e0e0;font-size:21px;margin:8px 0 17px}

@@ -5,3 +5,13 @@ dist/
 *.zip
 .qa-browser/
 .tools/
+.local-data/
+.openai/
+design/
+performance/
+performance-preview/
+reporting/
+preview-*.log
+pexels-trading.html
+打开优化预览.cmd
+本地优化版.url
