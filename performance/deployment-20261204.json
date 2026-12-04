@@ -15,6 +15,10 @@
     {
       "id": "47178841956",
       "status": "success"
+    },
+    {
+      "id": "47180837313",
+      "status": "success"
     }
   ],
   "entryBytes": 4278,
@@ -46,5 +50,7 @@
     "videoHeight": 1080,
     "readyState": 4,
     "paused": false
-  }
+  },
+  "latestDeploymentRun": "47180837313",
+  "liveRechecked": true
 }

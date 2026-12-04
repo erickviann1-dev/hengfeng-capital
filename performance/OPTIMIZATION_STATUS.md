@@ -100,7 +100,7 @@
 - 线上验收发现桌面弱网误用竖屏视频，已去掉按网速和粗指针选择竖屏的条件，仅窄屏使用竖屏。修正提交：`802adf9`，[Pages任务149](https://github.com/erickviann1-dev/hengfeng-capital/actions/runs/47178841956)成功。
 - 为消除旧缓存，已发布新入口 `hf-site-YOIGAPTU.js` 和视频模块 `hf-media-DLFTWPB7.js`，资源提交 `59e0cd2`；只更新实际有视频的5个页面（根首页、中英文首页、中英文观点列表）。其它页面保持已发布的轻量入口。
 - 已在桌面宽1228像素的官网首页复验：实际加载新入口，视频源为 `hengfeng-desktop-loop-v4.mp4`，1920×1080，readyState=4，paused=false，正常播放。
-- 资源版本更新的最后页面提交为 `a57a1fd`，最终Pages任务155。
+- 资源版本更新的最后页面提交为 `a57a1fd`，[最终Pages任务155](https://github.com/erickviann1-dev/hengfeng-capital/actions/runs/47180837313)已成功，官网再次复核正常。
 - 已在真实官网确认 `data-performance-version=technical-20261204`，加载轻量入口及 `hf-styles-f2367dedecfc.css`，首页使用84,764字节中文字体子集。
 - 已确认首页图片实际选用1600像素版本，中文字体加载完成；中文及英文正文、翻译链接、导航菜单、隐私弹窗、联系页字段、三个策略切换均正常，已检查页面未见脚本错误。联系表单未实际发送测试资料。
 - 35个页面发布前逐项核对正文、导航、页脚及标题、描述、canonical和结构化数据，未改变已发布内容。`verify_technical.py`检查通过。
