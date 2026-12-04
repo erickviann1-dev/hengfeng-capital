@@ -1,20 +1,55 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CAREER_ROLES } from './careersData';
 
+const MAX_CV_BYTES = 10 * 1024 * 1024; // 10 MB
+
 export function ContactForm({ locale }) {
   const t = (zh, en) => (locale === 'zh' ? zh : en);
   const [status, setStatus] = useState('idle');
   const [error, setError] = useState('');
   const [topic, setTopic] = useState('');
-  const [role, setRole] = useState('general');
-  const [stage, setStage] = useState('experienced');
-  const [locationPref, setLocationPref] = useState('flexible');
-  const [org, setOrg] = useState('');
-  const [profileUrl, setProfileUrl] = useState('');
+  const [role, setRole] = useState(CAREER_ROLES[0].id);
+  const [stage, setStage] = useState('fulltime');
+  const [locationPref, setLocationPref] = useState('beijing');
+  const [school, setSchool] = useState('');
+  const [degree, setDegree] = useState('master');
+  const [cvFile, setCvFile] = useState(null);
+  const [cvError, setCvError] = useState('');
+  const [submittedSummary, setSubmittedSummary] = useState(null);
+
+  const fileInputRef = useRef(null);
+  const requestId = useRef(null);
+  const pending = useRef(false);
+  const isCareers = topic === 'careers';
 
   const topicLabels = locale === 'zh'
-    ? { institutional: '机构合作与研究交流', careers: '人才加入（投研 · 量化 · 工程）', other: '媒体及其他事项' }
-    : { institutional: 'Institutional & research enquiries', careers: 'Careers: Research · Quant · Engineering', other: 'Media & other enquiries' };
+    ? { institutional: '机构合作与研究交流', careers: '人才加入（投研 · 量化）', other: '媒体及其他事项' }
+    : { institutional: 'Institutional & research enquiries', careers: 'Careers: Research & Quantitative', other: 'Media & other enquiries' };
+
+  const stageOptions = [
+    ['fulltime', t('全职', 'Full-Time')],
+    ['intern', t('实习生', 'Internship')],
+  ];
+
+  const locationOptions = [
+    ['beijing', t('北京', 'Beijing')],
+    ['hongkong', t('香港', 'Hong Kong')],
+    ['newyork', t('纽约（美国）', 'New York (US)')],
+  ];
+
+  const degreeOptions = [
+    ['phd', t('博士（PhD）', 'PhD / Doctorate')],
+    ['master', t('硕士（Master）', 'Master’s Degree')],
+    ['bachelor', t('本科（Bachelor）', 'Bachelor’s Degree')],
+    ['other', t('其他', 'Other')],
+  ];
+
+  const syncRoleDefaults = roleId => {
+    const found = CAREER_ROLES.find(r => r.id === roleId);
+    if (!found) return;
+    if (!found.tracks.includes(stage)) setStage(found.tracks[0]);
+    if (!found.locations.includes(locationPref)) setLocationPref(found.locations[0]);
+  };
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -23,43 +58,77 @@ export function ContactForm({ locale }) {
     const trackParam = params.get('track');
     if (['careers', 'institutional', 'other'].includes(topicParam)) setTopic(topicParam);
     if (roleParam && CAREER_ROLES.some(r => r.id === roleParam)) {
+      const matched = CAREER_ROLES.find(r => r.id === roleParam);
       setTopic('careers');
-      setRole(roleParam);
-      if (roleParam === 'research-intern') setStage('intern');
+      setRole(matched.id);
+      setStage(matched.tracks[0]);
+      setLocationPref(matched.locations[0]);
     } else if (trackParam) {
-      const trackToRole = { macro: 'global-macro', quant: 'quant-equity', engineering: 'research-systems-engineer' };
-      if (trackToRole[trackParam]) setRole(trackToRole[trackParam]);
+      const trackToRole = { macro: 'global-macro', quant: 'quant-researcher', fundamental: 'fundamental-analyst', equity: 'equity-analyst' };
+      const mapped = trackToRole[trackParam];
+      if (mapped) {
+        const matched = CAREER_ROLES.find(r => r.id === mapped);
+        if (matched) {
+          setRole(matched.id);
+          setStage(matched.tracks[0]);
+          setLocationPref(matched.locations[0]);
+        }
+      }
     }
   }, []);
 
-  const requestId = useRef(null);
-  const pending = useRef(false);
-  const isCareers = topic === 'careers';
+  const handleRoleChange = nextRole => {
+    setRole(nextRole);
+    syncRoleDefaults(nextRole);
+  };
 
-  const stageOptions = [
-    ['experienced', t('全职 · 社招', 'Full-Time · Experienced')],
-    ['newgrad', t('全职 · 应届校招', 'Full-Time · New Grad')],
-    ['intern', t('实习生', 'Internship')],
-    ['dialogue', t('长期研究交流', 'Long-Term Dialogue')],
-  ];
+  const handleCvChange = event => {
+    const file = event.target.files?.[0];
+    setCvError('');
+    if (!file) {
+      setCvFile(null);
+      return;
+    }
+    const ext = file.name.toLowerCase().split('.').pop();
+    if (!['pdf', 'doc', 'docx'].includes(ext)) {
+      setCvError(t('请上传 PDF、DOC 或 DOCX 格式的简历文件。', 'Please attach a PDF, DOC or DOCX resume file.'));
+      event.target.value = '';
+      setCvFile(null);
+      return;
+    }
+    if (file.size > MAX_CV_BYTES) {
+      setCvError(t('简历文件大小请控制在 10 MB 以内。', 'Resume file size must be under 10 MB.'));
+      event.target.value = '';
+      setCvFile(null);
+      return;
+    }
+    setCvFile(file);
+  };
 
-  const locationOptions = [
-    ['flexible', t('北京 / 香港 / 纽约（灵活）', 'Flexible (Beijing / Hong Kong / New York)')],
-    ['beijing', t('北京', 'Beijing')],
-    ['hongkong', t('香港', 'Hong Kong')],
-    ['newyork', t('纽约', 'New York')],
-  ];
+  const clearCv = () => {
+    setCvFile(null);
+    setCvError('');
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
+  const formatFileSize = bytes => {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  };
 
   const buildPrefix = () => {
     if (!topic) return '';
     if (!isCareers) return `[${t('联络事由', 'Topic')}: ${topicLabels[topic]}]\n`;
     const roleObj = CAREER_ROLES.find(r => r.id === role);
-    const roleLabel = roleObj ? roleObj.title[locale] : t('开放性综合评估', 'General Consideration');
+    const roleLabel = roleObj ? roleObj.title[locale] : t('开放性投递', 'General Application');
     const stageLabel = stageOptions.find(([v]) => v === stage)?.[1] || stage;
     const locLabel = locationOptions.find(([v]) => v === locationPref)?.[1] || locationPref;
-    const parts = [t('人才加入', 'Careers'), roleLabel, stageLabel, locLabel];
-    if (org.trim()) parts.push(org.trim());
-    if (profileUrl.trim()) parts.push(profileUrl.trim());
+    const degreeLabel = degreeOptions.find(([v]) => v === degree)?.[1] || degree;
+    const parts = [t('人才投递', 'Careers'), roleLabel, stageLabel, locLabel];
+    if (school.trim()) parts.push(`${t('学校', 'School')}: ${school.trim()}`);
+    if (degreeLabel) parts.push(`${t('学历', 'Degree')}: ${degreeLabel}`);
+    if (cvFile?.name) parts.push(`CV: ${cvFile.name}`);
     return `[${parts.join(' | ')}]\n`;
   };
 
@@ -73,7 +142,12 @@ export function ContactForm({ locale }) {
     if (!form.reportValidity()) return;
     const values = new FormData(form);
     const rawNote = String(values.get('inquiry') ?? '').trim();
-    const composedInquiry = (inquiryPrefix + rawNote).slice(0, 500);
+    const fallbackNote = isCareers && cvFile?.name
+      ? t(`已选择简历文件：${cvFile.name}`, `Selected CV file: ${cvFile.name}`)
+      : '';
+    const composedInquiry = (inquiryPrefix + (rawNote || fallbackNote)).trim().slice(0, 500);
+    const applicantName = String(values.get('name')).trim();
+    const roleObj = CAREER_ROLES.find(r => r.id === role);
 
     pending.current = true;
     setStatus('sending');
@@ -93,7 +167,7 @@ export function ContactForm({ locale }) {
         signal: controller.signal,
         body: JSON.stringify({
           id: requestId.current,
-          name: String(values.get('name')).trim(),
+          name: applicantName,
           email: String(values.get('email')).trim(),
           inquiry: composedInquiry,
           locale,
@@ -104,8 +178,14 @@ export function ContactForm({ locale }) {
         if (response.status === 400) throw new Error('invalid');
         throw new Error('unavailable');
       }
+      setSubmittedSummary({
+        name: applicantName,
+        roleTitle: roleObj ? roleObj.title[locale] : t('开放性投递', 'General Application'),
+        cvName: cvFile?.name || '',
+      });
       setStatus('success');
       form.reset();
+      clearCv();
     } catch (cause) {
       setStatus('error');
       setError(
@@ -120,15 +200,33 @@ export function ContactForm({ locale }) {
   }
 
   if (status === 'success') {
+    const mailSubject = submittedSummary
+      ? encodeURIComponent(`[${submittedSummary.roleTitle}] ${submittedSummary.name} - CV`)
+      : '';
     return (
       <div className="contact-confirmation" role="status" aria-live="polite">
         <span className="confirmation-line" />
-        <h3>{isCareers ? t('已收到您的投递意向', 'Application Interest Received') : t('感谢您的关注', 'Thank you for your interest')}</h3>
+        <h3>{isCareers ? t('已收到您的岗位申请', 'Application Received') : t('感谢您的关注', 'Thank you for your interest')}</h3>
         <p>
           {isCareers
-            ? t('您的信息已收到。投研或工程团队将滚动审阅并在合适时直接与您联系；如需附送完整 PDF 简历或研究样本，亦可发送至 contact@hengfengcap.com。', 'Your details have been received. Our research and engineering teams review submissions on a rolling basis; PDF resumes or research samples may also be sent to contact@hengfengcap.com.')
-            : t('您的信息已收到。对应团队通常会在 2 个工作日内回复。', 'Your details have been received. The relevant team will usually reply within 2 working days.')}
+            ? t(
+                '您的申请信息已提交，对应方向的投研团队将滚动审阅并在合适时直接与您联系。',
+                'Your application has been submitted. Our research team reviews applications on a rolling basis and will contact you directly if there is a fit.'
+              )
+            : t(
+                '您的信息已收到。对应团队通常会在 2 个工作日内回复。',
+                'Your details have been received. The relevant team will usually reply within 2 working days.'
+              )}
         </p>
+        {isCareers && submittedSummary?.cvName && (
+          <p className="contact-confirmation-cv">
+            {t(
+              `已登记简历文件：${submittedSummary.cvName}。如需同步发送 PDF 原件至招聘邮箱，可点击下方链接：`,
+              `Recorded CV file: ${submittedSummary.cvName}. To also send the PDF attachment directly to our recruiting inbox:`
+            )}{' '}
+            <a href={`mailto:contact@hengfengcap.com?subject=${mailSubject}`}>contact@hengfengcap.com</a>
+          </p>
+        )}
       </div>
     );
   }
@@ -159,42 +257,32 @@ export function ContactForm({ locale }) {
         >
           <option value="">{t('请选择', 'Please select')}</option>
           <option value="institutional">{t('机构合作与研究交流', 'Institutional & research enquiries')}</option>
-          <option value="careers">{t('人才加入（投研 · 量化 · 工程）', 'Careers: Research · Quant · Engineering')}</option>
+          <option value="careers">{t('人才加入（投研 · 量化）', 'Careers: Research & Quantitative')}</option>
           <option value="other">{t('媒体及其他事项', 'Media & other enquiries')}</option>
         </select>
       </div>
 
       {isCareers && (
         <>
-          <div className="contact-careers-banner">
-            <p>
-              {t(
-                '无需传统求职信。一份投递将自动纳入恒峰全部合适方向与城市的综合评估；如需附送正式 PDF 简历或研究笔记，亦可发送至 contact@hengfengcap.com（标题注明【意向岗位】姓名）。',
-                'No cover letter required. One submission is reviewed across all relevant roles and locations. Formal PDF resumes or independent research samples may also be emailed to contact@hengfengcap.com.'
-              )}
-            </p>
-          </div>
-
           <div className="contact-field contact-field--topic">
-            <label htmlFor="contact-role">{t('意向岗位 / 研究方向', 'Role or discipline of interest')}</label>
+            <label htmlFor="contact-role">{t('意向岗位', 'Position of interest')}</label>
             <select
               id="contact-role"
               name="role"
               value={role}
-              onChange={e => setRole(e.target.value)}
+              onChange={e => handleRoleChange(e.target.value)}
               disabled={status === 'sending'}
             >
               {CAREER_ROLES.map(item => (
                 <option key={item.id} value={item.id}>
-                  {item.title[locale]}
+                  {item.title[locale]}（{item.locationLabel[locale]}）
                 </option>
               ))}
-              <option value="general">{t('开放性综合评估（由团队综合匹配）', 'General consideration (cross-team review)')}</option>
             </select>
           </div>
 
           <div className="contact-field">
-            <label htmlFor="contact-stage">{t('申请类别', 'Candidate track')}</label>
+            <label htmlFor="contact-stage">{t('申请类别', 'Position type')}</label>
             <select
               id="contact-stage"
               name="stage"
@@ -240,50 +328,93 @@ export function ContactForm({ locale }) {
       {isCareers && (
         <>
           <div className="contact-field">
-            <label htmlFor="contact-org">{t('当前机构或就读院校（选填）', 'Current organisation or university (optional)')}</label>
+            <label htmlFor="contact-school">{t('当前学校 / 机构', 'Current university or institution')}</label>
             <input
-              id="contact-org"
-              name="org"
+              id="contact-school"
+              name="school"
               type="text"
               maxLength={80}
-              value={org}
-              onChange={e => setOrg(e.target.value)}
-              placeholder={t('例如：某买方机构 / 清华大学 / MIT', 'e.g., Investment firm or university')}
+              required
+              value={school}
+              onChange={e => setSchool(e.target.value)}
+              placeholder={t('例如：清华大学 / Columbia University', 'e.g., Tsinghua University / Columbia University')}
               disabled={status === 'sending'}
             />
           </div>
+
           <div className="contact-field">
-            <label htmlFor="contact-profile">{t('个人主页 / LinkedIn / GitHub（选填）', 'LinkedIn / GitHub / portfolio (optional)')}</label>
-            <input
-              id="contact-profile"
-              name="profileUrl"
-              type="url"
-              maxLength={120}
-              value={profileUrl}
-              onChange={e => setProfileUrl(e.target.value)}
-              placeholder="https://"
+            <label htmlFor="contact-degree">{t('最高学历', 'Highest degree')}</label>
+            <select
+              id="contact-degree"
+              name="degree"
+              required
+              value={degree}
+              onChange={e => setDegree(e.target.value)}
               disabled={status === 'sending'}
-            />
+            >
+              {degreeOptions.map(([val, label]) => (
+                <option key={val} value={val}>{label}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="contact-field contact-field--cv">
+            <label htmlFor="contact-cv">{t('上传简历（CV）', 'Resume / CV')}</label>
+            <div className={`contact-cv-upload${cvFile ? ' has-file' : ''}`}>
+              <input
+                ref={fileInputRef}
+                id="contact-cv"
+                name="cv"
+                type="file"
+                accept=".pdf,.doc,.docx"
+                onChange={handleCvChange}
+                disabled={status === 'sending'}
+              />
+              {cvFile ? (
+                <div className="contact-cv-selected">
+                  <div>
+                    <strong>{cvFile.name}</strong>
+                    <span>{formatFileSize(cvFile.size)}</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="contact-cv-clear"
+                    onClick={clearCv}
+                    disabled={status === 'sending'}
+                  >
+                    {t('重新选择', 'Replace')}
+                  </button>
+                </div>
+              ) : (
+                <label className="contact-cv-trigger" htmlFor="contact-cv">
+                  <span className="contact-cv-title">{t('点击选择简历文件（PDF / Word）', 'Attach resume / CV (PDF or Word)')}</span>
+                  <span className="contact-cv-hint">{t('支持 .pdf / .doc / .docx，大小不超过 10 MB', 'Supports .pdf, .doc, .docx up to 10 MB')}</span>
+                </label>
+              )}
+            </div>
+            {cvError && <p className="contact-cv-error" role="alert">{cvError}</p>}
           </div>
         </>
       )}
 
       <div className="contact-field contact-field--inquiry">
         <label htmlFor="contact-inquiry">
-          {isCareers ? t('背景亮点、代表研究或项目说明', 'Background highlights, research notes or projects') : t('联系事项', 'Enquiry')}
+          {isCareers
+            ? t('补充说明（选填）', 'Additional notes (optional)')
+            : t('联系事项', 'Enquiry')}
         </label>
         <textarea
           id="contact-inquiry"
           name="inquiry"
-          rows={isCareers ? 4 : 2}
+          rows={isCareers ? 3 : 2}
           maxLength={maxFreeChars}
-          required
+          required={!isCareers || !cvFile}
           disabled={status === 'sending'}
           placeholder={
             isCareers
               ? t(
-                  '请简述您最有代表性的研究思考、策略/工程成果或期望交流的问题（请勿包含涉及前雇主保密义务的敏感资料）。',
-                  'Briefly describe your most representative research thinking, technical work or questions you would like to discuss (please omit confidential prior-employer material).'
+                  '可简述您的代表性研究经历、可入职/实习时间或其他需要说明的信息。',
+                  'Optionally highlight key research work, earliest start date or other relevant notes.'
                 )
               : t('请简要说明您的合作方向或交流主题。', 'Please briefly describe your area of interest or enquiry.')
           }
@@ -302,7 +433,7 @@ export function ContactForm({ locale }) {
           {status === 'sending'
             ? t('正在提交', 'Submitting')
             : isCareers
-            ? t('提交人才投递意向', 'Submit application interest')
+            ? t('提交申请', 'Submit application')
             : t('提交', 'Submit')}
         </span>
         <svg className="arrow" viewBox="0 0 32 16" aria-hidden="true">

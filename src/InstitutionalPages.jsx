@@ -131,14 +131,14 @@ export function InstitutionalAbout({ locale }) {
           <figure className="about-diptych-primary">
             <div className="about-diptych-frame">
               <img
-                src="/assets/about-private-boardroom.jpg"
-                alt={t('云层之上的私密合伙人会议室，长条烟熏橡木桌面向澄明高空与远方金融天际线', 'Private partners boardroom high above sunlit clouds and distant financial skyline spires')}
+                src="/assets/about-research-floor.jpg"
+                alt={t('明净高空投研工作区，两位买方研究员正围绕多屏量化与宏观数据终端展开讨论', 'Sunlit high-rise investment research floor with two researchers reviewing quantitative and macro charts across multi-monitor workstations')}
                 loading="lazy"
               />
             </div>
             <figcaption>
-              <span>PRIVATE INSTITUTIONAL MANDATE</span>
-              <p>{t('以克制的容量管理与深度对话，守护每一份受托资本的长期质量。', 'Deliberate capacity governance and candid dialogue protecting the long-term quality of every mandate.')}</p>
+              <span>GLOBAL RESEARCH FLOOR</span>
+              <p>{t('宏观、产业与量化研究在同一套数据底座与风控尺度下高效协同。', 'Macro, fundamental and quantitative researchers collaborating on one shared data and risk platform.')}</p>
             </figcaption>
           </figure>
 
@@ -257,6 +257,20 @@ export function InstitutionalAbout({ locale }) {
               </article>
             ))}
           </div>
+
+          <figure className="about-partners-plate">
+            <div className="about-partners-plate-frame">
+              <img
+                src="/assets/about-private-boardroom.jpg"
+                alt={t('云层之上的私密合伙人会议室，长条烟熏橡木桌面向澄明高空与远方金融天际线', 'Private partners boardroom high above sunlit clouds and distant financial skyline spires')}
+                loading="lazy"
+              />
+            </div>
+            <figcaption className="about-plate-caption">
+              <span>PRIVATE INSTITUTIONAL MANDATE</span>
+              <span>{t('克制容量 · 长期同频 · 深度互信', 'GOVERNED CAPACITY · ALIGNED HORIZON · ENDURING TRUST')}</span>
+            </figcaption>
+          </figure>
 
           <div className="about-selective-credo">
             <blockquote>

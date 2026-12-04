@@ -794,12 +794,12 @@ export function CulturePage({ locale }) {
           <div className="phase-heading">
             <div>
               <p className="phase-kicker">OPEN ROLES</p>
-              <h2 id="phase-roles-title">{t('开放研究与工程岗位', 'Open Research & Engineering Roles')}</h2>
+              <h2 id="phase-roles-title">{t('开放岗位', 'Open Positions')}</h2>
             </div>
             <p>
               {t(
-                '面向全职社招、顶尖高校应届生与常年研究实习生。一份投递将自动纳入全部合适方向的综合评估。',
-                'Open to experienced professionals, new graduates and rolling research interns. A single application is considered across all relevant teams.'
+                '按研究方向、岗位类型与工作地点浏览当前开放机会，选择对应岗位即可直接在线提交申请与简历（CV）。',
+                'Filter open positions by discipline, position type and office location, then apply directly online with your CV.'
               )}
             </p>
           </div>
@@ -810,9 +810,10 @@ export function CulturePage({ locale }) {
               <div>
                 {[
                   ['all', t('全部', 'All')],
-                  ['macro', t('宏观与产业', 'Macro & Fundamental')],
                   ['quant', t('量化研究', 'Quantitative')],
-                  ['engineering', t('基础设施工程', 'Engineering')],
+                  ['macro', t('全球宏观', 'Global Macro')],
+                  ['fundamental', t('基本面研究', 'Fundamental')],
+                  ['equity', t('权益投资', 'Equities')],
                 ].map(([val, label]) => (
                   <button
                     key={val}
@@ -827,12 +828,12 @@ export function CulturePage({ locale }) {
             </div>
 
             <div className="phase-filter-group">
-              <span>{t('候选人类型', 'TRACK')}</span>
+              <span>{t('岗位类型', 'TRACK')}</span>
               <div>
                 {[
                   ['all', t('全部', 'All')],
-                  ['experienced', t('全职 · 社招', 'Experienced')],
-                  ['campus', t('校招与实习', 'Students & New Grads')],
+                  ['fulltime', t('全职', 'Full-Time')],
+                  ['intern', t('实习生', 'Internship')],
                 ].map(([val, label]) => (
                   <button
                     key={val}
@@ -847,13 +848,13 @@ export function CulturePage({ locale }) {
             </div>
 
             <div className="phase-filter-group">
-              <span>{t('意向城市', 'LOCATION')}</span>
+              <span>{t('工作地点', 'LOCATION')}</span>
               <div>
                 {[
                   ['all', t('全部', 'All')],
                   ['beijing', t('北京', 'Beijing')],
                   ['hongkong', t('香港', 'Hong Kong')],
-                  ['newyork', t('纽约', 'New York')],
+                  ['newyork', t('纽约（美国）', 'New York (US)')],
                 ].map(([val, label]) => (
                   <button
                     key={val}
