@@ -6,6 +6,7 @@ import { ResearchArticle } from './ResearchArticle';
 import { LegalPage } from './LegalPage';
 import { ViewsPage } from './ViewsPage';
 import { Analytics } from './Analytics';
+import { PhaseHome, CulturePage } from './PhaseOne';
 import { HomeCulture } from './HomeCulture';
 import { viewArticles } from './viewsContent';
 import { heroMedia, localHeroFallback } from './heroMedia';
@@ -38,6 +39,7 @@ function MediaProtection() {
   return null;
 }
 export function Arrow({ diagonal = false }) { return <svg className="arrow" viewBox="0 0 32 16" aria-hidden="true">{diagonal ? <path d="M9 13 23 2M12 2h11v10"/> : <path d="M0 8h29M23 2l6 6-6 6"/>}</svg>; }
+function Chevron() { return <svg className="nav-chevron" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>; }
 function Brand() { return <a className="brand" href={route(useSite().locale)} aria-label="恒峰资本 Hengfeng Capital — Home"><span className="logo-symbol"><img src="/assets/logo-mark-header.webp" width="1161" height="479" alt="" /></span><span className="wordmark"><span className="wordmark-en"><strong>HENGFENG</strong> CAPITAL</span><span className="wordmark-zh" lang="zh-CN">恒峰资本</span></span></a>; }
 function TextLink({ href, children }) { return <a className="text-link" href={href}>{children}<Arrow/></a>; }
 function Icon({ type }) { return <svg className="line-icon" viewBox="0 0 48 48" aria-hidden="true">{type === 'exposure' ? <><path d="m24 4 16 7v13c0 10-16 20-16 20S8 34 8 24V11z"/><path d="M24 14v15m0 5v1"/></> : type === 'liquidity' ? <><path d="M7 12h34M7 24h34M7 36h34"/><circle cx="17" cy="12" r="4"/><circle cx="31" cy="24" r="4"/><circle cx="21" cy="36" r="4"/></> : <><path d="M39 17a17 17 0 1 0 1 12M39 7v11H28"/><path d="M24 13v12l8 5"/></>}</svg>; }
@@ -45,22 +47,39 @@ function Icon({ type }) { return <svg className="line-icon" viewBox="0 0 48 48" 
 function Header() {
   const { locale, page, t, text } = useSite();
   const paperHeader = page !== 'home';
-  const activePage = ['strategies', 'macro', 'quant'].includes(page) ? 'about' : (page === 'liquidity' || page.startsWith('view-')) ? 'views' : page;
+  const activePage = ['macro', 'quant', 'liquidity'].includes(page) || page.startsWith('view-') ? 'views' : page === 'responsibility' ? 'culture' : page;
   const [open, setOpen] = useState(false);
   const [expandedGroup, setExpandedGroup] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const toggle = useRef(null);
   const header = useRef(null);
   const groupTriggers = useRef({});
+  const closeTimer = useRef(null);
+  const menuScrollY = useRef(0);
+  const clearCloseTimer = () => {
+    if (closeTimer.current) {
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 90);
-    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+    const onScroll = () => {
+      setScrolled(window.scrollY > 80);
+      if (expandedGroup && Math.abs(window.scrollY - menuScrollY.current) > 12) {
+        clearCloseTimer();
+        setExpandedGroup(null);
+      }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [expandedGroup]);
+  useEffect(() => () => clearCloseTimer(), []);
   useEffect(() => {
     const onKey = event => {
       if (event.key === 'Escape' && (open || expandedGroup)) {
         event.preventDefault();
+        clearCloseTimer();
         if (expandedGroup) {
           groupTriggers.current[expandedGroup]?.focus();
           setExpandedGroup(null);
@@ -72,54 +91,77 @@ function Header() {
     };
     const dismissOutside = event => {
       if (!header.current?.contains(event.target)) {
+        clearCloseTimer();
         setOpen(false);
         setExpandedGroup(null);
       }
     };
     const onResize = () => {
+      clearCloseTimer();
       if (window.innerWidth > 800) setOpen(false);
       setExpandedGroup(null);
     };
-    document.addEventListener('keydown', onKey); window.addEventListener('resize', onResize);
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
     document.addEventListener('pointerdown', dismissOutside);
     document.addEventListener('focusin', dismissOutside);
     return () => {
-      document.removeEventListener('keydown', onKey); window.removeEventListener('resize', onResize);
-      document.removeEventListener('pointerdown', dismissOutside); document.removeEventListener('focusin', dismissOutside);
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('pointerdown', dismissOutside);
+      document.removeEventListener('focusin', dismissOutside);
     };
   }, [open, expandedGroup]);
-  const closeMenus = () => { setOpen(false); setExpandedGroup(null); };
-  const toggleGroup = group => setExpandedGroup(current => current === group ? null : group);
+  const closeMenus = () => {
+    clearCloseTimer();
+    setOpen(false);
+    setExpandedGroup(null);
+  };
+  const toggleGroup = group => {
+    clearCloseTimer();
+    setExpandedGroup(current => {
+      const next = current === group ? null : group;
+      if (next) menuScrollY.current = window.scrollY;
+      return next;
+    });
+  };
+  const scheduleMenuClose = () => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 800) return;
+    if (!expandedGroup) return;
+    clearCloseTimer();
+    closeTimer.current = window.setTimeout(() => setExpandedGroup(null), 220);
+  };
   const navGroups = {
     about: [
-      { heading: t('机构定位', 'The Firm'), items: [{ label: t('关于恒峰资本', 'About Hengfeng Capital'), href: route(locale, 'about') }] },
-      { heading: t('投资理念', 'Investment Philosophy'), items: [{ label: t('了解投资原则', 'Explore our principles'), href: route(locale, 'philosophy') }] },
-      { heading: t('使命与责任', 'Purpose & Stewardship'), items: [{ label: t('了解我们的责任框架', 'Explore our approach'), href: route(locale, 'responsibility') }] }
+      { heading: t('机构定位与视野', 'The Firm & Our Perspective'), description: t('了解恒峰资本的研究起点、平台能力与长期视野。', 'Explore our research foundation, platform capabilities and long-term perspective.'), href: route(locale, 'about') },
+      { heading: t('协同研究框架', 'Collaborative Research'), description: t('全球宏观、量化研究与组合风险如何协同运作。', 'How global macro, quantitative research and portfolio risk work together.'), href: route(locale, 'about') + '#research-team' },
+      { heading: t('法律与合规说明', 'Legal & Compliance'), description: t('查阅网站信息披露边界、风险提示与合规条款。', 'Review disclosure boundaries, risk notices and compliance terms.'), href: route(locale, 'legal') },
     ],
-    philosophy: [
-      { heading: t('投资判断', 'Investment Convictions'), description: t('了解我们如何看待技术变革、长期价值与投资风险。', 'How we assess technological change, long-term value and investment risk.'), href: route(locale, 'philosophy') + '#structural-change' },
-      { heading: t('研究与洞察', 'Research & Insights'), description: t('阅读宏观、量化与流动性研究，了解观点背后的依据。', 'Explore the evidence behind our macro, quantitative and liquidity research.'), href: route(locale, 'philosophy') + '#selected-research' }
-    ]
+    strategies: [
+      { heading: t('投资理念与决策流程', 'Philosophy & Process'), description: t('从研究假设、样本外检验到组合配置的完整闭环。', 'From research hypotheses and validation to disciplined portfolio allocation.'), href: route(locale, 'strategies') + '#investment-process' },
+      { heading: t('多策略矩阵', 'Strategy Coverage'), description: t('覆盖全球宏观、量化权益、固定收益与相对价值策略。', 'Covering global macro, quantitative equity, fixed income and relative value.'), href: route(locale, 'strategies') + '#strategy-coverage-title' },
+      { heading: t('风险与基础设施', 'Risk & Infrastructure'), description: t('先识别潜在损失与流动性约束，再评估预期回报。', 'Assessing potential loss and liquidity constraints before expected return.'), href: route(locale, 'strategies') + '#risk-management' },
+    ],
   };
-  const primaryPages = pages.filter(item => item !== 'strategies');
-  const languageLink = <a href={route(locale === 'zh' ? 'en' : 'zh', page)} hrefLang={locale === 'zh' ? 'en' : 'zh-CN'} lang={locale === 'zh' ? 'en' : 'zh-CN'} aria-label={t('Switch to English', '切换至中文')}>{t('EN', '中文')}</a>;
-  return <header ref={header} className={`header${paperHeader ? ' header--paper' : ''}${scrolled ? ' scrolled' : ''}${open || expandedGroup ? ' menu-is-open' : ''}`}><div className="wrap"><Brand/><nav id="main-navigation" className={`nav${open ? ' open' : ''}`} aria-label={t('主导航', 'Main navigation')}>{primaryPages.map(p => {
+  const primaryPages = ['about', 'strategies', 'views', 'culture', 'contact'];
+  const languageLink = <a href={route(locale === 'zh' ? 'en' : 'zh', page) + (typeof window !== 'undefined' ? window.location.search + window.location.hash : '')} hrefLang={locale === 'zh' ? 'en' : 'zh-CN'} lang={locale === 'zh' ? 'en' : 'zh-CN'} aria-label={t('Switch to English', '切换至中文')}>{t('EN', '中文')}</a>;
+  return <header ref={header} onMouseEnter={clearCloseTimer} onMouseLeave={scheduleMenuClose} className={`header${paperHeader ? ' header--paper' : ''}${scrolled ? ' scrolled' : ''}${open || expandedGroup ? ' menu-is-open' : ''}`}><div className="wrap"><Brand/><nav id="main-navigation" className={`nav${open ? ' open' : ''}`} aria-label={t('主导航', 'Main navigation')}>{primaryPages.map(p => {
     const groups = navGroups[p];
     if (!groups) return <a className="nav-link" key={p} href={route(locale, p)} aria-current={p === activePage ? 'page' : undefined} onClick={closeMenus}><span>{text(pageInfo[p])}</span><span className="nav-secondary" aria-hidden="true">{locale === 'zh' ? pageInfo[p].en : pageInfo[p].zh}</span></a>;
     const isExpanded = expandedGroup === p;
     return <div className={`nav-group${isExpanded ? ' is-open' : ''}`} key={p}>
       <button ref={element => { groupTriggers.current[p] = element; }} type="button" className="nav-trigger" aria-expanded={isExpanded} aria-controls={`mega-menu-${p}`} aria-current={p === activePage ? 'page' : undefined} onClick={() => toggleGroup(p)}>
-        <span>{text(pageInfo[p])}</span><span className="nav-secondary" aria-hidden="true">{locale === 'zh' ? pageInfo[p].en : pageInfo[p].zh}</span>
+        <span>{text(pageInfo[p])}</span><Chevron/><span className="nav-secondary" aria-hidden="true">{locale === 'zh' ? pageInfo[p].en : pageInfo[p].zh}</span>
       </button>
-      <div className="mega-menu" id={`mega-menu-${p}`} hidden={!isExpanded}>
+      <div className={`mega-menu${isExpanded ? ' is-open' : ''}`} id={`mega-menu-${p}`} aria-hidden={!isExpanded}>
         <div className="wrap mega-menu-inner unified-menu">
-          <a className="unified-menu-feature" href={route(locale, p === 'about' ? 'strategies' : 'philosophy')} onClick={closeMenus}>
-            <small>{p === 'about' ? 'INVESTMENT STRATEGIES' : 'OUR CONVICTION'}</small>
-            <strong>{p === 'about' ? t('投资策略', 'Investment Strategies') : t(<>长期视野，<br/>独立判断。</>, <>A long-term view.<br/>An independent mind.</>)}</strong>
-            <span className="unified-menu-feature-link">{p === 'about' ? t('探索投资策略', 'Explore our strategies') : t('探索投资理念', 'Explore our philosophy')}<Arrow/></span>
+          <a className="unified-menu-feature" href={route(locale, p === 'about' ? 'about' : 'strategies')} tabIndex={isExpanded ? 0 : -1} onClick={closeMenus}>
+            <small>{p === 'about' ? 'THE FIRM' : 'INVESTMENT STRATEGIES'}</small>
+            <strong>{p === 'about' ? t('关于恒峰', 'About Hengfeng') : t('投资策略', 'Investment Strategies')}</strong>
+            <span className="unified-menu-feature-link">{p === 'about' ? t('了解恒峰资本', 'Explore the firm') : t('探索投资策略', 'Explore our strategies')}<Arrow/></span>
           </a>
-          <div className="unified-menu-directory">{groups.map(group => <a className="unified-menu-entry" href={group.href || group.items[0].href} key={group.heading} onClick={closeMenus}>
-            <span><strong>{group.heading}</strong><span className="unified-menu-description">{group.description || group.items[0].label}</span></span><Arrow/>
+          <div className="unified-menu-directory">{groups.map(group => <a className="unified-menu-entry" href={group.href || group.items[0].href} key={group.heading} tabIndex={isExpanded ? 0 : -1} onClick={closeMenus}>
+            <span><strong>{group.heading}</strong><span className="unified-menu-description">{group.description || group.items?.[0]?.label || t('了解更多', 'Explore more')}</span></span><Arrow/>
           </a>)}</div>
         </div>
       </div>
@@ -133,13 +175,13 @@ function LegalDialog({ kind, onClose }) {
   return <dialog className="legal-native" ref={dialog} onCancel={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }} aria-labelledby="legal-title"><div className="dialog"><button autoFocus className="dialog-close" onClick={onClose} aria-label={t('关闭', 'Close')}>×</button><p className="eyebrow">HENGFENG CAPITAL</p><h2 id="legal-title">{kind === 'privacy' ? t('隐私说明', 'Privacy Notice') : t('法律声明与风险提示', 'Legal & Risk Notice')}</h2>{kind === 'privacy' ? <><p>{t('我们仅收集您通过联系表单主动提交的姓名、邮箱和联系事项，用于回应您的联系请求。本网站不设账户注册或线上认购功能。', 'We collect only the name, email address and enquiry you choose to submit through the contact form, to respond to your request. This website does not offer account registration or online subscriptions.')}</p><p>{t('为了解网站使用情况并维护安全与稳定运行，我们会记录访问时间、浏览页面、来源页面、停留时长、阅读深度、设备信息、IP 地址及由网络服务提供的概略地区。详细访问记录保存 90 天，仅用于网站分析、运行维护与安全防护，不用于出售或建立广告画像。', 'To understand website use and maintain security and reliable operation, we record visit time, pages viewed, referring page, time spent, reading depth, device information, IP address and approximate location supplied by the network service. Detailed visit records are retained for 90 days and used only for website analytics, operations and security, not for sale or advertising profiles.')}</p><p>{t('我们使用本地浏览器标识区分访问次数，不设置广告追踪用途的第三方 Cookie。请勿通过非正式渠道发送身份证明、账户资料或其他敏感信息。', 'We use a local browser identifier to distinguish visits and do not set third-party cookies for advertising tracking. Please do not send identification, account details or other sensitive information through unofficial channels.')}</p></> : <><p>{t('本网站内容仅供机构介绍及一般信息参考，不构成针对任何人士的投资建议、投资要约、产品推介或收益承诺。', 'This website provides company information and general reference material. It does not constitute investment advice, an offer, product solicitation or a promise of returns to any person.')}</p><p>{t('投资涉及风险。任何投资决策均应基于独立判断、适用的投资者要求及相关正式法律文件。研究方法、模型及历史经验均不能保证未来结果。', 'Investment involves risk. Decisions should be based on independent judgment, applicable investor requirements and formal legal documentation. Research methods, models and historical experience cannot guarantee future outcomes.')}</p><p>{t('本网站不提供线上认购服务。任何基金产品及投资安排均以相关正式法律文件为准。', 'This website does not offer online subscriptions. Any fund product or investment arrangement is governed by the relevant formal documentation.')}</p></>}<button className="text-link" onClick={onClose}>{t('我已了解', 'Close notice')}<Arrow/></button></div></dialog>;
 }
 function Footer() {
-  const { locale, t, text } = useSite(); const [legal, setLegal] = useState(null);
+  const { locale, t } = useSite(); const [legal, setLegal] = useState(null);
   const groups = [
-    { label: t('关于恒峰', 'ABOUT'), links: [[t('机构概览','The Firm'),route(locale,'about')],[t('投资理念','Investment Philosophy'),route(locale,'philosophy')],[t('使命与责任','Purpose & Stewardship'),route(locale,'responsibility')],[t('联系我们','Contact'),route(locale,'contact')]] },
-    { label: t('投资策略', 'STRATEGIES'), links: [[t('策略概览','Strategy Overview'),route(locale,'strategies')],[t('固定收益','Fixed Income'),route(locale,'strategies')+'#global-macro'],[t('量化策略','Quantitative Strategies'),route(locale,'strategies')+'#quantitative'],[t('组合与风险','Portfolio & Risk'),route(locale,'strategies')+'#risk-management']] },
-    { label: t('研究视角', 'RESEARCH'), links: [[t('我们的观点','Our Views'),route(locale,'views')],[t('精选研究','Selected Research'),route(locale,'philosophy')+'#selected-research'],[t('宏观与汇率','Macro & FX'),route(locale,'macro')],[t('量化权益研究','Quantitative Research'),route(locale,'quant')]] },
+    { label: t('关于恒峰', 'ABOUT'), links: [[t('机构概览', 'The Firm'), route(locale, 'about')], [t('投资理念', 'Investment Philosophy'), route(locale, 'philosophy')], [t('文化与人才', 'Culture & Careers'), route(locale, 'culture')], [t('联系我们', 'Contact'), route(locale, 'contact')]] },
+    { label: t('投资策略', 'STRATEGIES'), links: [[t('策略概览', 'Strategy Overview'), route(locale, 'strategies')], [t('固定收益', 'Fixed Income'), route(locale, 'strategies') + '#fixed-income'], [t('量化策略', 'Quantitative Strategies'), route(locale, 'strategies') + '#quantitative'], [t('组合与风险', 'Portfolio & Risk'), route(locale, 'strategies') + '#risk-management']] },
+    { label: t('研究视角', 'RESEARCH'), links: [[t('我们的观点', 'Our Views'), route(locale, 'views')], [t('精选研究', 'Selected Research'), route(locale, 'philosophy') + '#selected-research'], [t('宏观与汇率', 'Macro & FX'), route(locale, 'macro')], [t('量化权益研究', 'Quantitative Research'), route(locale, 'quant')]] },
   ];
-  return <><footer className="footer"><div className="wrap"><div className="footer-main footer-main--expanded"><div className="footer-brand"><Brand/><p>{t('以研究理解周期，以纪律应对变化。', 'Understanding cycles through research. Navigating change with discipline.')}</p></div>{groups.map(group => <div className="footer-directory" key={group.label}><p className="footer-label">{group.label}</p><nav className="footer-links" aria-label={group.label}>{group.links.map(([label,href]) => <a key={href} href={href}>{label}</a>)}</nav></div>)}<div className="footer-contact"><p className="footer-label">{t('机构联络', 'ENQUIRIES')}</p><p>{t('机构合作、投资研究与专业交流。', 'Institutional cooperation, investment research and professional correspondence.')}</p><a href={route(locale, 'contact')}>{t('联系恒峰资本', 'Contact Hengfeng Capital')}<Arrow/></a></div></div><div className="footer-legal"><p>{t('本网站仅用于介绍恒峰资本及其研究框架，不构成任何证券、基金或其他金融产品的要约、要约邀请、投资建议或收益承诺。投资涉及风险；过往表现、研究观点及模拟结果（如有）不代表未来表现。', 'This website introduces Hengfeng Capital and its research framework. Nothing herein constitutes an offer, invitation, investment advice or promise of returns in relation to any security, fund or other financial product. Investing involves risk; past performance, research views and hypothetical results, where presented, are not indicative of future performance.')}</p><div className="legal-buttons"><a href={route(locale, 'legal')}>{t('法律与合规声明', 'Legal & Compliance')}</a><button onClick={() => setLegal('privacy')}>{t('隐私说明', 'Privacy Notice')}</button></div></div><div className="copyright"><span>© 2026 {t('恒峰资本 ', '')}HENGFENG CAPITAL. All rights reserved.</span><span>GLOBAL MACRO · QUANTITATIVE RESEARCH</span></div></div></footer>{legal && <LegalDialog kind={legal} onClose={() => setLegal(null)}/>}</>;
+  return <><footer className="footer"><div className="wrap"><div className="footer-main footer-main--expanded"><div className="footer-brand"><Brand/><p>{t('以研究理解周期，以纪律应对变化。', 'Understanding cycles through research. Navigating change with discipline.')}</p></div>{groups.map(group => <div className="footer-directory" key={group.label}><p className="footer-label">{group.label}</p><nav className="footer-links" aria-label={group.label}>{group.links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</nav></div>)}<div className="footer-contact"><p className="footer-label">{t('机构联络', 'ENQUIRIES')}</p><p>{t('机构合作、投资研究与专业交流。', 'Institutional cooperation, investment research and professional correspondence.')}</p><a href={route(locale, 'contact')}>{t('联系恒峰资本', 'Contact Hengfeng Capital')}<Arrow/></a></div></div><div className="footer-legal"><p>{t('本网站仅用于介绍恒峰资本及其研究框架，不构成任何证券、基金或其他金融产品的要约、要约邀请、投资建议或收益承诺。投资涉及风险；过往表现、研究观点及模拟结果（如有）不代表未来表现。', 'This website introduces Hengfeng Capital and its research framework. Nothing herein constitutes an offer, invitation, investment advice or promise of returns in relation to any security, fund or other financial product. Investing involves risk; past performance, research views and hypothetical results, where presented, are not indicative of future performance.')}</p><div className="legal-buttons"><a href={route(locale, 'legal')}>{t('法律与合规声明', 'Legal & Compliance')}</a><button onClick={() => setLegal('privacy')}>{t('隐私说明', 'Privacy Notice')}</button></div></div><div className="copyright"><span>© 2026 {t('恒峰资本 ', '')}HENGFENG CAPITAL. All rights reserved.</span><span>GLOBAL MACRO · QUANTITATIVE RESEARCH</span></div><div className="footer-monument" aria-hidden="true">hengfeng</div></div></footer>{legal && <LegalDialog kind={legal} onClose={() => setLegal(null)}/>}</>;
 }
 
 function Pillars() { const { locale, text } = useSite(); return <div className="pillars">{principles.map((p) => <article className="pillar" key={p.id}><div className="pillar-top"><Icon type={p.id}/></div><h3 className={locale === 'en' ? 'english-heading' : undefined}>{text(p)}</h3>{locale === 'zh' && <p className="english" lang="en">{p.en}</p>}<p>{text(p.description)}</p></article>)}</div>; }
@@ -252,10 +294,4 @@ function Home() {
 }
 
 function BackTop() { const { t } = useSite(); const [visible, setVisible] = useState(false); useEffect(() => { const update = () => setVisible(window.scrollY > 700); window.addEventListener('scroll', update, { passive: true }); update(); return () => window.removeEventListener('scroll', update); }, []); return visible && <a className="back-top" href="#top" aria-label={t('返回顶部', 'Back to top')}><span aria-hidden="true">↑</span></a>; }
-export default function App({ locale = 'zh', page = 'home' }) { const Content = page.startsWith('view-') ? ViewsPage : ({ views: ViewsPage, home: Home, about: InstitutionalAbout, strategies: InstitutionalStrategies, philosophy: InstitutionalPhilosophy, responsibility: InstitutionalResponsibility, contact: InstitutionalContact, legal: LegalPage, macro: ResearchArticle, quant: ResearchArticle, liquidity: ResearchArticle }[page] || Home); return <SiteContext.Provider value={{ locale, page }}><Analytics locale={locale}/><MediaProtection/><div id="top"/><a className="skip" href="#main-content">{locale === 'zh' ? '跳至正文' : 'Skip to content'}</a><Header/><main id="main-content"><Content locale={locale} page={page}/></main><Footer/><BackTop/></SiteContext.Provider>; }
-
-
-
-
-
-
+export default function App({ locale = 'zh', page = 'home' }) { const Content = page.startsWith('view-') ? ViewsPage : ({ views: ViewsPage, home: PhaseHome, culture: CulturePage, about: InstitutionalAbout, strategies: InstitutionalStrategies, philosophy: InstitutionalPhilosophy, responsibility: CulturePage, contact: InstitutionalContact, legal: LegalPage, macro: ResearchArticle, quant: ResearchArticle, liquidity: ResearchArticle }[page] || Home); return <SiteContext.Provider value={{ locale, page }}><Analytics locale={locale}/><MediaProtection/><div id="top"/><a className="skip" href="#main-content">{locale === 'zh' ? '跳至正文' : 'Skip to content'}</a><Header/><main id="main-content"><Content locale={locale} page={page}/></main><Footer/><BackTop/></SiteContext.Provider>; }

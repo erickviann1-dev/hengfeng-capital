@@ -39,7 +39,7 @@ export function InstitutionalAbout({ locale }) {
       <div className="editorial-grid institutional-intro"><div><p className="section-kicker eyebrow gold">THE FIRM</p><h2 className="section-title">{t('全球视野下的投资管理', 'A Global Perspective on Investing')}</h2></div>
         <div className="editorial-body"><p>{t('我们关注经济周期、政策框架、资金条件与资产定价之间的联系。宏观研究帮助理解市场正在反映什么，量化分析检验研究结论在不同样本、市场环境和投资期限下是否稳健。', 'We study the links between economic cycles, policy frameworks, funding conditions and asset pricing. Macro research helps explain what markets are pricing; quantitative analysis tests whether research conclusions remain robust across samples, market regimes and investment horizons.')}</p><p>{t('研究结论只有能够落实到组合配置，才具有投资价值。我们同时审视预期回报、损失路径、流动性、融资与对冲成本，并事先明确可能改变判断的条件。', 'A research conclusion becomes investable when it can inform portfolio allocation. We consider expected return, loss paths, liquidity, funding and hedging costs, and define in advance the conditions that could change the view.')}</p><p>{t('我们不把模型输出或宏观叙事视为最终答案。持续监测、研究假设与修订记录、决策归因及事后检验，帮助我们审视判断质量，使研究、组合构建与执行始终遵循一致的纪律。', 'We do not treat model output or a macro narrative as a final answer. Ongoing monitoring, records of research assumptions and revisions, decision attribution and ex-post validation help assess judgment quality and keep research, portfolio construction and execution under a common discipline.')}</p></div>
       </div>
-      <GlobalResearchMap locale={locale}/>
+      <figure className="phase-about-image"><img src="/assets/culture-workplace-v3.webp" alt={t("安静的建筑空间", "A quiet architectural space")} loading="lazy"/></figure><GlobalResearchMap locale={locale}/>
     </div></section>
     <section className="section about-research-team" id="research-team" aria-labelledby="research-team-title">
       <div className="wrap">
@@ -108,7 +108,7 @@ export function InstitutionalAbout({ locale }) {
 
 const coreCapabilities = [
   {
-    id: 'macro-research',
+    id: 'global-macro',
     title: { zh: '全球宏观', en: 'Global Macro' },
     description: {
       zh: '从增长、通胀与政策分歧出发，跟踪美元流动性和跨境资本流动，分析这些变化如何反映在利率、汇率和权益定价中。',
@@ -149,7 +149,7 @@ export function InstitutionalStrategies({ locale }) {
   const t = copy(locale);
   return <>
     <PageTitle locale={locale} page="strategies" subtitle="Investment Strategies" description={t('全球宏观与量化权益是恒峰资本的核心研究方向。我们以宏观分析理解定价变化，以量化方法检验投资假设，并在组合构建中评估流动性、交易成本和风险。', 'Global macro and quantitative equity are our core research disciplines. We use macro analysis to understand changes in pricing, test investment hypotheses systematically, and evaluate liquidity, trading costs and risk when constructing portfolios.')}/>
-    <CoreCapabilities locale={locale}/>
+    <div id="investment-process"><InvestmentPrinciples locale={locale}/></div><CoreCapabilities locale={locale}/>
     <StrategyPlatform locale={locale}/>
     <section className="section strategy-research-section strategy-comparison-section strategy-coverage" aria-labelledby="strategy-coverage-title"><div className="wrap">
       <h2 className="section-title" id="strategy-coverage-title">{t('其他研究覆盖', 'Additional Research Coverage')}</h2>
@@ -161,7 +161,7 @@ export function InstitutionalStrategies({ locale }) {
       </article>)}
     </div></div></section>
     <section className="portfolio-lens" id="risk-management" aria-labelledby="portfolio-lens-title"><div className="wrap portfolio-lens-layout"><div className="portfolio-lens-heading"><p className="section-kicker eyebrow">PORTFOLIO &amp; RISK</p><h2 id="portfolio-lens-title">{t('以组合视角审视每项投资', 'Assessing Every Investment in a Portfolio Context')}</h2><p>{t('从研究立项到持仓复核，持续评估潜在损失、共同风险来源及流动性约束，明确仓位规模、融资安排与退出条件。', 'From the initial research question to position reviews, we assess potential losses, shared risk drivers and liquidity constraints, defining position sizes, funding arrangements and exit conditions.')}</p></div><div className="portfolio-lens-list">{principles.map(item => <article key={item.id}><h3>{item[locale]}</h3><p>{item.description[locale]}</p></article>)}</div></div></section>
-    <Next locale={locale} page="philosophy"/>
+    <Next locale={locale} page="views"/>
   </>;
 }
 
@@ -211,10 +211,11 @@ export function InstitutionalContact({ locale }) {
         <div className="contact-introduction">
           <p className="section-kicker eyebrow gold">INSTITUTIONAL ENQUIRIES</p>
           <h2 className="section-title" id="contact-enquiries-title">{t('给恒峰资本留言', 'Write to Hengfeng Capital')}</h2>
-          <p>{t('机构合作与研究交流，可在此简述来意。投资者关系请使用上方的专用邮箱。', 'Use this form for institutional or research enquiries. For investor relations, please use the dedicated email address above.')}</p>
+          <p>{t('欢迎研究交流、机构合作与长期人才对话。请先选择联络事由。', 'For research, institutional partnerships and long-term career conversations, please select an enquiry topic.')}</p>
         </div>
         <ContactForm locale={locale}/>
       </div>
     </section>
   </div>;
 }
+

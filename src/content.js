@@ -1,20 +1,21 @@
 import { researchArticles, researchPaths } from './researchContent.js';
 import { viewArticles, viewPaths } from './viewsContent.js';
-export const pages = ['home', 'about', 'strategies', 'philosophy', 'views', 'responsibility', 'contact'];
+export const pages = ['home', 'about', 'strategies', 'philosophy', 'views', 'responsibility', 'culture', 'contact'];
 export const allPages = [...pages, ...Object.keys(viewPaths), 'legal', ...Object.keys(researchPaths)];
 export const pageInfo = {
   home: { zh: '首页', en: 'Home' },
-  about: { zh: '关于我们', en: 'About Us' },
+  about: { zh: '关于恒峰', en: 'About Hengfeng' },
   strategies: { zh: '投资策略', en: 'Investment Strategies' },
   philosophy: { zh: '投资理念', en: 'Investment Philosophy' },
-  views: { zh: '我们的观点', en: 'Our Views' },
+  views: { zh: '研究观点', en: 'Insights' },
   ...Object.fromEntries(viewArticles.map(article => [article.id, article.title])),
-  responsibility: { zh: '使命与责任', en: 'Purpose & Stewardship' },
+  responsibility: { zh: '文化与人才', en: 'Culture & Careers' },
+  culture: { zh: '文化与人才', en: 'Culture & Careers' },
   contact: { zh: '联系我们', en: 'Contact Us' },
   legal: { zh: '法律与合规声明', en: 'Legal & Compliance Notice' },
   ...Object.fromEntries(Object.entries(researchArticles).map(([key, article]) => [key, article.title])),
 };
-export function route(locale, page = 'home') { return `/${locale}/${page === 'home' ? '' : `${viewPaths[page] || researchPaths[page] || page}/`}`; }
+export function route(locale, page = 'home') { if (typeof window !== 'undefined' && window.location.protocol === 'file:') return `./${locale}-${page}.html`; return `/${locale}/${page === 'home' ? '' : `${viewPaths[page] || researchPaths[page] || page}/`}`; }
 export function getRoute(path) {
   const parts = path.replace(/\/+$/, '').split('/').filter(Boolean);
   const locale = parts[0] === 'en' ? 'en' : 'zh';
@@ -31,7 +32,7 @@ export const principles = [
 export const strategies = [
   { id: 'fundamental-equity', zh: '基本面权益', en: 'Fundamental Equity', description: { zh: '结合公开资料、产业链交流与实地调研，分析企业竞争优势、行业格局与盈利质量，通过估值和现金流分析，识别市场预期与企业长期价值之间的差异。', en: 'We combine public information, industry discussions and site visits to assess competitive advantages, industry dynamics and earnings quality. Valuation and cash-flow analysis help identify differences between market expectations and long-term business value.' } },
   { id: 'equity-arbitrage', zh: '股权套利', en: 'Equity Arbitrage', description: { zh: '结合基本面分析与量化工具，研究相关证券之间的定价差异，并评估事件进展、对冲成本及流动性对相对价值机会的影响。', en: 'We combine fundamental analysis and quantitative tools to assess pricing differences between related securities, considering how events, hedging costs and liquidity affect relative-value opportunities.' } },
-  { id: 'global-macro', zh: '固定收益', en: 'Fixed Income', description: { zh: '以宏观研究为基础，分析利率、收益率曲线与债券定价，结合政策路径、融资条件和汇率变化，评估跨市场投资机会。', en: 'Grounded in macroeconomic research, we analyze rates, yield curves and bond pricing, assessing opportunities across markets in the context of policy paths, funding conditions and currency movements.' } },
+  { id: 'fixed-income', zh: '固定收益', en: 'Fixed Income', description: { zh: '以宏观研究为基础，分析利率、收益率曲线与债券定价，结合政策路径、融资条件和汇率变化，评估跨市场投资机会。', en: 'Grounded in macroeconomic research, we analyze rates, yield curves and bond pricing, assessing opportunities across markets in the context of policy paths, funding conditions and currency movements.' } },
   { id: 'infrastructure', zh: '基础设施', en: 'Infrastructure', description: { zh: '围绕数字基础设施、能源与公用事业，研究需求持续性、项目经济性及融资结构。结合对相关供应商的实地调研，评估建设与交付能力、资本开支和长期现金流。', en: 'Across digital infrastructure, energy and utilities, we study demand durability, project economics and financing structures. Site visits to relevant suppliers inform our assessment of construction and delivery capabilities, capital expenditure and long-term cash flows.' } },
   { id: 'quantitative', zh: '量化策略', en: 'Quantitative Strategies', description: { zh: '以数据和模型研究投资信号，通过样本外验证、交易成本分析与组合评估，检验策略在不同市场环境下的有效性和可实施性。', en: 'We use data and models to research investment signals, applying out-of-sample validation, trading-cost analysis and portfolio assessment to test effectiveness and implementability across market conditions.' } },
   { id: 'credit', zh: '信用', en: 'Credit', description: { zh: '围绕偿付能力与资本结构，分析企业现金流、债务条款和信用利差，在收益补偿、违约风险与回收价值之间作出审慎判断。', en: 'We analyze creditworthiness and capital structures through corporate cash flows, debt terms and credit spreads, weighing compensation for risk against default exposure and recovery value.' } },
@@ -43,6 +44,7 @@ export const researchPortfolio = Object.entries(researchArticles).map(([page, ar
 // A personal research address is used only after the owner confirms it for this site.
 export const researchEmail = null;
 export const descriptions = {
+  culture: { zh: '恒峰资本的文化与人才方向，面向全球宏观、量化研究与工程人才开启长期对话。', en: 'Explore our culture and long-term opportunities across macro research, quantitative research and engineering.' },
   views: { zh: '恒峰资本对政策周期、汇率与跨市场定价的独立观察。', en: 'Independent perspectives on policy cycles, currencies and cross-market pricing.' },
   ...Object.fromEntries(viewArticles.map(article => [article.id, article.view])),
   home: { zh: '恒峰资本官方网站。聚焦全球宏观、量化权益与跨资产研究，持续关注政策周期、资本流动、人民币资产与风险管理。', en: 'The official website of Hengfeng Capital, focused on global macro, quantitative equity and cross-asset research across policy cycles, capital flows and risk management.' },

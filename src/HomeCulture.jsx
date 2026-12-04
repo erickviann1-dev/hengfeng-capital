@@ -30,10 +30,10 @@ export function HomeCulture({ locale }) {
     <div className="wrap">
       <div className="home-culture-layout">
         <div className="home-culture-copy">
-          <p className="home-culture-kicker">PURPOSE &amp; CULTURE</p>
+          <p className="home-culture-kicker">CULTURE &amp; CAREERS</p>
           <h2 id="home-culture-title">{zh ? <><span>独立思考，</span><span>长久同行。</span></> : <><span>Independent minds.</span><span>Lasting partnerships.</span></>}</h2>
           <p className="home-culture-intro">{zh ? '一家机构的品格，体现在如何思考、如何共事，以及如何对待他人的信任。' : 'The character of a firm is shaped by how its people think, work together and honour the trust placed in them.'}</p>
-          <a className="home-culture-link" href={route(locale, 'responsibility')}>{zh ? '探索我们的文化' : 'Explore our culture'}<svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8h28M23 2l6 6-6 6"/></svg></a>
+          <a className="home-culture-link" href={route(locale, 'culture')}>{zh ? '探索文化与人才方向' : 'Explore culture & careers'}<svg viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8h28M23 2l6 6-6 6"/></svg></a>
         </div>
         <figure className="home-culture-scene">
           <img src="/assets/culture-courtyard-v2.webp" width="1940" height="811" alt="" loading="lazy" decoding="async"/>

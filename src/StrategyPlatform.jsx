@@ -7,7 +7,7 @@ export function StrategyPlatform({ locale }) {
   return <section className="strategy-platform" id="investment-platform" aria-labelledby="strategy-platform-title">
     <div className="wrap">
       <div className="strategy-platform-banner">
-        <img src="/assets/city-new-york-v3.webp" width="3840" height="2159" alt="" loading="eager" decoding="async"/>
+        <img src="/assets/views-policy-liquidity.jpg" width="3840" height="2159" alt="" loading="eager" decoding="async"/>
         <div className="strategy-platform-shade" aria-hidden="true"/>
         <div className="strategy-platform-statement">
           <p className="strategy-platform-eyebrow">OUR INVESTMENT APPROACH</p>

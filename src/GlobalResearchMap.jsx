@@ -154,10 +154,10 @@ export function GlobalResearchMap({ locale }) {
   }, []);
 
   const statistics = [
-    ['3', zh ? '员工所在地' : 'EMPLOYEE LOCATIONS', '+', ''],
-    ['6', zh ? '全球交易所' : 'GLOBAL EXCHANGES', '+', ''],
-    [zh ? '宏观 × 量化' : 'MACRO × QUANT', zh ? '协同研究' : 'COLLABORATIVE RESEARCH', '', '', 'research'],
-    [String(strategies.length), zh ? '投资领域' : 'INVESTMENT AREAS', '', ''],
+    [zh ? '研究驱动' : 'Research-Driven', zh ? '宏观逻辑与量化实证' : 'MACRO & EMPIRICAL EVIDENCE', '', '', 'research'],
+    [zh ? '多策略协同' : 'Multi-Strategy', zh ? '跨资产与跨市场配置' : 'CROSS-ASSET ALLOCATION', '', '', 'research'],
+    [zh ? '风险为先' : 'Risk-First', zh ? '独立预算与回撤纪律' : 'RISK BUDGETS & DISCIPLINE', '', '', 'research'],
+    [zh ? '长期视野' : 'Long-Term', zh ? '审慎资本管理' : 'PRUDENT CAPITAL MANAGEMENT', '', '', 'research'],
   ];
 
   return <figure id="global-research-map" className="global-research-map">
