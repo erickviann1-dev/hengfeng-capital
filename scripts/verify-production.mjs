@@ -77,7 +77,9 @@ for (const url of docs.keys()) {
   assert(sitemap.includes(`<loc>${origin}${url}</loc>`), `Sitemap missing URL: ${url}`);
 }
 for (const locale of ['zh', 'en']) {
-  assert(docs.get(`/${locale}/culture/`).includes(`/${locale}/contact/?topic=careers`), `Missing careers CTA on /${locale}/culture/`);
+  assert(docs.get(`/${locale}/culture/`).includes(`/${locale}/open-roles/`), `Missing open-roles CTA on /${locale}/culture/`);
+  assert(docs.get(`/${locale}/open-roles/`).includes(`/${locale}/apply/`), `Missing apply CTA on /${locale}/open-roles/`);
+  assert(docs.has(`/${locale}/apply/`), `Missing dedicated apply page /${locale}/apply/`);
 }
 
 // 6. Production contact API payload compatibility

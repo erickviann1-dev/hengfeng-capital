@@ -495,7 +495,13 @@ export function InstitutionalContact({ locale }) {
         <div className="contact-introduction">
           <p className="section-kicker eyebrow gold">INSTITUTIONAL ENQUIRIES</p>
           <h2 className="section-title" id="contact-enquiries-title">{t('给恒峰资本留言', 'Write to Hengfeng Capital')}</h2>
-          <p>{t('欢迎研究交流、机构合作与长期人才对话。请先选择联络事由。', 'For research, institutional partnerships and long-term career conversations, please select an enquiry topic.')}</p>
+          <p>{t('欢迎机构合作、研究交流与投资者关系问询。请先选择联络事由。', 'For institutional partnerships, research dialogue and investor relations enquiries, please select a topic below.')}</p>
+          <p style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid #d5cfc2', fontSize: '13.5px', color: '#555a56' }}>
+            {t('正在关注投研或量化职业机会？', 'Exploring research or quantitative career opportunities? ')}{' '}
+            <a href={route(locale, 'open-roles')} style={{ color: '#151716', textDecoration: 'underline', textUnderlineOffset: '4px' }}>
+              {t('前往独立开放岗位与在线申请门户 →', 'Visit our dedicated Open Roles & Application portal →')}
+            </a>
+          </p>
         </div>
         <ContactForm locale={locale}/>
       </div>

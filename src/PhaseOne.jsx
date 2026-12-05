@@ -528,10 +528,6 @@ export function CulturePage({ locale }) {
   const t = tr(locale);
   const [activeHabit, setActiveHabit] = useState(0);
   const [deckIndex, setDeckIndex] = useState(0);
-  const [deptFilter, setDeptFilter] = useState('all');
-  const [trackFilter, setTrackFilter] = useState('all');
-  const [locFilter, setLocFilter] = useState('all');
-  const [openRole, setOpenRole] = useState(CAREER_ROLES[0].id);
   const isHoverCapable = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   const officeDeck = [
@@ -651,12 +647,6 @@ export function CulturePage({ locale }) {
       note: t('复盘文化：推翻一个脆弱假设，与发现一次定价偏差享有同等的专业尊重。', 'Culture: falsifying a fragile hypothesis earns the same respect as uncovering a mispriced opportunity.'),
     },
   ];
-
-  const filteredRoles = CAREER_ROLES.filter(r =>
-    (deptFilter === 'all' || r.department === deptFilter) &&
-    (trackFilter === 'all' || r.tracks.includes(trackFilter)) &&
-    (locFilter === 'all' || r.locations.includes(locFilter))
-  );
 
   const currentEnv = environment[activeHabit];
   const prevSlide = () => setDeckIndex(i => (i + officeDeck.length - 1) % officeDeck.length);
@@ -789,155 +779,58 @@ export function CulturePage({ locale }) {
         </div>
       </section>
 
-      <section className="phase-roles phase-section" id="open-roles" aria-labelledby="phase-roles-title">
-        <div className="wrap">
-          <div className="phase-heading">
-            <div>
-              <p className="phase-kicker">OPEN ROLES</p>
-              <h2 id="phase-roles-title">{t('开放岗位', 'Open Positions')}</h2>
-            </div>
-            <p>
+      <section className="phase-careers-gateway" id="open-roles" aria-labelledby="phase-careers-gateway-title">
+        <div className="wrap phase-careers-gateway-grid">
+          <div>
+            <p className="phase-kicker">JOIN HENGFENG · CAREERS</p>
+            <h2 id="phase-careers-gateway-title">
               {t(
-                '按研究方向、岗位类型与工作地点浏览当前开放机会，选择对应岗位即可直接在线提交申请与简历（CV）。',
-                'Filter open positions by discipline, position type and office location, then apply directly online with your CV.'
+                <>加入恒峰，<br />与独立思考者同行。</>,
+                <>Join Hengfeng.<br />Build alongside independent thinkers.</>
+              )}
+            </h2>
+            <p className="phase-careers-gateway-deck">
+              {t(
+                '我们在北京、香港与纽约持续招募全球宏观、量化研究、基本面及权益投研人才。进入独立岗位门户浏览完整职责（JD），并通过专属加密通道直接提交申请与个人履历。',
+                'We recruit across Beijing, Hong Kong and New York in global macro, quantitative research, fundamental analysis and equities. Explore full role mandates and submit your CV through our dedicated candidate portal.'
               )}
             </p>
-          </div>
-
-          <div className="phase-role-filters" role="region" aria-label={t('筛选开放岗位', 'Filter open roles')}>
-            <div className="phase-filter-group">
-              <span>{t('职能方向', 'DISCIPLINE')}</span>
-              <div>
-                {[
-                  ['all', t('全部', 'All')],
-                  ['quant', t('量化研究', 'Quantitative')],
-                  ['macro', t('全球宏观', 'Global Macro')],
-                  ['fundamental', t('基本面研究', 'Fundamental')],
-                  ['equity', t('权益投资', 'Equities')],
-                ].map(([val, label]) => (
-                  <button
-                    key={val}
-                    type="button"
-                    className={deptFilter === val ? 'is-active' : ''}
-                    onClick={() => setDeptFilter(val)}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="phase-filter-group">
-              <span>{t('岗位类型', 'TRACK')}</span>
-              <div>
-                {[
-                  ['all', t('全部', 'All')],
-                  ['fulltime', t('全职', 'Full-Time')],
-                  ['intern', t('实习生', 'Internship')],
-                ].map(([val, label]) => (
-                  <button
-                    key={val}
-                    type="button"
-                    className={trackFilter === val ? 'is-active' : ''}
-                    onClick={() => setTrackFilter(val)}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="phase-filter-group">
-              <span>{t('工作地点', 'LOCATION')}</span>
-              <div>
-                {[
-                  ['all', t('全部', 'All')],
-                  ['beijing', t('北京', 'Beijing')],
-                  ['hongkong', t('香港', 'Hong Kong')],
-                  ['newyork', t('纽约（美国）', 'New York (US)')],
-                ].map(([val, label]) => (
-                  <button
-                    key={val}
-                    type="button"
-                    className={locFilter === val ? 'is-active' : ''}
-                    onClick={() => setLocFilter(val)}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
+            <div className="phase-careers-gateway-actions">
+              <SlashButton href={route(locale, 'open-roles')} tone="light">
+                {t(`探索开放岗位（${CAREER_ROLES.length}）`, `Explore Open Roles (${CAREER_ROLES.length})`)}
+              </SlashButton>
+              <a className="phase-careers-gateway-sublink" href={`${route(locale, 'apply')}?role=general`}>
+                {t('或直接提交开放性申请 →', 'Or submit a general candidacy →')}
+              </a>
             </div>
           </div>
 
-          <div className="phase-role-list">
-            {filteredRoles.length === 0 ? (
-              <div className="phase-role-empty">
-                <p>{t('当前筛选条件下暂无对应条目。您可直接重置筛选，或通过开放性投递与我们建立联系。', 'No roles match the selected filters. Clear filters or reach out for general consideration.')}</p>
-                <button
-                  type="button"
-                  onClick={() => { setDeptFilter('all'); setTrackFilter('all'); setLocFilter('all'); }}
-                >
-                  {t('重置全部筛选', 'Reset filters')}
-                </button>
-              </div>
-            ) : (
-              filteredRoles.map(roleItem => {
-                const expanded = openRole === roleItem.id;
-                return (
-                  <article key={roleItem.id} className={`phase-role-item${expanded ? ' is-open' : ''}`}>
-                    <button
-                      type="button"
-                      className="phase-role-trigger"
-                      aria-expanded={expanded}
-                      aria-controls={`role-panel-${roleItem.id}`}
-                      onClick={() => setOpenRole(expanded ? '' : roleItem.id)}
-                    >
-                      <span className="phase-role-main">
-                        <span className="phase-role-dept">{roleItem.departmentLabel[locale]}</span>
-                        <strong>{roleItem.title[locale]}</strong>
-                      </span>
-                      <span className="phase-role-meta">
-                        <span>{roleItem.trackLabel[locale]}</span>
-                        <em>{roleItem.locationLabel[locale]}</em>
-                      </span>
-                      <span className="phase-role-plus" aria-hidden="true" />
-                    </button>
-
-                    <div id={`role-panel-${roleItem.id}`} className="phase-role-collapse" aria-hidden={!expanded}>
-                      <div className="phase-role-body">
-                        <p className="phase-role-summary">{roleItem.summary[locale]}</p>
-                        <div className="phase-role-cols">
-                          <div>
-                            <h4>{t('你将参与的工作', 'What You Will Work On')}</h4>
-                            <ul>
-                              {roleItem.work[locale].map(line => <li key={line}>{line}</li>)}
-                            </ul>
-                          </div>
-                          <div>
-                            <h4>{t('我们期待的你', 'What We Look For')}</h4>
-                            <ul>
-                              {roleItem.lookingFor[locale].map(line => <li key={line}>{line}</li>)}
-                            </ul>
-                          </div>
-                        </div>
-                        <div className="phase-role-actions">
-                          <SlashButton
-                            href={`${route(locale, 'contact')}?topic=careers&role=${roleItem.id}`}
-                            tone="dark"
-                          >
-                            {t('申请此岗位', 'Apply for this role')}
-                          </SlashButton>
-                          <span className="phase-role-email-hint">
-                            {t('或直接发送简历至 contact@hengfengcap.com', 'Or email your resume to contact@hengfengcap.com')}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })
-            )}
-          </div>
+          <nav className="phase-careers-tracks" aria-label={t('按研究方向浏览岗位', 'Browse open roles by discipline')}>
+            <a className="phase-careers-track-row" href={`${route(locale, 'open-roles')}?dept=macro`}>
+              <span className="phase-careers-track-num">I</span>
+              <span>
+                <strong>{t('全球宏观研究', 'Global Macro Research')}</strong>
+                <em>{t('全职 · 香港 / 纽约（美国）', 'Full-Time · Hong Kong / New York (US)')}</em>
+              </span>
+              <span className="phase-careers-track-arrow" aria-hidden="true">→</span>
+            </a>
+            <a className="phase-careers-track-row" href={`${route(locale, 'open-roles')}?dept=quant`}>
+              <span className="phase-careers-track-num">II</span>
+              <span>
+                <strong>{t('量化研究与实习项目', 'Quantitative Research & Internships')}</strong>
+                <em>{t('全职与实习生 · 北京 / 香港 / 纽约（美国）', 'Full-Time & Intern · Beijing / Hong Kong / New York')}</em>
+              </span>
+              <span className="phase-careers-track-arrow" aria-hidden="true">→</span>
+            </a>
+            <a className="phase-careers-track-row" href={`${route(locale, 'open-roles')}?dept=fundamental`}>
+              <span className="phase-careers-track-num">III</span>
+              <span>
+                <strong>{t('基本面与权益投资研究', 'Fundamental & Equity Research')}</strong>
+                <em>{t('全职 · 香港', 'Full-Time · Hong Kong')}</em>
+              </span>
+              <span className="phase-careers-track-arrow" aria-hidden="true">→</span>
+            </a>
+          </nav>
         </div>
       </section>
 
@@ -977,8 +870,8 @@ export function CulturePage({ locale }) {
               'Whether you come from a leading investment firm, research lab or university, if you bring independent depth in macro, field industry research, quantitative modelling or engineering, we welcome a lasting dialogue.'
             )}
           </p>
-          <SlashButton href={`${route(locale, 'contact')}?topic=careers`} tone="dark">
-            {t('联系恒峰团队', 'Connect with our team')}
+          <SlashButton href={route(locale, 'open-roles')} tone="dark">
+            {t('浏览开放岗位与在线申请', 'Explore open roles & apply')}
           </SlashButton>
         </div>
       </section>

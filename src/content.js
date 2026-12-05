@@ -1,7 +1,7 @@
 import { researchArticles, researchPaths } from './researchContent.js';
 import { viewArticles, viewPaths } from './viewsContent.js';
 export const pages = ['home', 'about', 'strategies', 'philosophy', 'views', 'responsibility', 'culture', 'contact'];
-export const allPages = [...pages, ...Object.keys(viewPaths), 'legal', ...Object.keys(researchPaths)];
+export const allPages = [...pages, 'open-roles', 'apply', ...Object.keys(viewPaths), 'legal', ...Object.keys(researchPaths)];
 export const pageInfo = {
   home: { zh: '首页', en: 'Home' },
   about: { zh: '关于恒峰', en: 'About Hengfeng' },
@@ -11,8 +11,10 @@ export const pageInfo = {
   ...Object.fromEntries(viewArticles.map(article => [article.id, article.title])),
   responsibility: { zh: '文化与人才', en: 'Culture & Careers' },
   culture: { zh: '文化与人才', en: 'Culture & Careers' },
+  'open-roles': { zh: '开放岗位', en: 'Open Roles' },
+  apply: { zh: '在线申请', en: 'Apply' },
   contact: { zh: '联系我们', en: 'Contact Us' },
-  legal: { zh: '法律与合规声明', en: 'Legal & Compliance Notice' },
+  legal: { zh: '法律与合规声明', en: 'Legal & Regulatory Disclosures' },
   ...Object.fromEntries(Object.entries(researchArticles).map(([key, article]) => [key, article.title])),
 };
 export function route(locale, page = 'home') { if (typeof window !== 'undefined' && window.location.protocol === 'file:') return `./${locale}-${page}.html`; return `/${locale}/${page === 'home' ? '' : `${viewPaths[page] || researchPaths[page] || page}/`}`; }
@@ -44,7 +46,9 @@ export const researchPortfolio = Object.entries(researchArticles).map(([page, ar
 // A personal research address is used only after the owner confirms it for this site.
 export const researchEmail = null;
 export const descriptions = {
-  culture: { zh: '恒峰资本的文化与人才方向，面向全球宏观、量化研究与工程人才开启长期对话。', en: 'Explore our culture and long-term opportunities across macro research, quantitative research and engineering.' },
+  culture: { zh: '恒峰资本的文化与人才理念，面向全球宏观、量化研究与基本面投研人才开启长期对话。', en: 'Explore Hengfeng Capital’s research culture and career philosophy across Beijing, Hong Kong and New York.' },
+  'open-roles': { zh: '浏览恒峰资本在北京、香港与纽约的开放岗位，涵盖全球宏观、量化研究、基本面与权益投资方向。', en: 'Explore open positions at Hengfeng Capital across Beijing, Hong Kong and New York in global macro, quantitative and fundamental research.' },
+  apply: { zh: '恒峰资本独立人才申请通道，支持直接选择意向岗位与办公地点并保密提交个人简历（CV）。', en: 'Dedicated confidential application portal for Hengfeng Capital research and quantitative roles.' },
   views: { zh: '恒峰资本对政策周期、汇率与跨市场定价的独立观察。', en: 'Independent perspectives on policy cycles, currencies and cross-market pricing.' },
   ...Object.fromEntries(viewArticles.map(article => [article.id, article.view])),
   home: { zh: '恒峰资本官方网站。聚焦全球宏观、量化权益与跨资产研究，持续关注政策周期、资本流动、人民币资产与风险管理。', en: 'The official website of Hengfeng Capital, focused on global macro, quantitative equity and cross-asset research across policy cycles, capital flows and risk management.' },
@@ -53,6 +57,6 @@ export const descriptions = {
   philosophy: { zh: '以长期视野研究 AI 与科技创新，通过独立研究、系统验证和投资纪律评估价值创造、资本配置与长期合作。', en: 'A long-term perspective on AI and technological innovation, supported by independent research, systematic validation and investment discipline.' },
   responsibility: { zh: '恒峰资本以使命与责任定义长期标准，将与价值创造相关的治理、环境与社会因素纳入研究、风险判断与持续复核。', en: 'Hengfeng Capital defines its long-term standards through purpose and stewardship, integrating material governance, environmental and social factors into research, risk judgment and ongoing review.' },
   contact: { zh: '恒峰资本机构合作与研究交流。', en: 'Institutional enquiries and research correspondence with Hengfeng Capital.' },
-  legal: { zh: '恒峰资本网站法律与合规声明，包括信息用途、投资风险、地域限制、研究观点及知识产权说明。', en: 'Hengfeng Capital legal and compliance notice covering use of information, investment risk, jurisdiction, research views and intellectual property.' },
+  legal: { zh: '恒峰资本法律与合规声明：涵盖非公开要约边界、合格投资者限定、风险提示、反仿冒防诈骗公告、AI 训练限制及隐私治理。', en: 'Hengfeng Capital legal and regulatory disclosures, including offering limitations, risk factors, brand impersonation notice, IP/AI restrictions and privacy governance.' },
   ...Object.fromEntries(Object.entries(researchArticles).map(([key, article]) => [key, article.intro])),
 };
