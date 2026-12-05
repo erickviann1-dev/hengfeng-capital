@@ -1017,6 +1017,11 @@ html[lang="en"] .about-charter-refuse {
   background: #f5f3ee;
 }
 
+.about-map-band--lead {
+  padding: clamp(12px, 1.6vw, 24px) 0 clamp(24px, 3vw, 40px);
+  border-bottom: 1px solid #d5cfc2;
+}
+
 @media (max-width: 1024px) {
   .about-letter-spread,
   .about-film-header,

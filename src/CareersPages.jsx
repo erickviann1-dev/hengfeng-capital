@@ -66,7 +66,7 @@ export function OpenRolesPage({ locale }) {
     <div className="careers-portal">
       <section className="careers-portal-hero">
         <div className="wrap">
-          <nav className="breadcrumbs" aria-label={t('面包屑导航', 'Breadcrumb')}>
+          <nav className="breadcrumbs breadcrumbs--light" aria-label={t('面包屑导航', 'Breadcrumb')}>
             <a href={route(locale)}>{t('首页', 'Home')}</a>
             <span aria-hidden="true">/</span>
             <a href={route(locale, 'culture')}>{pageInfo.culture[locale]}</a>
@@ -251,7 +251,7 @@ export function OpenRolesPage({ locale }) {
                           </div>
                         </div>
                         <div className="phase-role-actions">
-                          <a className="mlp-btn mlp-btn--dark" href={`${route(locale, 'apply')}?role=${roleItem.id}`}>
+                          <a className="careers-solid-btn" href={`${route(locale, 'apply')}?role=${roleItem.id}`}>
                             <span>{t('申请此岗位', 'Apply for this role')}</span>
                             <Arrow />
                           </a>
@@ -278,7 +278,7 @@ export function OpenRolesPage({ locale }) {
                 )}
               </p>
             </div>
-            <a className="mlp-btn mlp-btn--dark" href={`${route(locale, 'apply')}?role=general`}>
+            <a className="careers-solid-btn" href={`${route(locale, 'apply')}?role=general`}>
               <span>{t('前往独立申请页', 'Open Application Portal')}</span>
               <Arrow />
             </a>
@@ -558,7 +558,7 @@ export function CareerApplyPage({ locale }) {
     <div className="careers-apply-page">
       <section className="careers-apply-hero">
         <div className="wrap">
-          <nav className="breadcrumbs" aria-label={t('面包屑导航', 'Breadcrumb')}>
+          <nav className="breadcrumbs breadcrumbs--light" aria-label={t('面包屑导航', 'Breadcrumb')}>
             <a href={route(locale)}>{t('首页', 'Home')}</a>
             <span aria-hidden="true">/</span>
             <a href={route(locale, 'culture')}>{pageInfo.culture[locale]}</a>

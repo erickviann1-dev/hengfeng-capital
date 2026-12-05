@@ -142,6 +142,12 @@ export function InstitutionalAbout({ locale }) {
         </div>
       </section>
 
+      <section className="about-map-band about-map-band--lead">
+        <div className="wrap">
+          <GlobalResearchMap locale={locale} />
+        </div>
+      </section>
+
       <section className="about-letter-section">
         <div className="wrap">
           <div className="about-letter-spread">
@@ -376,12 +382,6 @@ export function InstitutionalAbout({ locale }) {
             </blockquote>
             <Link href={route(locale, 'contact')}>{t('开启机构对话', 'Initiate an institutional dialogue')}</Link>
           </div>
-        </div>
-      </section>
-
-      <section className="about-map-band">
-        <div className="wrap">
-          <GlobalResearchMap locale={locale} />
         </div>
       </section>
 
