@@ -1,4 +1,4 @@
-@font-face{font-family:'Noto Serif SC Complete';font-style:normal;font-weight:100 900;font-display:swap;src:url('/assets/fonts/noto-serif-sc-complete-2bac54dd.woff2') format('woff2')}
+@font-face{font-family:'Noto Serif SC Complete';font-style:normal;font-weight:100 900;font-display:swap;src:url('/assets/fonts/noto-serif-sc-complete-fff95bdf.woff2') format('woff2')}
 :root{--serif:'Noto Serif SC Complete','Noto Serif SC','Songti SC','SimSun',serif;--font-serif:var(--serif)}
 html[lang=en]{--font-serif:var(--english)}
 @media(max-width:800px){.institutional-focus>article:nth-child(n){border-left:0;border-right:0;padding-inline:0}}

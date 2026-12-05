@@ -380,7 +380,7 @@
 }
 
 .about-charter-num {
-  font-family: 'Prata', var(--font-serif), Georgia, serif;
+  font-family: var(--english);
   font-size: 13px;
   color: #cbb58d;
   letter-spacing: .04em;

@@ -1,0 +1,239 @@
+/* ==========================================================================
+   Hengfeng Capital — Unified Typography System
+   - Chinese Headings : Original Noto Serif SC (Complete Subset, 0 missing)
+   - English Display & UI : Helvetica Neue / Helvetica (macOS/iOS) + Self-hosted Inter (Windows)
+   - Chinese Body     : System PingFang SC / Microsoft YaHei (original clean readability)
+   - Unified 5-Tier Institutional Type Scale across all routes
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/assets/fonts/inter-latin-var.woff2') format('woff2');
+}
+
+:root {
+  --serif: 'Noto Serif SC Complete', 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-serif: var(--serif);
+  --english: 'Helvetica Neue', Helvetica, 'Inter', Arial, sans-serif;
+  --sans: 'Helvetica Neue', Helvetica, 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+
+  /* 5-Tier Institutional Type Scale (Chinese Desktop 1440px -> Mobile 390px) */
+  --type-display: clamp(42px, min(5.3vw, 8.6vh), 76px);
+  --type-page-h1: clamp(34px, 3.88vw, 56px);
+  --type-article-h1: clamp(30px, 3.06vw, 44px);
+  --type-section-h2: clamp(26px, 2.78vw, 40px);
+  --type-sub-h2: clamp(22px, 1.95vw, 28px);
+  --type-body: 15.5px;
+}
+
+html[lang=en] {
+  --font-serif: var(--english);
+  --type-display: clamp(38px, min(4.9vw, 8vh), 72px);
+  --type-page-h1: clamp(34px, 3.85vw, 56px);
+  --type-article-h1: clamp(28px, 3.1vw, 44px);
+  --type-section-h2: clamp(26px, 2.8vw, 40px);
+  --type-sub-h2: clamp(21px, 1.95vw, 28px);
+  --type-body: 15.5px;
+}
+
+body {
+  font-family: var(--sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+.wordmark-zh {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+.copyright,
+.contact-city-english,
+.eyebrow,
+.section-kicker,
+.about-kicker,
+.contact-protocol-label,
+.footer-label {
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Tier 1: Display Hero H1 (Homepage Only) --- */
+.hero.phase-hero h1 {
+  font-family: var(--font-serif);
+  font-size: var(--type-display);
+  font-weight: 400;
+  line-height: 1.32;
+}
+
+html[lang=en] .hero.phase-hero h1 {
+  font-family: var(--english);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+/* --- Tier 2: Standard Top-Level Inner Page H1 (All Primary Pages Unified) --- */
+.inner-hero.institutional-title h1,
+.about-cinema-masthead h1,
+.about-hero h1,
+.views-heading h1,
+.phase-culture-hero h1,
+.careers-portal-hero h1,
+.careers-apply-hero h1,
+.legal-mono-hero h1 {
+  font-family: var(--font-serif);
+  font-size: var(--type-page-h1);
+  line-height: 1.28;
+  font-weight: 400;
+}
+
+html[lang=en] .inner-hero.institutional-title h1,
+html[lang=en] .about-cinema-masthead h1,
+html[lang=en] .about-hero h1,
+html[lang=en] .views-heading h1,
+html[lang=en] .phase-culture-hero h1,
+html[lang=en] .careers-portal-hero h1,
+html[lang=en] .careers-apply-hero h1,
+html[lang=en] .legal-mono-hero h1 {
+  font-family: var(--english);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* --- Tier 3: Research Framework & Long-Form Article H1 --- */
+.research-hero h1,
+.views-detail-head h1 {
+  font-family: var(--font-serif);
+  font-size: var(--type-article-h1);
+  line-height: 1.34;
+  font-weight: 400;
+}
+
+html[lang=en] .research-hero h1,
+html[lang=en] .views-detail-head h1 {
+  font-family: var(--english);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.018em;
+}
+
+/* --- Tier 4: Primary Section H2 (Unified Across Homepage & All Inner Pages) --- */
+.section-title,
+.mlp-about-body h2,
+.mlp-accgrid-head h2,
+.phase-risk h2,
+.mlp-insights-head h2,
+.mlp-promo h2,
+.about-film-header h2,
+.about-manifesto-grid h2,
+.about-teams-head h2,
+.about-selective-head h2,
+.portfolio-lens-heading h2,
+.philosophy-outlook h2,
+.phase-hubs-head h2,
+.phase-qualities-head h2,
+.phase-env-head h2,
+.phase-careers-gateway h2,
+.phase-heading h2,
+.phase-talent-close h2,
+.contact-page--editorial .contact-introduction .section-title,
+.mrs-stage-head h2,
+.mrs-discipline-head h2,
+.qrs-arch-head h2,
+.qrs-standards-head h2 {
+  font-family: var(--font-serif);
+  font-size: var(--type-section-h2);
+  line-height: 1.34;
+  font-weight: 400;
+}
+
+html[lang=en] .section-title,
+html[lang=en] .mlp-about-body h2,
+html[lang=en] .mlp-accgrid-head h2,
+html[lang=en] .phase-risk h2,
+html[lang=en] .mlp-insights-head h2,
+html[lang=en] .mlp-promo h2,
+html[lang=en] .about-film-header h2,
+html[lang=en] .about-manifesto-grid h2,
+html[lang=en] .about-teams-head h2,
+html[lang=en] .about-selective-head h2,
+html[lang=en] .portfolio-lens-heading h2,
+html[lang=en] .philosophy-outlook h2,
+html[lang=en] .phase-hubs-head h2,
+html[lang=en] .phase-qualities-head h2,
+html[lang=en] .phase-env-head h2,
+html[lang=en] .phase-careers-gateway h2,
+html[lang=en] .phase-heading h2,
+html[lang=en] .phase-talent-close h2,
+html[lang=en] .contact-page--editorial .contact-introduction .section-title,
+html[lang=en] .mrs-stage-head h2,
+html[lang=en] .mrs-discipline-head h2,
+html[lang=en] .qrs-arch-head h2,
+html[lang=en] .qrs-standards-head h2 {
+  font-family: var(--english);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.018em;
+}
+
+/* --- Tier 5: Compact / Secondary H2 --- */
+.legal-clause-head h2,
+.views-toolbar h2,
+.views-reading h2,
+.views-detail .views-article-section h2,
+.apply-dossier-meta h2,
+.next-page h2,
+.research-opening h2,
+.research-focus h2,
+.research-judgment h2 {
+  font-family: var(--font-serif);
+  font-size: var(--type-sub-h2);
+  line-height: 1.38;
+  font-weight: 400;
+}
+
+html[lang=en] .legal-clause-head h2,
+html[lang=en] .views-toolbar h2,
+html[lang=en] .views-reading h2,
+html[lang=en] .views-detail .views-article-section h2,
+html[lang=en] .apply-dossier-meta h2,
+html[lang=en] .next-page h2,
+html[lang=en] .research-opening h2,
+html[lang=en] .research-focus h2,
+html[lang=en] .research-judgment h2 {
+  font-family: var(--english);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.014em;
+}
+
+/* --- English subtitles / decks under Chinese PageTitle --- */
+.inner-hero .english,
+.hero-english {
+  font-family: var(--english);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* --- Unified Body Copy Baseline --- */
+.contact-page--editorial .contact-introduction .contact-intro-deck,
+.about-manifesto-body p,
+.about-team-desc,
+.philosophy-outlook-body p,
+.portfolio-lens-heading p,
+.core-capability p {
+  font-size: var(--type-body);
+  line-height: 1.95;
+}
+
+@media (max-width: 520px) {
+  :root,
+  html[lang=en] {
+    --type-body: 14.5px;
+  }
+}
