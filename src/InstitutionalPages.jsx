@@ -495,15 +495,53 @@ export function InstitutionalContact({ locale }) {
         <div className="contact-introduction">
           <p className="section-kicker eyebrow gold">INSTITUTIONAL ENQUIRIES</p>
           <h2 className="section-title" id="contact-enquiries-title">{t('给恒峰资本留言', 'Write to Hengfeng Capital')}</h2>
-          <p>{t('欢迎机构合作、研究交流与投资者关系问询。请先选择联络事由。', 'For institutional partnerships, research dialogue and investor relations enquiries, please select a topic below.')}</p>
-          <p style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid #d5cfc2', fontSize: '13.5px', color: '#555a56' }}>
-            {t('正在关注投研或量化职业机会？', 'Exploring research or quantitative career opportunities? ')}{' '}
-            <a href={route(locale, 'open-roles')} style={{ color: '#151716', textDecoration: 'underline', textUnderlineOffset: '4px' }}>
-              {t('前往独立开放岗位与在线申请门户 →', 'Visit our dedicated Open Roles & Application portal →')}
+          <p className="contact-intro-deck">{t('欢迎机构合作、研究交流与投资者关系问询。请先选择联络事由。', 'For institutional partnerships, research dialogue and investor relations enquiries, please select a topic below.')}</p>
+          <p className="contact-careers-bridge">
+            {t('正在关注投研或量化机会？', 'Exploring career opportunities? ')}{' '}
+            <a href={route(locale, 'open-roles')}>
+              {t('前往开放岗位与申请 →', 'Open Roles & Apply →')}
             </a>
           </p>
+          <figure className="contact-studio-plate">
+            <div className="contact-studio-frame">
+              <img
+                src="/assets/contact-research-studio.jpg"
+                alt={t('多层空间纵深的现代投研办公室，前景研究员专注研读资料，后方玻璃讨论室内两位同事围绕研究图表展开交流', 'Architectural depth-of-field view of a modern research studio with an analyst reading in the foreground and two colleagues collaborating inside a glass room behind')}
+                width="1080"
+                height="1440"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>
+              <span>RESEARCH &amp; INSTITUTIONAL DIALOGUE</span>
+              <em>{t('独立研读与跨团队专业交流', 'Focused inquiry & candid dialogue')}</em>
+            </figcaption>
+          </figure>
         </div>
-        <ContactForm locale={locale}/>
+        <div className="contact-form-column">
+          <ContactForm locale={locale}/>
+          <div className="contact-protocol" aria-label={t('机构联络说明', 'Institutional correspondence notes')}>
+            <div>
+              <p className="contact-protocol-label">RESPONSE &amp; DISCRETION</p>
+              <p className="contact-protocol-copy">
+                {t(
+                  '所有机构来函均由对应投研或投资者关系团队直接审阅，所提交资料仅用于内部沟通并严格保密。',
+                  'All correspondence is reviewed directly by our research or investor relations team and treated in strict confidence.'
+                )}
+              </p>
+            </div>
+            <div>
+              <p className="contact-protocol-label">OFFICIAL VERIFICATION</p>
+              <p className="contact-protocol-copy">
+                {t(
+                  '恒峰资本不面向社会公众开展线上募资；任何正式沟通均以 hengfengcap.com 官方域名邮箱为准。',
+                  'Hengfeng Capital does not solicit the general public online. Official communications originate solely from hengfengcap.com.'
+                )}
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </div>;
