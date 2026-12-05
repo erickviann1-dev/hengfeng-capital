@@ -233,8 +233,8 @@ export const HIRING_STEPS = [
     code: 'INITIAL DIALOGUE',
     title: { zh: '投研团队初面', en: 'Research Team Screen' },
     body: {
-      zh: '实行滚动审阅机制，通常在一周内由对应方向研究员与您直接沟通，围绕您的代表性研究经历、建模项目或市场观点展开探讨。',
-      en: 'Applications are reviewed on a rolling basis. Within roughly a week, a member of the relevant research team connects to discuss your key research or analytical work.',
+      zh: '所有申请均由对应方向投研团队滚动审阅；对于背景高度契合的候选人，我们将直接邀请您围绕代表性研究经历、建模项目或市场观点展开初面沟通。',
+      en: 'Applications are reviewed on a rolling basis directly by our research teams. Candidates whose backgrounds align strongly with our needs will be invited to discuss their key research or analytical work.',
     },
   },
   {

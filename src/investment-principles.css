@@ -1,14 +1,173 @@
-.investment-principles .conviction-layout{grid-template-columns:.82fr 1.18fr;gap:80px;align-items:start}
-.principles-visual-column{position:sticky;top:130px;min-width:0}
-.principles-motion{margin:28px 0 0;padding:0;background:transparent;border:0}
-.principles-flow{display:block;width:100%;height:auto;aspect-ratio:500/380;overflow:visible}
-.principles-motion figcaption{display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;padding:3px 5px 0;font:11px/1.6 var(--sans);letter-spacing:.04em;color:#655c4c}
-.principles-visual-note{font:13px/1.9 var(--sans);color:#76756d;max-width:340px;margin-top:23px}
-.investment-principles .conviction-list article{padding-block:28px;scroll-margin-top:130px}
-.investment-principles .conviction-list article:first-child{padding-top:0}
-.investment-principles .conviction-list article.is-reading h3{color:#8a6a39}
-.investment-principles .conviction-list h3{transition:color .4s}
-@media(max-width:1100px){.investment-principles .conviction-layout{gap:44px;grid-template-columns:.8fr 1.2fr}.principles-motion figcaption{font-size:10px;padding-inline:0}}
-@media(max-width:800px){.investment-principles .conviction-layout{grid-template-columns:1fr;gap:35px}.principles-visual-column{position:static}.principles-motion{max-width:440px;margin-top:12px}.principles-flow{max-height:280px}.investment-principles .conviction-list article{padding-block:25px}}
-@media(max-width:520px){.principles-flow{max-height:250px}.principles-motion figcaption{font-size:10px}.investment-principles .conviction-list article{scroll-margin-top:100px}}
-@media(prefers-reduced-motion:reduce){.investment-principles .conviction-list h3{transition:none}}
+.investment-principles .conviction-layout {
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: clamp(44px, 5.5vw, 84px);
+  align-items: start;
+}
+
+.principles-visual-column {
+  position: sticky;
+  top: 118px;
+  min-width: 0;
+}
+
+/* Sovereign-grade Obsidian Precision Plate */
+.principles-plate {
+  margin: 28px 0 0;
+  padding: 20px 22px 18px;
+  background: #141615;
+  color: #f4f1ea;
+  border: 1px solid rgba(203, 181, 141, .22);
+  position: relative;
+}
+
+.principles-plate-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.principles-plate-index {
+  font-family: 'Prata', var(--font-serif), Georgia, serif;
+  font-size: 16px;
+  letter-spacing: .04em;
+  color: #d6c199;
+}
+
+.principles-plate-index em {
+  font-style: normal;
+  font-size: 11px;
+  color: rgba(244, 241, 234, .42);
+  margin-left: 2px;
+}
+
+.principles-plate-code {
+  font: 500 10px/1.3 var(--sans);
+  letter-spacing: .16em;
+  color: rgba(244, 241, 234, .58);
+}
+
+.principles-plate-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  margin: 6px 0;
+  overflow: hidden;
+}
+
+.principles-flow-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.principles-plate-foot {
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.principles-plate-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.principles-plate-meta strong {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.4;
+  color: #f7f5f0;
+}
+
+.principles-plate-meta span {
+  font: 400 12px/1.6 var(--sans);
+  color: rgba(244, 241, 234, .62);
+}
+
+.principles-plate-dots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.principles-plate-dots button {
+  appearance: none;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, .16);
+  background: transparent;
+  padding: 7px 0 2px;
+  text-align: left;
+  font: 400 10.5px/1.2 var(--sans);
+  letter-spacing: .08em;
+  color: rgba(244, 241, 234, .44);
+  cursor: pointer;
+  transition: color .25s ease, border-color .25s ease;
+}
+
+.principles-plate-dots button:hover,
+.principles-plate-dots button.is-active {
+  color: #d6c199;
+  border-top-color: #d6c199;
+}
+
+.investment-principles .conviction-list article {
+  padding-block: 30px;
+  scroll-margin-top: 130px;
+  transition: opacity .35s ease;
+}
+
+.investment-principles .conviction-list article:first-child {
+  padding-top: 0;
+}
+
+.conviction-num {
+  font: 500 10.5px/1.3 var(--sans);
+  letter-spacing: .16em;
+  color: #9b845c;
+  margin: 0 0 8px;
+}
+
+.investment-principles .conviction-list h3 {
+  transition: color .35s ease;
+}
+
+.investment-principles .conviction-list article.is-reading h3 {
+  color: #8a6a39;
+}
+
+@media (max-width: 1100px) {
+  .investment-principles .conviction-layout {
+    gap: 44px;
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .investment-principles .conviction-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .principles-visual-column {
+    position: static;
+  }
+  .principles-plate {
+    max-width: 480px;
+    margin-top: 20px;
+  }
+  .investment-principles .conviction-list article {
+    padding-block: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .investment-principles .conviction-list h3,
+  .principles-plate-dots button {
+    transition: none;
+  }
+}

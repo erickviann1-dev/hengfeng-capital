@@ -145,14 +145,14 @@ export function InstitutionalAbout({ locale }) {
           <figure className="about-diptych-secondary">
             <div className="about-diptych-frame">
               <img
-                src="/assets/about-global-perspective.jpg"
-                alt={t('暮色中挺拔的深色石材与青铜现代金融建筑立面，透出克制的暖色室内光影', 'Minimalist dark limestone and bronze institutional towers rising cleanly into twilight sky')}
+                src="/assets/about-team-meeting.jpg"
+                alt={t('投研小组围坐玻璃会议室展开专注讨论', 'Investment research team discussing findings inside a glass-walled conference room')}
                 loading="lazy"
               />
             </div>
             <figcaption>
-              <span>CROSS-CYCLE PERMANENCE</span>
-              <p>{t('穿越周期的制度设计、研究沉淀与风险边界。', 'Institutional architecture and risk discipline built to endure across cycles.')}</p>
+              <span>INVESTMENT TEAM BRIEFING</span>
+              <p>{t('围绕核心假设、反方证据与风险边界的常态化投研讨论。', 'Regular research reviews testing core theses, counter-evidence and risk limits.')}</p>
             </figcaption>
           </figure>
         </div>

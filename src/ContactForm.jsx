@@ -1,7 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CAREER_ROLES } from './careersData';
 
-const MAX_CV_BYTES = 10 * 1024 * 1024; // 10 MB
+const MAX_CV_BYTES = 5 * 1024 * 1024; // 5 MB
+
+function readFileAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = typeof reader.result === 'string' ? reader.result : '';
+      const comma = result.indexOf(',');
+      resolve(comma >= 0 ? result.slice(comma + 1) : result);
+    };
+    reader.onerror = () => reject(new Error('file_read'));
+    reader.readAsDataURL(file);
+  });
+}
 
 export function ContactForm({ locale }) {
   const t = (zh, en) => (locale === 'zh' ? zh : en);
@@ -97,7 +110,7 @@ export function ContactForm({ locale }) {
       return;
     }
     if (file.size > MAX_CV_BYTES) {
-      setCvError(t('简历文件大小请控制在 10 MB 以内。', 'Resume file size must be under 10 MB.'));
+      setCvError(t('简历文件大小请控制在 5 MB 以内。', 'Resume file size must be under 5 MB.'));
       event.target.value = '';
       setCvFile(null);
       return;
@@ -157,31 +170,85 @@ export function ContactForm({ locale }) {
     const timeout = window.setTimeout(() => controller.abort(), 15000);
     try {
       const host = window.location.hostname;
-      const endpoint = host === 'hengfengcap.com' || host === 'www.hengfengcap.com'
-        ? 'https://analytics.hengfengcap.com/api/contact'
-        : '/api/contact';
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        credentials: 'omit',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        signal: controller.signal,
-        body: JSON.stringify({
-          id: requestId.current,
-          name: applicantName,
-          email: String(values.get('email')).trim(),
-          inquiry: composedInquiry,
-          locale,
-        }),
-      });
-      const result = await response.json();
-      if (!response.ok || result.ok !== true) {
-        if (response.status === 400) throw new Error('invalid');
-        throw new Error('unavailable');
+      const isProd = host === 'hengfengcap.com' || host === 'www.hengfengcap.com';
+      const baseApi = isProd ? 'https://analytics.hengfengcap.com' : '';
+      let storedWithCv = false;
+
+      if (isCareers) {
+        const stageLabel = stageOptions.find(([v]) => v === stage)?.[1] || stage;
+        const locLabel = locationOptions.find(([v]) => v === locationPref)?.[1] || locationPref;
+        const degreeLabel = degreeOptions.find(([v]) => v === degree)?.[1] || degree;
+        const cvPayload = cvFile
+          ? {
+              filename: cvFile.name,
+              mime: cvFile.type || 'application/octet-stream',
+              size: cvFile.size,
+              base64: await readFileAsBase64(cvFile),
+            }
+          : null;
+
+        const appRes = await fetch(`${baseApi}/api/applications`, {
+          method: 'POST',
+          credentials: 'omit',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            id: requestId.current,
+            name: applicantName,
+            email: String(values.get('email')).trim(),
+            role,
+            roleLabel: roleObj ? roleObj.title[locale] : role,
+            track: stage,
+            trackLabel: stageLabel,
+            location: locationPref,
+            locationLabel: locLabel,
+            school: school.trim(),
+            degree,
+            degreeLabel,
+            note: rawNote,
+            locale,
+            cv: cvPayload,
+          }),
+        });
+
+        if (appRes.ok) {
+          const appResult = await appRes.json();
+          if (appResult.ok === true) {
+            storedWithCv = true;
+          }
+        } else if (appRes.status !== 404 && appRes.status !== 405) {
+          if (appRes.status === 400 || appRes.status === 413) throw new Error('invalid');
+          throw new Error('unavailable');
+        }
       }
+
+      if (!storedWithCv) {
+        const endpoint = `${baseApi}/api/contact`;
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          credentials: 'omit',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            id: requestId.current,
+            name: applicantName,
+            email: String(values.get('email')).trim(),
+            inquiry: composedInquiry,
+            locale,
+          }),
+        });
+        const result = await response.json();
+        if (!response.ok || result.ok !== true) {
+          if (response.status === 400) throw new Error('invalid');
+          throw new Error('unavailable');
+        }
+      }
+
       setSubmittedSummary({
         name: applicantName,
         roleTitle: roleObj ? roleObj.title[locale] : t('开放性投递', 'General Application'),
         cvName: cvFile?.name || '',
+        storedWithCv,
       });
       setStatus('success');
       form.reset();
@@ -214,11 +281,11 @@ export function ContactForm({ locale }) {
                 'Your application has been submitted. Our research team reviews applications on a rolling basis and will contact you directly if there is a fit.'
               )
             : t(
-                '您的信息已收到。对应团队通常会在 2 个工作日内回复。',
-                'Your details have been received. The relevant team will usually reply within 2 working days.'
+                '您的信息已收悉并转交对应团队审阅。如事项与恒峰资本相关业务或研究方向契合，我们将直接与您联系。',
+                'Your enquiry has been received and routed to the appropriate team for review. Where relevant, a member of our team will contact you directly.'
               )}
         </p>
-        {isCareers && submittedSummary?.cvName && (
+        {isCareers && submittedSummary?.cvName && !submittedSummary?.storedWithCv && (
           <p className="contact-confirmation-cv">
             {t(
               `已登记简历文件：${submittedSummary.cvName}。如需同步发送 PDF 原件至招聘邮箱，可点击下方链接：`,
@@ -388,7 +455,7 @@ export function ContactForm({ locale }) {
               ) : (
                 <label className="contact-cv-trigger" htmlFor="contact-cv">
                   <span className="contact-cv-title">{t('点击选择简历文件（PDF / Word）', 'Attach resume / CV (PDF or Word)')}</span>
-                  <span className="contact-cv-hint">{t('支持 .pdf / .doc / .docx，大小不超过 10 MB', 'Supports .pdf, .doc, .docx up to 10 MB')}</span>
+                  <span className="contact-cv-hint">{t('支持 .pdf / .doc / .docx，大小不超过 5 MB', 'Supports .pdf, .doc, .docx up to 5 MB')}</span>
                 </label>
               )}
             </div>
@@ -422,10 +489,15 @@ export function ContactForm({ locale }) {
       </div>
 
       <p className="contact-form-note">
-        {t(
-          '我们仅将您提交的信息用于回应您的联系请求，对应团队通常会在 2 个工作日内回复。',
-          'We use the information you submit only to respond to your enquiry. The relevant team will usually reply within 2 working days.'
-        )}
+        {isCareers
+          ? t(
+              '您提交的信息与简历仅用于招聘评估并严格保密。我们将审慎评估每一份申请，并直接联系背景高度契合的候选人。',
+              'Information and materials submitted are kept strictly confidential and used solely for recruiting evaluation. We review every application carefully and contact candidates directly where there is a strong fit.'
+            )
+          : t(
+              '您提交的信息仅用于机构内部审阅与联络并严格保密。如涉及相关合作或研究交流，对应团队将在审阅后与您联系。',
+              'Information submitted is kept strictly confidential for internal review. Where relevant, a member of the appropriate team will be in touch.'
+            )}
       </p>
       {error && <p className="contact-form-error" role="alert">{error}</p>}
       <button className="contact-submit" type="submit" disabled={status === 'sending'}>

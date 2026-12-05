@@ -24,9 +24,13 @@ export function GlobalResearchMap({ locale }) {
     const pointer = { x: 600, y: 260, targetX: 600, targetY: 260, strength: 0, active: false };
     let frame = 0, visible = false, width = 1, height = 1, elapsed = 0, previous = 0;
 
+    // Tight content bounds of worldDots (minX=92, maxX=1130, minY=26, maxY=470) so the map fills the stage cleanly.
+    const MAP_MIN_X = 82, MAP_MIN_Y = 18, MAP_W = 1058, MAP_H = 462;
+
     function paint(time) {
-      const scale = Math.min(width / 1200, height / 520);
-      const offsetX = (width - 1200 * scale) / 2, offsetY = (height - 520 * scale) / 2;
+      const scale = Math.min(width / MAP_W, height / MAP_H);
+      const offsetX = (width - MAP_W * scale) / 2 - MAP_MIN_X * scale;
+      const offsetY = (height - MAP_H * scale) / 2 - MAP_MIN_Y * scale;
       const ratio = Math.min(window.devicePixelRatio || 1, 2.5);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       ctx.clearRect(0, 0, width, height);
@@ -52,8 +56,8 @@ export function GlobalResearchMap({ locale }) {
         const push = influence * 5 / Math.max(distance, 1);
         const accent = Math.max(wave * (.72 + seed * .28), influence);
         const px = x + dx * push, py = y + dy * push + drift - pop * 1.8;
-        // Keep the luminous core fine at desktop scale; a larger viewport must not turn it into a blob.
-        const radius = (width < 520 ? 1.5 + accent * .75 : Math.min(1.15 + accent * .65, 1.5 / scale)) + pop * .22;
+        // Keep the luminous core refined while scaling proportionally on larger desktop canvases.
+        const radius = (width < 520 ? 1.55 + accent * .75 : Math.min(1.32 + accent * .72, 1.75 / scale)) + pop * .24;
         if (accent > .35) {
           ctx.fillStyle = '#bd9248';
           ctx.globalAlpha = (accent - .35) * .14;
@@ -112,9 +116,9 @@ export function GlobalResearchMap({ locale }) {
 
     function move(event) {
       if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
-      const rect = host.getBoundingClientRect(), scale = Math.min(width / 1200, height / 520);
-      pointer.targetX = (event.clientX - rect.left - (width - 1200 * scale) / 2) / scale;
-      pointer.targetY = (event.clientY - rect.top - (height - 520 * scale) / 2) / scale;
+      const rect = host.getBoundingClientRect(), scale = Math.min(width / MAP_W, height / MAP_H);
+      pointer.targetX = (event.clientX - rect.left - (width - MAP_W * scale) / 2) / scale + MAP_MIN_X;
+      pointer.targetY = (event.clientY - rect.top - (height - MAP_H * scale) / 2) / scale + MAP_MIN_Y;
       pointer.active = true;
     }
     const leave = () => { pointer.active = false; };
@@ -169,7 +173,7 @@ export function GlobalResearchMap({ locale }) {
         </div>)}
       </dl>
       <div className="research-map-surface" ref={surface} role="img" aria-label={zh ? '点阵世界地图，金色光缓慢流动，浅色点独立翻动。' : 'A dotted world map with flowing bronze light and individually turning pale dots.'}>
-        <svg className="research-map-fallback" viewBox="0 0 1200 520" aria-hidden="true"><path d={staticDots} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/></svg>
+        <svg className="research-map-fallback" viewBox="82 18 1058 462" aria-hidden="true"><path d={staticDots} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/></svg>
         <canvas ref={canvas} aria-hidden="true"/>
       </div>
     </div>

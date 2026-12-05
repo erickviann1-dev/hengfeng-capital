@@ -133,6 +133,10 @@
   aspect-ratio: 3 / 4;
 }
 
+.about-diptych-secondary .about-diptych-frame img {
+  object-position: 52% 62%;
+}
+
 .about-diptych-frame img {
   display: block;
   width: 100%;
