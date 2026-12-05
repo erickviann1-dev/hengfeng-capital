@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { pageInfo, route, strategies, principles, researchPortfolio } from './content';
 import { ContactForm } from './ContactForm';
 import { InvestmentPrinciples } from './InvestmentPrinciples';
@@ -27,6 +27,31 @@ function Next({ locale, page }) {
 
 export function InstitutionalAbout({ locale }) {
   const t = copy(locale);
+  const reelRef = useRef(null);
+
+  useEffect(() => {
+    const video = reelRef.current;
+    if (!video) return;
+    const reduced = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      video.pause();
+      return;
+    }
+    const p = video.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {});
+    }
+  }, []);
+
+  const firmDossier = [
+    ['FIRM PROFILE', t('立足亚洲、面向全球的多策略投资管理机构', 'Asia-rooted, globally mandated multi-strategy investment firm')],
+    ['CORE STRATEGIES', t('全球宏观 · 量化权益 · 跨资产定价', 'Global Macro · Quantitative Equity · Cross-Asset Pricing')],
+    ['RESEARCH STANDARD', t('事前证伪 · 产业一线核查 · 样本外实证', 'Ex-Ante Falsification · Field Checks · Out-of-Sample Proof')],
+    ['CAPITAL DISCIPLINE', t('容量上限优先于规模 · 情景加权风控', 'Capacity Over Scale · Scenario-Weighted Risk Budgeting')],
+    ['PARTNER ETHOS', t('审慎选择具备跨周期耐心的长期机构伙伴', 'Selective alignment with long-horizon institutional capital')],
+    ['GLOBAL HUBS', t('北京 · 香港 · 纽约', 'Beijing · Hong Kong · New York')],
+  ];
+
   const partnerStandards = [
     [
       'ALIGNMENT ON METHOD',
@@ -64,39 +89,112 @@ export function InstitutionalAbout({ locale }) {
 
   return (
     <div className="about-monograph">
-      <section className="about-hero wrap">
-        <nav className="breadcrumbs" aria-label={t('面包屑导航', 'Breadcrumb')}>
-          <a href={route(locale)}>{t('首页', 'Home')}</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">{pageInfo.about[locale]}</span>
-        </nav>
-        <p className="about-kicker">THE FIRM</p>
-        <h1>
-          {t(
-            <>以独立判断定义标准，<br />只与理解长期价值的资本同行。</>,
-            <>Defined by independent judgment.<br />Aligned with capital built for the long term.</>
-          )}
-        </h1>
-        <p className="about-hero-deck">
-          {t(
-            '恒峰资本是一家立足亚洲、面向全球的多策略投资管理机构，聚焦全球宏观与量化权益研究。我们以容量纪律守护收益质量，以审慎标准选择长期伙伴。',
-            'Hengfeng Capital is a multi-strategy investment management firm rooted in Asia with a global mandate across global macro and quantitative equity. We protect return quality through capacity discipline and choose our long-term partners with care.'
-          )}
-        </p>
+      <section className="about-cinema-hero" aria-label={t('关于恒峰资本', 'About Hengfeng Capital')}>
+        <div className="about-cinema-media" aria-hidden="true">
+          <img
+            className="about-cinema-poster"
+            src="/assets/about-firm-reel-poster.jpg"
+            alt=""
+            width="1600"
+            height="760"
+            fetchPriority="high"
+            decoding="sync"
+          />
+          <video
+            ref={reelRef}
+            className="about-cinema-video"
+            src="/assets/video/about-firm-reel-v4.mp4"
+            poster="/assets/about-firm-reel-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            disablePictureInPicture
+            tabIndex="-1"
+            aria-hidden="true"
+          />
+          <div className="about-cinema-scrim" />
+        </div>
 
-        <figure className="about-hero-plate">
-          <div className="about-hero-plate-frame">
-            <img
-              src="/assets/about-architecture-monolith.jpg"
-              alt={t('晨光斜照的挑高石材与青铜建筑中庭，远眺薄雾中的金融天际线', 'Double-height travertine and bronze architectural atrium overlooking a misty financial skyline at dawn')}
-              fetchPriority="high"
-            />
+        <div className="wrap about-cinema-inner">
+          <nav className="breadcrumbs breadcrumbs--light" aria-label={t('面包屑导航', 'Breadcrumb')}>
+            <a href={route(locale)}>{t('首页', 'Home')}</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{pageInfo.about[locale]}</span>
+          </nav>
+
+          <header className="about-cinema-masthead">
+            <p className="about-kicker about-kicker--lined about-kicker--light">THE FIRM · HENGFENG CAPITAL</p>
+            <h1>
+              {t(
+                <>以独立判断定义标准，<br />只与理解长期价值的资本同行。</>,
+                <>Defined by independent judgment.<br />Aligned with capital built for the long term.</>
+              )}
+            </h1>
+          </header>
+
+          <div className="about-cinema-bar">
+            <span className="about-cinema-meta">
+              {t('全球宏观 · 量化权益 · 北京 · 香港 · 纽约', 'GLOBAL MACRO · QUANTITATIVE EQUITY · BEIJING · HONG KONG · NEW YORK')}
+            </span>
           </div>
-          <figcaption className="about-plate-caption">
-            <span>{t('独立视野 · 审慎配置 · 长期复利', 'INDEPENDENT JUDGMENT · DISCIPLINED ALLOCATION · LONG-TERM COMPOUNDING')}</span>
-            <span>HENGFENG CAPITAL</span>
-          </figcaption>
-        </figure>
+        </div>
+      </section>
+
+      <section className="about-letter-section">
+        <div className="wrap">
+          <div className="about-letter-spread">
+            <article className="about-letter-body" aria-labelledby="about-letter-kicker">
+              <p className="about-letter-tag" id="about-letter-kicker">
+                {t('致长期同行者', 'A NOTE ON BUILDING HENGFENG')}
+              </p>
+              <p className="about-letter-lead">
+                {t(
+                  '资本市场从不缺少喧嚣的观点；真正稀缺的，是在周期切换与流动性骤变之前，依然守住研究与风控尺度的机构。',
+                  'Capital markets are never short of loud narratives. What remains genuinely scarce is an institution that holds its research and risk discipline before cycles turn and liquidity shifts.'
+                )}
+              </p>
+              <p>
+                {t(
+                  '恒峰资本的建立，源于一个清晰而笃定的认知：国际视角常难以穿透亚洲实体产业链的一线边际变化，而本土经验又容易低估美元流动性、主权财政边界与跨市场微观结构的传导力量。我们选择站在这两套定价体系的交汇处，把宏观路径分析、产业链一线核查与系统化量化实证纳入同一套框架之内。',
+                  'Hengfeng Capital was built on a clear observation: offshore capital often misses ground-level inflections across Asian supply chains, while local views can underestimate dollar liquidity, sovereign fiscal constraints and cross-market microstructure. We operate deliberately at the intersection of both pricing systems—uniting macro path analysis, primary field checks and systematic empirical research inside one framework.'
+                )}
+              </p>
+              <p>
+                {t(
+                  '在恒峰，我们刻意保持克制。我们不以管理规模的扩张定义成功，不以短期净值博弈迎合市场情绪，也不把任何历史回测或宏大叙事视为终局答案。每一笔资本配置之前，我们都先界定极端情景下的损失路径、真实流动性深度与足以推翻既有假设的证伪清单。',
+                  'Restraint is intentional at Hengfeng. We do not measure success by asset gathering, we do not chase short-term sentiment, and we never treat a backtest or macro narrative as a final answer. Before deploying capital, we establish stress-scenario loss paths, realistic liquidity limits and explicit criteria that would falsify our thesis.'
+                )}
+              </p>
+              <p>
+                {t(
+                  '我们深信，资本的属性决定了一家机构能够走多远。恒峰主动管理策略容量上限，只向真正理解研究方法、尊重风控边界并具备跨周期耐心的长期机构伙伴开放合作。时间会淘汰噪音，而独立判断与纪律终将兑现复利。',
+                  'The quality of capital determines how far an investment firm can endure. We govern capacity deliberately, partnering only with long-horizon institutions that understand our method and respect risk boundaries. Time filters out noise; independent judgment and discipline endure.'
+                )}
+              </p>
+              <footer className="about-letter-signoff">
+                <span>{t('恒峰资本', 'Hengfeng Capital')}</span>
+                <em>BEIJING · HONG KONG · NEW YORK</em>
+              </footer>
+            </article>
+
+            <aside className="about-dossier" aria-labelledby="about-dossier-title">
+              <p className="about-dossier-head" id="about-dossier-title">
+                <span>FIRM DOSSIER</span>
+                <em>{t('机构档案', 'OVERVIEW')}</em>
+              </p>
+              <dl className="about-dossier-list">
+                {firmDossier.map(([en, val]) => (
+                  <div key={en}>
+                    <dt>{en}</dt>
+                    <dd>{val}</dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+          </div>
+        </div>
       </section>
 
       <section className="about-manifesto wrap" aria-labelledby="about-manifesto-title">
@@ -297,11 +395,11 @@ const coreCapabilities = [
     id: 'global-macro',
     title: { zh: '全球宏观', en: 'Global Macro' },
     description: {
-      zh: '从增长、通胀与政策分歧出发，跟踪美元流动性和跨境资本流动，分析这些变化如何反映在利率、汇率和权益定价中。',
-      en: 'We study growth, inflation and policy divergence, then trace how dollar liquidity and cross-border flows are reflected in rates, currencies and equity valuations.',
+      zh: '以宏观硬约束为主轴，围绕财政边界、美元货币市场流动性、汇率双机制与跨资产风险溢价，开展事件驱动的路径分析与事前证伪检验。',
+      en: 'Anchored in structural macro constraints, we trace fiscal boundaries, dollar funding liquidity, currency regimes and cross-asset risk premia through event-driven path analysis and ex-ante falsification.',
     },
-    researchPage: 'liquidity',
-    link: { zh: '案例：美元流动性与人民币资产', en: 'Case study: Dollar liquidity and RMB assets' },
+    researchPage: 'macro',
+    link: { zh: '框架：全球宏观研究体系', en: 'Framework: Global Macro Research' },
   },
   {
     id: 'quantitative',

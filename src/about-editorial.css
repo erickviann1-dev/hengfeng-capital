@@ -4,6 +4,486 @@
   color: var(--phase-ink, #151716);
 }
 
+/* Full-Bleed Silent Documentary Background Video Hero (Homepage-grade Millennium Presence) */
+.about-cinema-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(500px, 68vh, 680px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: clamp(132px, 12vw, 176px);
+  padding-bottom: clamp(40px, 4.4vw, 60px);
+  background: #121413;
+  color: #f7f5f0;
+}
+
+.about-cinema-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.about-cinema-poster,
+.about-cinema-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  display: block;
+}
+
+.about-cinema-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(14, 16, 15, .64) 0%,
+      rgba(14, 16, 15, .36) 36%,
+      rgba(14, 16, 15, .56) 72%,
+      rgba(14, 16, 15, .82) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(14, 16, 15, .58) 0%,
+      rgba(14, 16, 15, .24) 55%,
+      rgba(14, 16, 15, .18) 100%
+    );
+}
+
+.about-cinema-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.breadcrumbs--light {
+  color: rgba(247, 245, 240, .68);
+  margin-bottom: clamp(32px, 3.8vw, 52px);
+}
+
+.breadcrumbs--light a {
+  color: rgba(247, 245, 240, .74);
+}
+
+.breadcrumbs--light a:hover {
+  color: #ffffff;
+}
+
+.breadcrumbs--light [aria-current="page"] {
+  color: #f7f5f0;
+}
+
+.about-kicker--light {
+  color: #d6c199 !important;
+}
+
+.about-kicker--light::before {
+  background: #d6c199 !important;
+}
+
+.about-cinema-masthead {
+  padding-bottom: clamp(32px, 3.6vw, 48px);
+}
+
+.about-cinema-masthead h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(34px, 4.5vw, 64px);
+  line-height: 1.26;
+  letter-spacing: .018em;
+  color: #f9f7f2;
+  max-width: 1060px;
+  margin: 0;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, .28);
+}
+
+.about-cinema-bar {
+  padding-top: 20px;
+  border-top: 1px solid rgba(247, 245, 240, .26);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.about-cinema-meta {
+  font: 500 10.5px/1.5 var(--sans);
+  letter-spacing: .18em;
+  color: rgba(247, 245, 240, .78);
+}
+
+.about-letter-section {
+  padding-top: clamp(20px, 2.5vw, 32px);
+  padding-bottom: clamp(68px, 7vw, 104px);
+  border-bottom: 1px solid #d5cfc2;
+}
+
+/* Plan 2: Monumental Masthead + First-Person Institutional Letter & Airy Firm Dossier */
+.about-letter-hero {
+  padding-top: clamp(128px, 11.5vw, 162px);
+  padding-bottom: clamp(68px, 7vw, 104px);
+  border-bottom: 1px solid #d5cfc2;
+}
+
+.about-letter-hero .breadcrumbs {
+  margin-bottom: clamp(32px, 3.6vw, 48px);
+}
+
+.about-letter-masthead {
+  padding-bottom: clamp(32px, 3.6vw, 48px);
+  border-bottom: 1px solid #151716;
+}
+
+.about-hero-reel {
+  margin: clamp(28px, 3.2vw, 42px) 0 0;
+  padding-bottom: clamp(44px, 4.8vw, 64px);
+  border-bottom: 1px solid #d5cfc2;
+}
+
+.about-letter-masthead h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(36px, 4.65vw, 68px);
+  line-height: 1.25;
+  letter-spacing: .018em;
+  color: #151716;
+  max-width: 1120px;
+  margin: 0;
+}
+
+.about-letter-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.34fr) minmax(280px, .66fr);
+  gap: clamp(48px, 6.5vw, 108px);
+  align-items: start;
+  padding-top: clamp(40px, 4.5vw, 60px);
+}
+
+.about-letter-tag {
+  font: 500 10.5px/1.4 var(--sans);
+  letter-spacing: .18em;
+  color: #897251;
+  margin: 0 0 22px;
+}
+
+.about-letter-lead {
+  font-family: var(--font-serif) !important;
+  font-weight: 400 !important;
+  font-size: clamp(20px, 1.85vw, 25px) !important;
+  line-height: 1.65 !important;
+  color: #151716 !important;
+  margin: 0 0 28px !important;
+}
+
+.about-letter-body p {
+  font: 400 15.5px/2.05 var(--sans);
+  color: #464b47;
+  margin: 0 0 22px;
+  max-width: 680px;
+}
+
+.about-letter-signoff {
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top: 1px solid #d5cfc2;
+  max-width: 680px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.about-letter-signoff span {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  letter-spacing: .08em;
+  color: #151716;
+}
+
+.about-letter-signoff em {
+  font: 500 10px/1.4 var(--sans);
+  font-style: normal;
+  letter-spacing: .18em;
+  color: #897251;
+}
+
+/* Open-Canvas Hairline Firm Dossier (No Heavy Card Box) */
+.about-dossier {
+  border-top: 2px solid #897251;
+  padding-top: 20px;
+}
+
+.about-dossier-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.about-dossier-head span {
+  font: 500 10.5px/1.4 var(--sans);
+  letter-spacing: .18em;
+  color: #151716;
+}
+
+.about-dossier-head em {
+  font: 400 11.5px/1.4 var(--sans);
+  font-style: normal;
+  color: #7c7668;
+}
+
+.about-dossier-list {
+  margin: 0;
+  padding: 0;
+}
+
+.about-dossier-list > div {
+  padding: 15px 0;
+  border-top: 1px solid #d5cfc2;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.about-dossier-list dt {
+  font: 500 9.5px/1.3 var(--sans);
+  letter-spacing: .16em;
+  color: #897251;
+}
+
+.about-dossier-list dd {
+  margin: 0;
+  font: 400 13.8px/1.65 var(--sans);
+  color: #1f2321;
+}
+
+/* Plan 1: Hengfeng Firm Charter Monograph Hero */
+.about-charter-hero {
+  padding-top: clamp(118px, 10.5vw, 148px);
+  padding-bottom: clamp(44px, 4.5vw, 64px);
+  border-bottom: 1px solid #d5cfc2;
+}
+
+.about-charter-hero .breadcrumbs {
+  margin-bottom: clamp(26px, 3vw, 38px);
+}
+
+.about-kicker--lined {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.about-kicker--lined::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: #897251;
+}
+
+.about-charter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+  gap: clamp(36px, 4.8vw, 80px);
+  align-items: start;
+}
+
+.about-charter-lead h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(28px, 2.95vw, 43px);
+  line-height: 1.32;
+  letter-spacing: .012em;
+  color: #151716;
+  margin: 0 0 28px;
+}
+
+.about-charter-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 580px;
+}
+
+.about-charter-prose p {
+  font: 400 15.5px/1.98 var(--sans);
+  color: #464b47;
+  margin: 0;
+}
+
+/* Deep Obsidian Self-Imposed Discipline Charter Plaque */
+.about-charter-plaque {
+  background: #141615;
+  color: #f4f1ea;
+  border: 1px solid rgba(203, 181, 141, .24);
+  padding: clamp(24px, 2.5vw, 32px) clamp(24px, 2.8vw, 36px);
+}
+
+.about-charter-plaque-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(203, 181, 141, .34);
+  margin-bottom: 6px;
+}
+
+.about-charter-plaque-head span {
+  font: 500 11px/1.4 var(--sans);
+  letter-spacing: .16em;
+  color: #d6c199;
+}
+
+.about-charter-plaque-head em {
+  font: 400 11px/1.4 var(--sans);
+  font-style: normal;
+  letter-spacing: .1em;
+  color: rgba(244, 241, 234, .48);
+}
+
+.about-charter-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.about-charter-list li {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+  transition: border-color .25s ease;
+}
+
+.about-charter-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+
+.about-charter-list li:hover {
+  border-bottom-color: rgba(203, 181, 141, .42);
+}
+
+.about-charter-row-top {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.about-charter-num {
+  font-family: 'Prata', var(--font-serif), Georgia, serif;
+  font-size: 13px;
+  color: #cbb58d;
+  letter-spacing: .04em;
+  flex-shrink: 0;
+}
+
+.about-charter-row-top > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.about-charter-row-top h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.35;
+  color: #f8f6f1;
+  margin: 0;
+}
+
+.about-charter-code {
+  font: 500 9.5px/1.3 var(--sans);
+  letter-spacing: .14em;
+  color: rgba(203, 181, 141, .62);
+}
+
+.about-charter-commit,
+.about-charter-refuse {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  margin: 0 0 5px;
+  padding-left: 28px;
+  font: 400 13px/1.7 var(--sans);
+}
+
+html[lang="en"] .about-charter-commit,
+html[lang="en"] .about-charter-refuse {
+  grid-template-columns: 76px minmax(0, 1fr);
+}
+
+.about-charter-refuse {
+  margin-bottom: 0;
+}
+
+.about-charter-commit b {
+  font: 500 10.5px/1.4 var(--sans);
+  letter-spacing: .08em;
+  color: #d6c199;
+}
+
+.about-charter-commit span {
+  color: rgba(244, 241, 234, .88);
+}
+
+.about-charter-refuse b {
+  font: 500 10.5px/1.4 var(--sans);
+  letter-spacing: .08em;
+  color: rgba(244, 241, 234, .42);
+}
+
+.about-charter-refuse span {
+  color: rgba(244, 241, 234, .54);
+}
+
+/* Integrated Bottom Institutional Scope Strip */
+.about-charter-scope {
+  margin: clamp(40px, 4.5vw, 56px) 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid #151716;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.about-charter-scope > div {
+  border-left: 1px solid #d5cfc2;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.about-charter-scope > div:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.about-charter-scope dt {
+  font: 500 10px/1.3 var(--sans);
+  letter-spacing: .16em;
+  color: #897251;
+}
+
+.about-charter-scope dd {
+  margin: 0;
+  font: 400 13.5px/1.55 var(--sans);
+  color: #1c201e;
+}
+
 .about-hero {
   padding-top: 152px;
   padding-bottom: clamp(56px, 6vw, 84px);
@@ -70,6 +550,148 @@
   font: 400 11.5px/1.5 var(--sans);
   letter-spacing: .08em;
   color: #747066;
+}
+
+/* Millennium-Grade Silent Documentary Film Chapter */
+.about-film-chapter {
+  padding: clamp(64px, 6.8vw, 100px) 0 clamp(24px, 3vw, 40px);
+  background: #f5f3ee;
+}
+
+.about-film-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(28px, 4.5vw, 72px);
+  align-items: end;
+  margin-bottom: clamp(28px, 3.2vw, 44px);
+}
+
+.about-film-header h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(24px, 2.45vw, 35px);
+  line-height: 1.34;
+  color: #151716;
+  margin: 0;
+}
+
+.about-film-note {
+  font: 400 14.5px/1.92 var(--sans);
+  color: #505551;
+  margin: 0;
+}
+
+.about-film-stage {
+  margin: 0;
+}
+
+.about-film-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21 / 9.4;
+  overflow: hidden;
+  background: #141615;
+  border: 1px solid #d5cfc2;
+}
+
+.about-film-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.about-film-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 22, 21, .06) 0%,
+    rgba(20, 22, 21, 0) 28%,
+    rgba(20, 22, 21, 0) 68%,
+    rgba(20, 22, 21, .56) 100%
+  );
+}
+
+.about-film-hud {
+  position: absolute;
+  left: clamp(18px, 2.2vw, 30px);
+  right: clamp(18px, 2.2vw, 30px);
+  bottom: clamp(16px, 2vw, 26px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  z-index: 2;
+}
+
+.about-film-hud-tag {
+  font: 500 10.5px/1.4 var(--sans);
+  letter-spacing: .16em;
+  color: rgba(245, 243, 238, .88);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .4);
+}
+
+.about-film-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid rgba(245, 243, 238, .28);
+  background: rgba(20, 22, 21, .58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f5f3ee;
+  font: 500 10.5px/1 var(--sans);
+  letter-spacing: .14em;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.about-film-toggle:hover {
+  background: rgba(20, 22, 21, .82);
+  border-color: rgba(203, 181, 141, .75);
+}
+
+.about-film-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(245, 243, 238, .45);
+  transition: background .25s ease;
+}
+
+.about-film-dot.is-live {
+  background: #cbb58d;
+}
+
+.about-film-ledger {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #d5cfc2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.about-film-ledger > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-film-ledger span {
+  font: 500 10px/1.35 var(--sans);
+  letter-spacing: .15em;
+  color: #897251;
+}
+
+.about-film-ledger p {
+  margin: 0;
+  font: 400 13.5px/1.6 var(--sans);
+  color: #3d423e;
 }
 
 /* Manifesto + Asymmetric Gallery Diptych */
@@ -396,12 +1018,27 @@
 }
 
 @media (max-width: 1024px) {
+  .about-letter-spread,
+  .about-film-header,
+  .about-charter-grid,
   .about-manifesto-grid,
   .about-teams-head,
   .about-teams-shared,
   .about-selective-head {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+  .about-film-ledger {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .about-charter-scope {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+  }
+  .about-charter-scope > div:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
   }
   .about-diptych {
     grid-template-columns: 1fr;
@@ -430,6 +1067,62 @@
 }
 
 @media (max-width: 620px) {
+  .about-cinema-hero {
+    min-height: 440px;
+    padding-top: 112px;
+    padding-bottom: 32px;
+  }
+  .about-cinema-masthead h1 {
+    font-size: clamp(26px, 7.4vw, 34px);
+    line-height: 1.38;
+  }
+  .about-cinema-meta {
+    font-size: 9.5px;
+    letter-spacing: .12em;
+  }
+  .about-film-frame {
+    aspect-ratio: 16 / 10;
+  }
+  .about-film-hud-tag {
+    font-size: 9.5px;
+    letter-spacing: .12em;
+  }
+  .about-letter-hero {
+    padding-top: 108px;
+  }
+  .about-letter-masthead h1 {
+    font-size: clamp(26px, 7.5vw, 33px);
+    line-height: 1.38;
+  }
+  .about-charter-hero {
+    padding-top: 108px;
+  }
+  .about-charter-lead h1 {
+    font-size: clamp(26px, 7.5vw, 33px);
+    line-height: 1.38;
+  }
+  .about-charter-plaque-head {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .about-charter-commit,
+  .about-charter-refuse {
+    padding-left: 0;
+  }
+  .about-charter-scope {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .about-charter-scope > div {
+    border-left: 0;
+    border-top: 1px solid #d5cfc2;
+    padding-left: 0;
+    padding-top: 12px;
+  }
+  .about-charter-scope > div:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
   .about-hero {
     padding-top: 118px;
   }

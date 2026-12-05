@@ -6,44 +6,44 @@ const focus = (zh, en, chinese, english) => ({ zh, en, text: bilingual(chinese, 
 export const researchPerspectives = {
   macro: {
     parent: 'strategies', category: 'GLOBAL MACRO / RATES & FX', related: 'quant',
-    type: bilingual('研究框架', 'Research Framework'),
+    type: bilingual('核心研究框架', 'Core Research Framework'),
     topic: bilingual('全球宏观', 'Global Macro'),
-    title: bilingual('宏观与汇率研究', 'Macro & FX Research'),
-    subtitle: 'Macro & FX Research',
-    summary: bilingual('连接科技投资周期、政策分歧与全球资本流动，研究长期变化如何进入资产价格。', 'Connecting the technology investment cycle, policy divergence and global capital flows to understand how structural change enters asset prices.'),
+    title: bilingual('全球宏观与跨资产研究', 'Global Macro & Cross-Asset Research'),
+    subtitle: 'Global Macro & Cross-Asset Research',
+    summary: bilingual('以财政约束、美元流动性与跨市场定价传导为主轴，通过事件驱动的路径分析与事前证伪纪律指导跨资产配置。', 'Anchored in fiscal constraints, dollar funding liquidity and cross-market transmission—translating event-driven path analysis and upfront falsification into disciplined cross-asset allocation.'),
     intro: bilingual(
-      '我们的宏观研究始于一个长期判断：人工智能与科技创新有望开启新一轮生产力扩张，并重新塑造资本需求、产业竞争与资产定价。围绕这一判断，我们研究中美政策路径、利率结构、美元流动性与跨境资本流动，识别长期变化与短期定价之间的距离。',
-      'Our macro research begins with a long-term conviction: artificial intelligence and technological innovation could initiate a new phase of productivity growth, reshaping capital demand, industrial competition and asset pricing. We examine US and Chinese policy paths, rate structures, dollar liquidity and cross-border flows to understand the distance between structural change and near-term pricing.'
+      '全球宏观是恒峰资本研究与资产配置的主导力量。我们不追逐单点时间预测，而是从财政主导约束、美元货币市场流动性、双机制汇率演变与亚洲实体产业周期出发，厘清市场正在定价的前提，并通过事件驱动的路径分析与事前证伪清单指导跨资产配置。',
+      'Global macro is the primary driver of research and allocation at Hengfeng Capital. Rather than chasing point-in-time forecasts, we work from fiscal dominance, dollar money-market liquidity, dual-regime currency dynamics and Asian industrial cycles—clarifying what markets are pricing through event-driven path analysis and explicit falsification.'
     ),
-    thesis: bilingual('在周期中识别方向，在定价中寻找空间。', 'Read the cycle. Understand what the price leaves open.'),
+    thesis: bilingual('不预测单一路径，先厘清不可回避的宏观硬约束。', 'Do not forecast a single path—identify the hard macro constraints first.'),
     thesisBody: bilingual(
-      '科技创新构成我们的长期研究方向，宏观研究用于评估相应的资本成本与投资环境。我们持续跟踪生产率、资本开支、企业盈利与融资条件，并将宏观判断转化为可观察的指标和明确的投资条件。',
-      'Technological innovation informs our long-term research priorities. Macroeconomic analysis assesses the associated cost of capital and investment environment. We monitor productivity, capital expenditure, corporate earnings and financing conditions, translating macroeconomic judgments into observable indicators and explicit investment criteria.'
+      '宏观研究的价值不在于“猜中某一次拐点”，而在于框架可证伪、假设可追踪、组合在出错时依然能够从容修正。我们将高频货币市场指标、跨资产风险溢价与一线产业调研置于同一套风控尺度之下，以情景加权仓位和尾部对冲把研究转化为经得起周期检验的回报。',
+      'The value of macro research lies not in calling a single turning point, but in building frameworks that can be falsified, assumptions that can be tracked and portfolios that adapt cleanly when evidence shifts. By combining money-market telemetry, cross-asset risk premia and primary industry verification under one risk standard, we translate research into scenario-weighted positions and disciplined tail hedges.'
     ),
     focus: [
-      focus('科技周期与资本形成', 'Technology & Capital Formation',
-        '从算力、半导体、能源与数字基础设施，到企业软件和行业应用，我们追踪技术扩散如何改变投资需求、成本结构与利润分配。研究既关注资本开支的规模与节奏，也关注新增产能能否转化为利用率、现金流和可持续的资本回报。技术进步与资产回报之间，需要经过价格与商业模式的检验。',
-        'From computing, semiconductors, energy and digital infrastructure to enterprise software and industry applications, we study how adoption changes investment demand, costs and the distribution of profits. Capital expenditure is assessed alongside utilization, cash generation and sustainable returns on capital. Prices and business models determine how technological progress translates into investment outcomes.'),
-      focus('政策意图与市场预期', 'Policy Intent & Market Expectations',
-        '资产价格反映的是预期及其变化。我们比较货币政策表达、实际操作与市场隐含路径，关注中美政策分歧、财政约束及资产负债表调整。研究的重点是识别共识中最脆弱的假设，以及哪些新证据足以改变利率、汇率和风险资产的定价。',
-        'Asset prices reflect expectations and their revisions. We compare policy communication and implementation with market-implied paths, considering US–China divergence, fiscal constraints and balance-sheet adjustment. The central question is which consensus assumptions are most vulnerable, and what evidence could reprice rates, currencies and risk assets.'),
-      focus('利率结构与真实持有成本', 'Rates & the Economics of Holding',
-        '将收益率曲线、期限溢价、融资条件与持有期限放在同一框架内评估。名义利差只有在扣除资金、对冲与交易成本后，才具有可比较的投资含义。我们同时考察再融资压力、期限错配与利率变化对长期成长资产估值的影响。',
-        'Yield curves, term premia, funding conditions and holding horizons are assessed together. Headline differentials become comparable investment propositions only after funding, hedging and transaction costs. We also examine refinancing pressure, maturity mismatch and the sensitivity of long-duration growth assets to changes in rates.'),
-      focus('汇率、资金流与跨市场定价', 'Currencies, Flows & Relative Value',
-        '汇率连接国内政策、全球资金与投资者资产负债表。我们结合即期与远期价格、在岸与离岸资金条件，以及跨币种对冲成本，判断价格变化来自利差、资本流动还是风险溢价重估。跨市场机会需要有经济依据，也需要可执行的持有与退出安排。',
-        'Currencies connect domestic policy, global capital and investor balance sheets. Spot and forward prices, onshore and offshore funding, and cross-currency hedging costs help distinguish rate effects from capital flows and changes in risk premia. Relative-value opportunities require an economic rationale and workable holding and exit conditions.'),
-      focus('穿越事件，识别结构变化', 'Events & Structural Change',
-        '我们以长期产业演进为研究坐标，同时评估地缘冲突、贸易限制和政策事件的实际传导。判断重点在于：它们是否改变技术可获得性、供应链、能源成本、资本流动或企业现金流。情绪冲击与结构性变化需要分别定价；能够改变长期价值的证据，应及时进入研究与组合决策。',
-        'Long-term industrial change anchors our research, while geopolitical conflict, trade restrictions and policy events are assessed through their transmission channels. We ask whether they alter access to technology, supply chains, energy costs, capital flows or corporate cash flows. Sentiment shocks and structural changes call for different assessments; evidence affecting long-term value must inform research and portfolio decisions.'),
-      focus('从情景分析到资本配置', 'From Scenarios to Allocation',
-        '围绕核心变量建立基准、上行与压力情景，明确各情景的触发条件及其对组合配置的影响。预期回报需要与不同情景下的潜在损失、流动性、融资需求及资产相关性共同评估。随着证据变化调整风险预算，使投资方向、持有期限与风险承受能力保持一致。',
-        'Base, upside and stress scenarios are organized around key variables, with explicit triggers and portfolio implications. Expected returns are evaluated alongside potential losses across scenarios, liquidity, funding needs and asset correlations. Risk budgets respond to evidence so that the investment view, holding horizon and capacity to bear risk remain aligned.')
+      focus('财政主导与主权利率曲线', 'Fiscal Dominance & Sovereign Yield Curves',
+        '当主要经济体主权债务与年度净利息支出达到临界体量，利率与缩表路径便不再是单纯的抗通胀杠杆，而同时受制于滚动再融资利息反馈、国债拍卖承接、银行持有至到期（HTM）账面压力与货币市场稳定。我们严格区分用于维稳短端回购的技术性储备管理操作（RMP）与全面量化宽松（QE），重点评估 20 年以上长久期主权债在不对称风险分布下的资本损益。',
+        'Once sovereign debt stocks and net interest outlays reach critical scale, rates and balance-sheet runoff cease to be pure anti-inflation levers—they interact directly with refinancing interest feedback, Treasury auction absorption, bank held-to-maturity stress and repo stability. We separate technical Reserve Management Purchases (RMP) aimed at money-market stability from full-scale QE, focusing closely on asymmetric downside risk in 20Y+ duration.'),
+      focus('美元货币市场与高频流动性校验', 'Dollar Funding & High-Frequency Liquidity Checks',
+        '面对风险资产急跌，市场极易从价格结果倒推“流动性断裂”的情绪叙事。恒峰坚持回到可检验的货币市场基准：每日追踪有效联邦基金利率（EFFR）在目标区间内的位置、有担保隔夜融资利率（SOFR）利差与成交量、隔夜逆回购（ON RRP）缓冲池消耗、银行准备金安全余量以及财政部一般账户（TGA）发债抽水节奏，用硬数据界定真实资金压力边界。',
+        'Abrupt market drawdowns routinely trigger backward-reasoned narratives of systemic liquidity collapse. Hengfeng tests funding stress against observable money-market benchmarks daily: EFFR within its policy band, SOFR spreads and repo volumes, ON RRP buffer depletion, bank reserve headroom and Treasury General Account (TGA) liquidity drains.'),
+      focus('美元的两种贬值与真实对冲套息', 'Two Regimes of Dollar Depreciation & Real Hedged Carry',
+        '美元走弱存在两种本质迥异的机制：周期性的“利差与汇率驱动型贬值”通常不会动摇美元融资地位；唯有源于财政纪律、政策可预测性或制度信任侵蚀的“信用驱动型贬值”，才会触发全球主权与机构资本的结构性再平衡。在跨币种配置中，我们坚持按实际持有期核算离岸融资成本、远期掉期点差与汇兑风险，不把表面名义利差误当无风险套利。',
+        'Dollar weakness falls into two fundamentally different regimes: cyclical currency-driven depreciation rarely disrupts dollar funding dominance, whereas confidence-driven depreciation rooted in fiscal or institutional concerns can open genuine structural windows for non-dollar assets. Across currencies, we measure executable carry net of offshore funding, forward swap points and hedging costs rather than headline spreads.'),
+      focus('大型经济体核心资产锚的结构性更替', 'Structural Re-Anchoring of Major-Economy Balance Sheets',
+        '拥有庞大人口与完整工业体系的大型经济体，无法照搬小型主权基金依赖海外配置的模式来覆盖国内长期保险、养老与财政负债。当地产进入存量调整周期，理解地方化债、保险预定利率下调、在岸国债期货等对冲工具开放与资本市场改革，本质上是跟踪“从土地财政向股权财政切换”这一跨十年核心资产锚的演进坐标。',
+        'Major economies with deep industrial bases cannot rely solely on overseas sovereign portfolios to back domestic pension, insurance and fiscal liabilities. As real estate transitions into stock adjustment, local debt resolution, falling insurance guarantees, onshore duration-hedging access and capital-market reform converge around one multi-year shift from land-backed credit toward equity-anchored finance.'),
+      focus('股权风险溢价、期权做市与产业毛利边际', 'Equity Risk Premia, Dealer Gamma & Industrial Margins',
+        '即便产业一线调研确认了设备订单与验证进度，二级市场定价仍受制于宏观股权风险溢价（ERP）与交易微观结构。我们在宏观层面拆解 ERP 扩张与无风险利率下行的相对角力，在交易层面识别期权正伽马环境下做市商的机械对冲流（避免误读为方向押注），在产业层面结合 PPI 与一线调研区分 AI 基础设施、应用层与上游设备/电力等不同风险层级。',
+        'Even field-verified order momentum rarely re-rates immediately when expanding equity risk premia (ERP) overwhelm falling bond yields. We decompose macro ERP trends, strip out mechanical positive-gamma option-dealer hedging from directional conviction, and pair PPI with field supply-chain checks to stratify risk across AI compute infrastructure, applications and enabling upstream layers.'),
+      focus('事件驱动路径、事前证伪与组合落地', 'Event-Driven Paths, Falsification & Portfolio Implementation',
+        '每一项核心宏观假设在建仓前都必须完成三项硬约束：一是以多条竞争演进路径取代单点时间预测；二是事前写明足以推翻核心判断的客观证伪清单；三是以情景加权仓位、市场流动性深度约束与尾部风险对冲（“认知保险费”）落地组合敞口，确保所有再平衡由客观指标而非盘面情绪驱动。',
+        'Every core macro position must pass three upfront rules: map competing event-driven paths instead of calendar bets; document explicit objective falsification triggers prior to entry; and deploy capital through scenario-weighted sizing, liquidity-matched risk budgets and tail-risk overlays so rebalancing responds to evidence rather than price emotion.')
     ],
-    perspectiveTitle: bilingual('保持方向，也保留修正的能力', 'Conviction with the Capacity to Reassess'),
+    perspectiveTitle: bilingual('敬畏周期，以可修正的系统穿越波动', 'Respecting Cycles Through Adaptable Discipline'),
     perspective: bilingual(
-      '我们对技术进步的长期潜力持积极判断，同时要求每项投资成立于具体价格与约束之下。若生产率改善、商业化进度、资本回报或资金条件偏离原有假设，研究结论与风险预算都应重新评估。独立判断的价值，体现在能够长期坚持，也能够依据证据及时修正。',
-      'We are constructive on the long-term potential of technological progress, while requiring every investment to make sense at a specific price and within explicit constraints. If productivity, commercialization, returns on capital or funding conditions diverge from the thesis, both the research view and risk budget require reassessment. Independent judgment combines persistence with the ability to revise a view when the evidence changes.'
+      '宏观世界不存在永不失效的单一模型。当财政轨迹、储备余量、风险溢价或产业链一线验证出现与原假设背离的客观证据时，及时下调权重甚至推翻既有判断，与识别定价偏差同等重要。真正能够长期复利的，是在不确定性中始终保持边界清醒的决策体系。',
+      'No single macro thesis holds forever. When fiscal trajectories, reserve buffers, risk premia or field supply-chain data diverge from starting premises, scaling back or retiring a view matters just as much as identifying an opportunity. Durable compounding rests on a decision architecture designed to stay disciplined under uncertainty.'
     )
   },
   quant: {

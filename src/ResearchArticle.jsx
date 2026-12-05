@@ -2,6 +2,7 @@ import React from 'react';
 import { route, pageInfo } from './content';
 import { researchArticles } from './researchContent';
 import { QuantResearchShowcase } from './QuantResearchShowcase';
+import { MacroResearchShowcase } from './MacroResearchShowcase';
 
 function Arrow() { return <svg className="arrow" viewBox="0 0 32 16" aria-hidden="true"><path d="M0 8h29M23 2l6 6-6 6"/></svg>; }
 export function ResearchArticle({ locale, page }) {
@@ -20,6 +21,7 @@ export function ResearchArticle({ locale, page }) {
       {a.thesis && <section className="article-thesis"><p className="eyebrow">OUR PERSPECTIVE</p><h2>{a.thesis[locale]}</h2><p>{a.thesisBody[locale]}</p></section>}
     </div>
     {page === 'quant' && <div className="qrs-band"><QuantResearchShowcase locale={locale} /></div>}
+    {page === 'macro' && <div className="mrs-band"><MacroResearchShowcase locale={locale} /></div>}
     <div className="article-container article-body">
       <section className="article-focus" aria-labelledby="article-focus-title"><h2 id="article-focus-title">{t(a.judgmentRecord ? '数据与研究复盘' : '研究重点', a.judgmentRecord ? 'Evidence and Review' : 'Research Focus')}</h2><div>{a.focus.map(f => <section className="article-focus-item" key={f.en}>
         <h3>{f[locale]}</h3>

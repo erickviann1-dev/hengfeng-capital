@@ -46,7 +46,7 @@ function Icon({ type }) { return <svg className="line-icon" viewBox="0 0 48 48" 
 
 function Header() {
   const { locale, page, t, text } = useSite();
-  const paperHeader = page !== 'home';
+  const paperHeader = page !== 'home' && page !== 'about';
   const activePage = ['macro', 'quant', 'liquidity'].includes(page) || page.startsWith('view-') ? 'views' : page === 'responsibility' ? 'culture' : page;
   const [open, setOpen] = useState(false);
   const [expandedGroup, setExpandedGroup] = useState(null);
