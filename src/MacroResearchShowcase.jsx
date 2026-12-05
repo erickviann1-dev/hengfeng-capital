@@ -287,27 +287,27 @@ export function MacroResearchShowcase({ locale }) {
   return (
     <div className="mrs-editorial">
       {/* 1. Swiss Architectural Scale Strip — mirrors QuantResearchShowcase craft */}
-      <section className="mrs-scale wrap" aria-label={t('全球宏观研究基准与核心观测范围', 'Global macro scope and observability standards')}>
+      <section className="mrs-scale wrap" aria-label={t('全球宏观研究方法', 'Our global macro research approach')}>
         <dl className="mrs-scale-row">
           <div>
-            <dt>{t('研究定位', 'PRIMARY MANDATE')}</dt>
-            <dd>Macro-Led</dd>
-            <p>{t('以全球宏观硬约束为主轴', 'Anchored in structural macro constraints')}</p>
+            <dt>MACRO PERSPECTIVE</dt>
+            <dd>{t('宏观驱动', 'Macro Driven')}</dd>
+            <p>{t('从政策与经济周期出发，形成投资判断。', 'Forming investment views through policy and economic cycles.')}</p>
           </div>
           <div>
-            <dt>{t('传导架构', 'TRANSMISSION AXES')}</dt>
-            <dd>4 Axes</dd>
-            <p>{t('财政 · 资金 · 汇率 · 微观结构', 'Fiscal · Funding · FX · Microstructure')}</p>
+            <dt>CROSS-MARKET LINKS</dt>
+            <dd>{t('传导研究', 'Transmission')}</dd>
+            <p>{t('研究财政、资金与汇率如何影响资产定价。', 'Tracing how fiscal policy, funding and currencies affect asset prices.')}</p>
           </div>
           <div>
-            <dt>{t('高频资金锚', 'FUNDING TELEMETRY')}</dt>
-            <dd>EFFR · SOFR</dd>
-            <p>{t('叠加 ON RRP、准备金与 TGA 跟踪', 'With ON RRP, reserves & TGA monitoring')}</p>
+            <dt>FUNDING CONDITIONS</dt>
+            <dd>{t('流动性跟踪', 'Liquidity')}</dd>
+            <p>{t('跟踪美元资金价格与供需变化。', 'Monitoring dollar funding costs and shifts in supply and demand.')}</p>
           </div>
           <div>
-            <dt>{t('风控准则', 'DECISION DISCIPLINE')}</dt>
-            <dd>Ex-Ante</dd>
-            <p>{t('事前证伪清单与情景加权仓位', 'Upfront falsification & scenario sizing')}</p>
+            <dt>PORTFOLIO RISK</dt>
+            <dd>{t('风险纪律', 'Risk Discipline')}</dd>
+            <p>{t('预设判断失效条件，按情景配置仓位。', 'Defining when a thesis no longer holds and sizing positions by scenario.')}</p>
           </div>
         </dl>
       </section>

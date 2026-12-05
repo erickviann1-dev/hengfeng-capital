@@ -58,11 +58,23 @@
 }
 
 .mrs-scale-row dd {
-  font-family: var(--english, Georgia, serif);
-  font-size: clamp(26px, 2.5vw, 38px);
-  line-height: 1.08;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(28px, 2.5vw, 38px);
+  line-height: 1.25;
   color: #151716;
   margin: 0 0 10px;
+}
+
+html[lang^="zh"] .mrs-scale-row dd {
+  font-size: 30px;
+  line-height: 1.4;
+  letter-spacing: .015em;
+}
+
+@media (max-width: 520px) {
+  .mrs-scale-row dd { font-size: 31px; }
+  html[lang^="zh"] .mrs-scale-row dd { font-size: 25px; }
 }
 
 .mrs-scale-row p {
